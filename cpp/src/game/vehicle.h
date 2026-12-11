@@ -46,6 +46,11 @@ struct CarModel {
     // bonnet (front) and boot lid (rear): the top panels split from the body, hinged at the windscreen / at the tail;
     // an engine bay and a boot floor fill the holes when they are open
     Mesh glbHood, glbBoot, bayMesh, engineMesh;
+    // the engine under the bonnet (a real model, by car): one sub-mesh per material and part; engStage says which
+    // upgrade a sub belongs to (0 the engine itself, 1 cold-air intake, 2 intercooler and its pipes)
+    std::vector<Material> engMats;
+    std::vector<int> engStage;
+    std::string engineName;
     // exhaust: muffler, pipe along the floor, tail pipe(s) with chrome tips under the rear bumper (sub 0 chrome, 1 steel)
     Mesh exhMesh;
     vec3 exhTip[2];
@@ -98,6 +103,10 @@ public:
     /// driver's door: 0 shut .. 1 open (eased towards the target)
     float doorOpen = 0, doorTarget = 0;
     float hoodOpen = 0, hoodTarget = 0, bootOpen = 0, bootTarget = 0;   // 0 shut .. 1 up on its stay
+    /// engine upgrades: 0 stock, 1 cold-air intake, 2 + intercooler, 3 + stage-3 tune (more torque each, parts on show)
+    int engineStage = 0;
+    void setEngineStage(int s);
+    static float stageTorque(int s) { static const float f[4] = {1.0f, 1.08f, 1.2f, 1.38f}; return f[s < 0 ? 0 : s > 3 ? 3 : s]; }
     /// a person at the car: open / shut the bonnet or the boot, whichever end they stand at (false: not at an end)
     bool toggleLid(vec3 worldPos);
     /// a punch: dents the panel at the fist, cracks or breaks a window; `power` 0..1 from the hero's strength
@@ -147,6 +156,7 @@ private:
     JPH::VehicleConstraint* veh = nullptr;          // owned (reference counted)
     JPH::VehicleCollisionTester* tester = nullptr;  // owned (reference counted)
     JPH::WheeledVehicleController* ctrl = nullptr;
+    float baseTorque = 0;              // the stock engine's peak torque (Nm), before upgrades
     float attachY = 0.5f;              // suspension attachment height (local)
     void destroyPhysics();
     Mesh bodyMesh, glassMesh, trimMesh, lightMesh, tailMesh;
@@ -171,6 +181,7 @@ public:
 private:
     mutable Mesh shardMesh;
     Material shardMat;
+    Material bayPaint;                 // engine bay / boot well: body colour, duller
     void crackGlass(float dv, vec3 lp, vec3 ld);
     void updateShards(float dt);
     void drawShards(Renderer& r);

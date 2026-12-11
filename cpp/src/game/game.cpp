@@ -60,10 +60,10 @@ public:
     struct Workshop {
         vec3 pos{-106.5f, 0, -250.0f};
         bool open = false;
-        int row = 0, color = 0, finish = 0, tint = 1;
+        int row = 0, color = 0, finish = 0, tint = 1, engine = 0;
         int origColor = -1;
         vec3 origPaint;
-        int origFinish = 0, origTint = 1;
+        int origFinish = 0, origTint = 1, origEngine = 0;
         float cooldown = 0;
     } shop;
     vec2 prevMove;
@@ -90,12 +90,15 @@ public:
         if (length(lin(c[shop.color].c) - shop.origPaint) > 1e-3f) cost += 500;
         if (shop.finish != shop.origFinish) cost += 300;
         if (shop.tint != shop.origTint) cost += 150;
+        static const int stagePrice[4] = {0, 1500, 4000, 9000};   // cold-air intake, intercooler, stage-3 tune
+        for (int st = shop.origEngine + 1; st <= shop.engine; st++) cost += stagePrice[st];
         return cost;
     }
     void shopPreview() {
         int n; const ShopColor* c = shopColors(n);
         myCar->respray(lin(c[shop.color].c), shop.finish);
         myCar->setTint(shop.tint);
+        myCar->setEngineStage(shop.engine);
     }
     void shopOpen() {
         shop.open = true;
@@ -103,6 +106,8 @@ public:
         shop.origPaint = myCar->paintColor();
         shop.origFinish = myCar->finish;
         shop.origTint = myCar->tintLevel;
+        shop.origEngine = shop.engine = myCar->engineStage;
+        myCar->hoodTarget = 1;   // the bonnet goes up so the engine and its parts are on show
         int n; const ShopColor* c = shopColors(n);
         shop.color = 0;
         float best = 1e9f;
@@ -119,7 +124,8 @@ public:
             if (cost > money) { notify("Not enough money", 3.0f); apply = false; }
             else { money -= cost; if (cost) notify(L("Car modified -$", "\xd8\xaa\xd9\x85 \xd8\xaa\xd8\xb9\xd8\xaf\xd9\x8a\xd9\x84 \xd8\xa7\xd9\x84\xd8\xb3\xd9\x8a\xd8\xa7\xd8\xb1\xd8\xa9 -$") + std::to_string(cost), 4.0f); }
         }
-        if (!apply) { myCar->respray(shop.origPaint, shop.origFinish); myCar->setTint(shop.origTint); }
+        myCar->hoodTarget = 0;
+        if (!apply) { myCar->respray(shop.origPaint, shop.origFinish); myCar->setTint(shop.origTint); myCar->setEngineStage(shop.origEngine); }
     }
     void shopUpdate(float dt, const Input& in) {
         shop.cooldown = std::max(0.0f, shop.cooldown - dt);
@@ -132,13 +138,14 @@ public:
         }
         int n; shopColors(n);
         auto edge = [](float now, float prev, float sgn) { return now * sgn > 0.5f && prev * sgn <= 0.5f; };
-        if (edge(in.move.y, prevMove.y, -1)) shop.row = (shop.row + 1) % 3;
-        if (edge(in.move.y, prevMove.y, 1)) shop.row = (shop.row + 2) % 3;
+        if (edge(in.move.y, prevMove.y, -1)) shop.row = (shop.row + 1) % 4;
+        if (edge(in.move.y, prevMove.y, 1)) shop.row = (shop.row + 3) % 4;
         int dir = edge(in.move.x, prevMove.x, 1) ? 1 : (edge(in.move.x, prevMove.x, -1) ? -1 : 0);
         if (dir) {
             if (shop.row == 0) shop.color = (shop.color + dir + n) % n;
             if (shop.row == 1) shop.finish = (shop.finish + dir + 4) % 4;
             if (shop.row == 2) shop.tint = (shop.tint + dir + 4) % 4;
+            if (shop.row == 3) shop.engine = (shop.engine + dir + 4) % 4;
             shopPreview();
         }
         if (in.jump && !prevJump) shopClose(true);
@@ -158,12 +165,14 @@ public:
         static const char* finEn[4] = {"Gloss", "Metallic", "Pearl", "Matte"};
         const char* tintAr[4] = {L("Clear", "\xd8\xb4\xd9\x81\xd8\xa7\xd9\x81"), L("Light", "\xd8\xae\xd9\x81\xd9\x8a\xd9\x81"), L("Medium", "\xd9\x85\xd8\xaa\xd9\x88\xd8\xb3\xd8\xb7"), L("Dark", "\xd8\xba\xd8\xa7\xd9\x85\xd9\x82")};
         float pw = 430 * s, px = W - pw - 30 * s, py = 110 * s, rh = 64 * s;
-        ui.rect(px, py, pw, 90 * s + rh * 3 + 70 * s, vec4(0.02f, 0.03f, 0.05f, 0.78f), 16 * s);
+        ui.rect(px, py, pw, 90 * s + rh * 4 + 70 * s, vec4(0.02f, 0.03f, 0.05f, 0.78f), 16 * s);
         ui.text(px + pw - 24 * s, py + 18 * s, 34 * s, L("WORKSHOP", "\xd8\xa7\xd9\x84\xd9\x88\xd8\xb1\xd8\xb4\xd8\xa9"), vec4(1, 0.85f, 0.3f, 1), UI::Right);
         
-        const char* labels[3] = {L("Colour", "\xd8\xa7\xd9\x84\xd9\x84\xd9\x88\xd9\x86"), L("Finish", "\xd8\xa7\xd9\x84\xd8\xaa\xd8\xb4\xd8\xb7\xd9\x8a\xd8\xa8"), L("Window tint", "\xd8\xaa\xd8\xb8\xd9\x84\xd9\x8a\xd9\x84 \xd8\xa7\xd9\x84\xd8\xb2\xd8\xac\xd8\xa7\xd8\xac")};
-        std::string vals[3] = {L(c[shop.color].en, c[shop.color].ar), finAr[shop.finish], std::string(tintAr[shop.tint]) + "  " + std::to_string(shop.tint * 30) + "%"};
-        for (int r = 0; r < 3; r++) {
+        const char* labels[4] = {L("Colour", "\xd8\xa7\xd9\x84\xd9\x84\xd9\x88\xd9\x86"), L("Finish", "\xd8\xa7\xd9\x84\xd8\xaa\xd8\xb4\xd8\xb7\xd9\x8a\xd8\xa8"), L("Window tint", "\xd8\xaa\xd8\xb8\xd9\x84\xd9\x8a\xd9\x84 \xd8\xa7\xd9\x84\xd8\xb2\xd8\xac\xd8\xa7\xd8\xac"), L("Engine", "المحرك")};
+        const char* engAr[4] = {L("Stock", "أصلي"), L("Cold-air intake", "فلتر هواء رياضي"), L("+ Intercooler", "+ إنتركولر"), L("Stage 3 tune", "برمجة ستيج 3")};
+        std::string vals[4] = {L(c[shop.color].en, c[shop.color].ar), finAr[shop.finish], std::string(tintAr[shop.tint]) + "  " + std::to_string(shop.tint * 30) + "%",
+                               std::string(engAr[shop.engine]) + "  +" + std::to_string(int(std::lround((Vehicle::stageTorque(shop.engine) - 1.0f) * 100.0f))) + "%"};
+        for (int r = 0; r < 4; r++) {
             float y = py + 80 * s + r * rh;
             bool sel = r == shop.row;
             if (sel) ui.rect(px + 12 * s, y - 6 * s, pw - 24 * s, rh - 8 * s, vec4(1, 0.85f, 0.3f, 0.18f), 10 * s);
@@ -174,7 +183,7 @@ public:
                 ui.rect(px + pw - 150 * s, y + 4 * s, 26 * s, 26 * s, vec4(cc.x, cc.y, cc.z, 1), 13 * s);
             }
         }
-        float y = py + 80 * s + 3 * rh + 4 * s;
+        float y = py + 80 * s + 4 * rh + 4 * s;
         std::string cost = "$" + std::to_string(shopCost());
         ui.text(px + pw - 28 * s, y, 24 * s, L("Cost ", "\xd8\xa7\xd9\x84\xd8\xaa\xd9\x83\xd9\x84\xd9\x81\xd8\xa9 ") + cost, vec4(0.45f, 0.95f, 0.55f, 1), UI::Right);
         ui.text(px + 28 * s, y + 2 * s, 18 * s, "W/S  A/D  Space=OK  F=Exit", vec4(1, 1, 1, 0.55f), UI::Left);
@@ -1538,6 +1547,7 @@ public:
                     }
                 }
                 c->hoodOpen = c->hoodTarget = 1; c->bootOpen = c->bootTarget = std::atoi(getenv("NL_LIDS")) > 1 ? 1.0f : 0.0f;
+                if (getenv("NL_ENGSTAGE")) c->setEngineStage(std::atoi(getenv("NL_ENGSTAGE")));
                 if (getenv("NL_ENGCAM")) { cam.pos = vec3(-103.0f, 1.75f, -334.2f); cam.target = vec3(-104.0f, 0.55f, -331.9f); cam.fov = 0.62f; }
                 else if (getenv("NL_EXHCAM")) { cam.pos = vec3(-105.3f, 0.5f, -325.9f); cam.target = vec3(-104.0f, 0.3f, -328.2f); cam.fov = 0.6f; }
                 else { cam.pos = getenv("NL_LIDBACK") ? vec3(-99.0f, 2.3f, -325.2f) : vec3(-99.0f, 2.3f, -335.4f); cam.target = vec3(-104.0f, 0.6f, -330.3f); cam.fov = 0.7f; }
@@ -1741,7 +1751,7 @@ public:
         if (introOn && introUpdate(dt, touched)) touched = Input();
         touchUI = false;
         taps.clear();
-        if (touched.touchControls) applyTouch(touched);
+        if (touched.touchControls || getenv("NL_TOUCH")) applyTouch(touched);   // NL_TOUCH: test shots of the phone controls
         lifeInput(touched);
         if (settingsOpen) dt = 0.0f;   // the settings menu pauses the world
         t += dt;
