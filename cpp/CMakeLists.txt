@@ -46,6 +46,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
   if(NL_METALANGLE_DIR AND EXISTS "${NL_METALANGLE_DIR}/MetalANGLE.framework")
     set(NL_GPU_CAP "metal")
     target_compile_definitions(neon_engine PUBLIC NL_METAL=1)
+    target_compile_definitions(NeonLegacy PRIVATE NL_METAL=1)
     target_compile_options(neon_engine PUBLIC "-F${NL_METALANGLE_DIR}")
     target_include_directories(neon_engine PUBLIC "${NL_METALANGLE_DIR}/MetalANGLE.framework/Headers")
     target_link_libraries(NeonLegacy neon_engine "-F${NL_METALANGLE_DIR}" "-framework MetalANGLE" "-framework Metal" "-weak_framework MetalFX"
@@ -70,7 +71,6 @@ if(CMAKE_SYSTEM_NAME STREQUAL "iOS")
     XCODE_ATTRIBUTE_TARGETED_DEVICE_FAMILY "1,2"
     XCODE_ATTRIBUTE_CLANG_ENABLE_OBJC_ARC YES
     XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME "AppIcon"
-    XCODE_ATTRIBUTE_GCC_PREPROCESSOR_DEFINITIONS "GLES_SILENCE_DEPRECATION=1"
     XCODE_ATTRIBUTE_SKIP_INSTALL NO
     XCODE_ATTRIBUTE_INSTALL_PATH "$(LOCAL_APPS_DIR)")
   target_compile_definitions(neon_engine PUBLIC GLES_SILENCE_DEPRECATION=1)
