@@ -23,7 +23,9 @@ cp -a "$ROOT/web/assets" "$STAGE/assets/web_assets"
 cp -a "$ROOT/godot/assets" "$STAGE/assets/godot_assets"
 [ -d "$ROOT/NeonLegacy/Resources" ] && cp -a "$ROOT/NeonLegacy/Resources" "$STAGE/assets/Resources"
 find "$STAGE/assets" -name '*_8k.*' -delete
-"$BT/aapt2" link -o "$OUT/base.apk" --manifest "$ROOT/cpp/android/AndroidManifest.xml" -I "$JAR"
+# the launcher icon (res/mipmap-*)
+"$BT/aapt2" compile --dir "$ROOT/cpp/android/res" -o "$OUT/res.zip"
+"$BT/aapt2" link -o "$OUT/base.apk" --manifest "$ROOT/cpp/android/AndroidManifest.xml" -I "$JAR" -R "$OUT/res.zip" --auto-add-overlay
 ( cd "$STAGE" && zip -q -r -n .jpg:.png:.glb:.ktx:.ogg "$OUT/base.apk" lib assets )
 "$BT/zipalign" -P 16 -f 4 "$OUT/base.apk" "$OUT/aligned.apk"
 if [ ! -f "$KS" ]; then
@@ -32,5 +34,5 @@ if [ ! -f "$KS" ]; then
 fi
 "$BT/apksigner" sign --ks "$KS" --ks-pass pass:neonlegacy --key-pass pass:neonlegacy --out "$OUT/NeonLegacy.apk" "$OUT/aligned.apk"
 "$BT/apksigner" verify "$OUT/NeonLegacy.apk"
-rm -f "$OUT/base.apk" "$OUT/aligned.apk"
+rm -f "$OUT/base.apk" "$OUT/aligned.apk" "$OUT/res.zip"; rm -rf "$OUT/stage"
 ls -la "$OUT/NeonLegacy.apk"
