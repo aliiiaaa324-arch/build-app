@@ -1353,10 +1353,11 @@ CarModel* CarModel::getGlb(const std::string& id, CarType t) {
                     std::vector<Vertex> ev; std::vector<uint32_t> ei;
                     m->engineMesh.subs.clear(); m->engStage.clear(); m->engMats.clear();
                     const EngineKit& kit = engineKit(m->engineName);
-                    float ex1 = x1 - 0.14f, ebw = bw * 0.74f;   // in front: the radiator; at the sides: battery, reservoirs, towers
+                    float ex1 = x1 - 0.11f, ebw = bw * 0.74f;   // in front: the radiator; at the sides: battery, reservoirs, towers
                     // real lengths of the block with its accessories (m): straight six, big V8 diesel, flat six
                     float realLen = m->engineName == "v8diesel" ? 1.05f : m->engineName == "boxer6" ? 0.78f : 0.88f;
-                    fitEngine(kit, realLen, x0, ex1, yTop - depth, yTop, zc, ebw, 0, 2, ev, ei, m->engineMesh.subs, m->engStage, m->engMats);
+                    float ex0 = x0 - std::clamp(realLen - (ex1 - x0), 0.0f, 0.3f);   // a bay shorter than the engine: its back runs under the cowl
+                    fitEngine(kit, realLen, ex0, ex1, yTop - depth, yTop, zc, ebw, 0, 2, ev, ei, m->engineMesh.subs, m->engStage, m->engMats);
                     if (m->engineName != "i6turbo")
                         fitEngine(engineKit("i6turbo"), 0.88f * std::min(1.0f, (ex1 - x0) * 0.97f / 0.88f), x0, ex1, yTop - depth, yTop, zc, ebw, 1, 2, ev, ei, m->engineMesh.subs, m->engStage, m->engMats);
                     {   // the rest of the bay round it
@@ -2490,7 +2491,7 @@ void Vehicle::submit(Renderer& r, const Camera& cam) {
                 // the bay is painted in the body colour at the factory, a little duller (no clear coat polish) and
                 // dusty; the engine sits in it in its own metal and plastic colours
                 // (models with a painted livery texture: their colour is not known here, a dark graphite primer instead)
-                bayPaint.tint = model->paintable ? paintRGB * 0.62f + vec3(0.01f, 0.01f, 0.01f) : vec3(0.07f, 0.072f, 0.075f);
+                bayPaint.tint = model->paintable ? paintRGB * 0.45f + vec3(0.012f, 0.012f, 0.012f) : vec3(0.07f, 0.072f, 0.075f);
                 bayPaint.roughness = 0.42f; bayPaint.metallic = 0.15f; bayPaint.specular = 0.5f; bayPaint.twoSided = true;
                 put(model->bayMesh, model->bayMesh.subs[0], &bayPaint, X);
             }
