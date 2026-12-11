@@ -16,7 +16,8 @@ xcodebuild build -project "$SRC/ios/xcode/OpenGLES.xcodeproj" -scheme MetalANGLE
   -destination 'generic/platform=iOS' -derivedDataPath "$SRC/dd" \
   IPHONEOS_DEPLOYMENT_TARGET=15.0 ONLY_ACTIVE_ARCH=NO ARCHS=arm64 \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | grep -E "error:|warning: unable|BUILD" || true
-FW=$(find "$SRC/dd" -path '*Release-iphoneos/MetalANGLE.framework' -type d | head -1)
+FW="$SRC/dd/Build/Products/Release-iphoneos/MetalANGLE.framework"   # not the link stub under Intermediates.noindex
+[ -d "$FW" ] || FW=$(find "$SRC/dd/Build/Products" -path '*Release-iphoneos/MetalANGLE.framework' -type d | head -1)
 test -n "$FW"
 find "$FW" -maxdepth 3 | head -40
 ok "$FW" || { echo "MetalANGLE.framework is incomplete (no binary or GLES3 headers)"; exit 1; }
