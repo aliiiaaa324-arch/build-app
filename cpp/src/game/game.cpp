@@ -1683,6 +1683,7 @@ public:
             myCar = nullptr;   // the line-up takes the kerb (a car left there would end up underneath)
             for (auto& v : parked) v.reset();
             parked.erase(std::remove(parked.begin(), parked.end(), nullptr), parked.end());
+            traffic.clearKerbNear(vec3(-102.0f, 0, -325.0f), 25.0f);   // no kerb-parked car between the camera and the model
             int n = one ? 1 : 5;
             bool night = s == "carnight" || getenv("NL_NIGHT");
             tod.hour = night ? 21.3f : 15.6f;
@@ -1711,7 +1712,7 @@ public:
                 else { cam.pos = getenv("NL_LIDBACK") ? vec3(-99.0f, 2.3f, -325.2f) : vec3(-99.0f, 2.3f, -335.4f); cam.target = vec3(-104.0f, 0.6f, -330.3f); cam.fov = 0.7f; }
             }
             else if (getenv("NL_WHEELCAM")) { cam.pos = vec3(-109.5f, 0.2f, -328.4f); cam.target = vec3(-104.0f, 0.2f, -328.4f); cam.fov = 0.45f; }   // wheel at ground level
-            else { cam.pos = vec3(-97.0f, 1.6f, -337.0f); cam.target = vec3(-104.0f, 0.8f, -318.0f); cam.fov = 0.85f; }
+            else if (!one) { cam.pos = vec3(-97.0f, 1.6f, -337.0f); cam.target = vec3(-104.0f, 0.8f, -318.0f); cam.fov = 0.85f; }
             return true;
         }
         if (s == "settings" || s == "settings_ar") {

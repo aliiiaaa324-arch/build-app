@@ -28,7 +28,10 @@ int loadProp(const char* id) {
         mt.tint = vec3(g.baseColor.x, g.baseColor.y, g.baseColor.z);
         mt.roughness = g.roughness; mt.metallic = g.metal ? g.metallic : std::min(g.metallic, 0.6f);
         mt.twoSided = g.doubleSided; mt.alphaTest = g.mask;
-        if (g.blend) { mt.opacity = std::max(0.08f, g.baseColor.w); mt.twoSided = true; mt.castShadow = false; }
+        // whole models exported as "blend" (fridges, produce stands) draw as ghosts: with a texture, cut its holes
+        // instead (alpha test); only untextured see-through parts (bottle glass) stay blended
+        if (g.blend && g.albedo) { mt.alphaTest = true; mt.twoSided = true; }
+        else if (g.blend) { mt.opacity = std::max(0.08f, g.baseColor.w); mt.twoSided = true; mt.castShadow = false; }
         M.mats.push_back(mt);
     }
     if (M.mats.empty()) M.mats.push_back(Material());
@@ -61,7 +64,7 @@ void buildMarket() {
     for (const char* id : {"mk_shelves", "mk_fridge", "mk_produce", "mk_props", "mk_bag"}) loadProp(id);
     // materials: scanned tiles, office ceiling, painted plaster, brushed steel
     Material* floor = marketMat({1, 1, 1}, 0.4f);
-    soft::texture(floor, "mk_floor", 1.2f, false); floor->roughness = 0.35f;
+    soft::texture(floor, "mk_floor", 0.6f, false); floor->roughness = 0.5f;
     Material* ceil = marketMat({1, 1, 1}, 0.9f);
     soft::texture(ceil, "mk_ceiling", 1.2f, false);
     Material* wall = marketMat({0.93f, 0.93f, 0.9f}, 0.9f);
