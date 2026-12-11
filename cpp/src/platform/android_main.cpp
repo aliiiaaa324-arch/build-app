@@ -11,6 +11,7 @@
 #include <android/log.h>
 #include <android_native_app_glue.h>
 #include <unistd.h>
+#include <dlfcn.h>
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
@@ -81,6 +82,11 @@ bool initDisplay(Engine& e) {
     if (e.surface == EGL_NO_SURFACE) { LOGE("eglCreateWindowSurface failed"); return false; }
     if (!eglMakeCurrent(e.display, e.surface, e.surface, e.context)) { LOGE("eglMakeCurrent failed"); return false; }
     eglSwapInterval(e.display, 1);
+    // strong phones (4K / 8K textures): ask the screen for up to 120 Hz; the others stay at 60
+    // (ANativeWindow_setFrameRate is Android 11+, looked up at run time: the app still starts on 8-10)
+    using SetFrameRate = int32_t (*)(ANativeWindow*, float, int8_t);
+    if (auto setRate = (SetFrameRate)dlsym(RTLD_DEFAULT, "ANativeWindow_setFrameRate"))
+        setRate(e.app->window, nl::TextureCache::maxSize() >= 4096 ? 120.0f : 60.0f, 0);
     eglQuerySurface(e.display, e.surface, EGL_WIDTH, &e.w);
     eglQuerySurface(e.display, e.surface, EGL_HEIGHT, &e.h);
     LOGI("surface %dx%d, GL %s", e.w, e.h, (const char*)glGetString(GL_VERSION));

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds NeonLegacy.apk (arm64) from the C++ engine.
 # usage: tools/build_apk.sh <android-sdk-dir> <out-dir> [keystore]
+#   NL_APK=lite: the medium / weak phone build (2K textures only: smaller download, less memory)
 #   the SDK needs: ndk;27.2.12479018  build-tools;34.0.0  platforms;android-34
 #   without a keystore a local self-signed one is made (fine for installing the APK yourself)
 set -euo pipefail
@@ -22,7 +23,9 @@ cp -a "$ROOT/cpp/assets" "$STAGE/assets/assets"
 cp -a "$ROOT/web/assets" "$STAGE/assets/web_assets"
 cp -a "$ROOT/godot/assets" "$STAGE/assets/godot_assets"
 [ -d "$ROOT/NeonLegacy/Resources" ] && cp -a "$ROOT/NeonLegacy/Resources" "$STAGE/assets/Resources"
-# every texture ships (2K / 4K / 8K): the game picks the size by the device's memory
+# high (default): every texture ships (2K / 4K / 8K) and the game picks the size by the device's memory.
+# lite: the 4K and 8K variants are left out, the game falls back to 2K
+if [ "${NL_APK:-high}" = lite ]; then find "$STAGE/assets" -type f \( -iname '*_4k.*' -o -iname '*_8k.*' \) -delete; fi
 # the launcher icon (res/mipmap-*)
 "$BT/aapt2" compile --dir "$ROOT/cpp/android/res" -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/base.apk" --manifest "$ROOT/cpp/android/AndroidManifest.xml" -I "$JAR" -R "$OUT/res.zip" --auto-add-overlay

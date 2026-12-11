@@ -324,6 +324,8 @@ private:
     // texture quality by the device's memory: 2K up to 4 GB, 4K up to 8 GB, 8K above (iPad Pro / Mac)
     unsigned long long mem = NSProcessInfo.processInfo.physicalMemory;
     nl::TextureCache::maxSize() = mem > 9ull * 1024 * 1024 * 1024 ? 8192 : (mem > 5ull * 1024 * 1024 * 1024 ? 4096 : 2048);
+    // strong devices (4K / 8K textures): 60 to 120 fps on ProMotion screens (Info.plist lifts the phone's 60 Hz limit)
+    if (nl::TextureCache::maxSize() >= 4096) self.preferredFramesPerSecond = 120;
     nl::loadLanguage();
     // graphics preset by the device until the player picks one in Settings: Low up to 4 GB (older phones),
     // Medium up to 6 GB, High up to 9 GB, Ultra above
