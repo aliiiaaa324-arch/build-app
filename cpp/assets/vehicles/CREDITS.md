@@ -13,3 +13,4 @@ materials renamed, textures resized (tools/sf_cars.py).
 - `sf_naran.glb`: "2024 NARAN Hyper Coupe" by DisneyCars (supercarmodels), CC Attribution, https://sketchfab.com/3d-models/2024-naran-hyper-coupe-41cd0fb2111744f7b6407c0f3ffd254d
 - `sf_ontario.glb`: "Roch Ontario X7" by oakar258 (oakar258), CC Attribution, https://sketchfab.com/3d-models/roch-ontario-x7-7cf3226824a94b0d909a7ba0949bb5fe
 - `sf_pickup.glb`: "pickup" by taeemtasbi (taeemtasbi), CC Attribution, https://sketchfab.com/3d-models/pickup-624e583ed005401881b200a26a7f226f. Modified: maker badge removed from the grille (tools/remove_badge.py).
+- `sf_overland.glb`: "4x4 Overland SUV - Off-road Vehicle (PBR)", from Fab (fab.com), supplied by the game's owner from their Fab library and used under the Fab licence of that listing. Converted from USDZ (tools/usd2glb.py), fitted with tools/sf_cars.py.

@@ -150,5 +150,21 @@
   "kind": "car",
   "class": "van",
   "skip": true
+ },
+ "sf_overland": {
+  "src": "overland.glb",
+  "length": 5.0,
+  "front": "+z",
+  "kind": "car",
+  "class": "suv",
+  "paint": "^body_paint$",
+  "wheel_re": "wheel_(front|rear)",
+  "steer_re": "steering",
+  "roles": {
+   "^glass_front$": "head",
+   "^glass_rear$": "tail",
+   "^glass$": "glass"
+  },
+  "credit": "4x4 Overland SUV (Fab)"
  }
 }

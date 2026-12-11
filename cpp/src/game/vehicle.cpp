@@ -242,7 +242,7 @@ const EngineKit& engineKit(const std::string& name) {
 /// straight six in everything else
 std::string engineFor(const std::string& id) {
     if (const char* e = getenv("NL_ENGINE")) return e;   // shots: try another engine in a bay
-    for (const char* s : {"pickup", "suv", "military", "ontario", "truck", "van"}) if (id.find(s) != std::string::npos) return "v8diesel";
+    for (const char* s : {"pickup", "suv", "military", "ontario", "truck", "van", "overland"}) if (id.find(s) != std::string::npos) return "v8diesel";
     for (const char* s : {"coupe", "naran", "goblin"}) if (id.find(s) != std::string::npos) return "boxer6";
     return "i6turbo";
 }
@@ -454,12 +454,12 @@ CarModel* CarModel::get(CarType t) {
 std::string CarModel::pickId(CarType t, uint32_t seed) {
     // modelled cars (Sketchfab, CC BY; tools/sf_cars.py) for everyday traffic; credits in assets/vehicles/CREDITS.md
     static const char* sedans[] = {"sf_hatch", "sf_hatch2", "sf_gourami", "sedan_silver", "sf_ontario", "sf_naran", "sf_smallsuv", "lux_sedan"};
-    static const char* suvs[] = {"sf_smallsuv", "sf_ontario", "sf_pickup", "sf_goblin"};
+    static const char* suvs[] = {"sf_smallsuv", "sf_ontario", "sf_pickup", "sf_goblin", "sf_overland"};
     static const char* sports[] = {"sf_goblin", "sf_coupe", "sf_naran"};
     switch (t) {
     case CarType::Taxi: return "taxi_white";
     case CarType::Police: return seed % 3 ? "police" : "police_suv";
-    case CarType::SUV: return suvs[seed % 4];
+    case CarType::SUV: return suvs[seed % 5];
     case CarType::Sports: return sports[seed % 3];
     default: return sedans[seed % 8];
     }
@@ -1389,6 +1389,11 @@ CarModel* CarModel::getGlb(const std::string& id, CarType t) {
                 m->bayMesh.subs.push_back({0, uint32_t(accI.size()), 0});
                 m->bayMesh.upload(accV, accI);
                 std::fprintf(stderr, "car %s %s %zu tris\n", id.c_str(), end == 0 ? "bonnet" : "boot", moved);
+                if (getenv("NL_LIDDUMP")) for (auto& [mt, l] : lid) {
+                    float y0_ = 1e9f, y1_ = -1e9f, z0_ = 1e9f, z1_ = -1e9f, xx0 = 1e9f, xx1 = -1e9f;
+                    for (uint32_t k : l) { y0_ = std::min(y0_, v[k].p.y); y1_ = std::max(y1_, v[k].p.y); z0_ = std::min(z0_, v[k].p.z); z1_ = std::max(z1_, v[k].p.z); xx0 = std::min(xx0, v[k].p.x); xx1 = std::max(xx1, v[k].p.x); }
+                    std::fprintf(stderr, "  lid mat %d %s: %zu tris x %.2f..%.2f y %.2f..%.2f z %.2f..%.2f\n", mt, size_t(mt) < G.materials.size() ? G.materials[size_t(mt)].name.c_str() : "?", l.size() / 3, xx0, xx1, y0_, y1_, z0_, z1_);
+                }
             } else {
                 for (auto& [mt, l] : lid) byMat[mt].insert(byMat[mt].end(), l.begin(), l.end());
             }
