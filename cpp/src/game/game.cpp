@@ -1706,7 +1706,7 @@ public:
                 if (one && s.compare(4, 4, "taxi") == 0) ct = CarType::Taxi;
                 if (one && s.compare(4, 6, "police") == 0) ct = CarType::Police;
                 parked.back()->create(phys, ct, vec3(-104.0f, 0, -330 + i * 6.5f), PI * 0.5f, lin(col), !getenv("NL_KINE"), one ? s.c_str() + 4 : lineup[i]);
-                parked.back()->lightsOn = night;
+                parked.back()->lightsOn = night || one;   // single-car photos: headlights and tail lights on
             }
             if (one) {
                 cam.target = vec3(-104.0f, 0.7f, -330.3f);
