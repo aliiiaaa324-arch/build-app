@@ -11,6 +11,8 @@ Lang& language();
 bool& subtitles();
 /// graphics preset the player picked in Settings (-1 = not chosen: the device default)
 int& savedQuality();
+/// phone driving controls: 0 analogue stick, 1 arrows + pedals, 2 steering wheel + pedals
+int& driveControls();
 inline bool arabic() { return language() == Lang::AR; }
 inline const char* L(const char* en, const char* ar) { return arabic() ? ar : en; }
 inline const std::string& L(const std::string& en, const std::string& ar) { return arabic() ? ar : en; }

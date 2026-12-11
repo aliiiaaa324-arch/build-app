@@ -1132,7 +1132,7 @@ void drawPhone(float s) {
 // ---------------------------------------------------------------------------------------------------------------
 // settings menu (Esc / Start / MENU button): pauses the world. Rows: resume, graphics, render resolution,
 // subtitles, language
-enum { SET_RESUME, SET_QUALITY, SET_RES, SET_SUBS, SET_LANG, SET_COUNT };
+enum { SET_RESUME, SET_QUALITY, SET_RES, SET_DRIVE, SET_SUBS, SET_LANG, SET_COUNT };
 struct SettingsLayout { float x, y, w, rowH, top; };
 SettingsLayout settingsLayout() const {
     float W = float(R.width()), H = float(R.height()), s = H / 720.0f;
@@ -1154,6 +1154,11 @@ std::string settingsValue(int i) const {
             if (fixedRes) { std::snprintf(b, sizeof b, "%d%%", int(R.renderScale() * 100 + 0.5f)); return b; }
             return L("Auto", "تلقائي");
         case SET_SUBS: return subtitles() ? L("On", "تشغيل") : L("Off", "إيقاف");
+        case SET_DRIVE: {
+            static const char* en[3] = {"Analogue", "Arrows", "Steering wheel"};
+            static const char* ar[3] = {"أنالوق", "أسهم", "دركسون"};
+            return L(en[driveControls() % 3], ar[driveControls() % 3]);
+        }
         case SET_LANG: return arabic() ? "العربية" : "English";
         default: return "";
     }
@@ -1184,6 +1189,7 @@ void settingsNav(bool up, bool down, bool select, bool back) {
             break;
         }
         case SET_SUBS: subtitles() = !subtitles(); break;
+        case SET_DRIVE: driveControls() = (driveControls() + 1) % 3; break;
         case SET_LANG: language() = arabic() ? Lang::EN : Lang::AR; break;
     }
     saveLanguage();
@@ -1201,8 +1207,8 @@ void drawSettings(float s) {
     float xa = ar ? l.x + l.w - 34 * s : l.x + 34 * s, xb = ar ? l.x + 34 * s : l.x + l.w - 34 * s;
     UI::Align la = ar ? UI::Right : UI::Left, lb = ar ? UI::Left : UI::Right;
     ui.text(xa, l.y + 26 * s, 34 * s, L("SETTINGS", "الإعدادات"), vec4(1, 1, 1, 1), la, false);
-    static const char* en[SET_COUNT] = {"Resume", "Graphics quality", "Resolution", "Subtitles", "Language"};
-    static const char* arT[SET_COUNT] = {"متابعة اللعب", "جودة الرسومات", "الدقة", "الترجمة", "اللغة"};
+    static const char* en[SET_COUNT] = {"Resume", "Graphics quality", "Resolution", "Driving controls", "Subtitles", "Language"};
+    static const char* arT[SET_COUNT] = {"متابعة اللعب", "جودة الرسومات", "الدقة", "تحكم القيادة", "الترجمة", "اللغة"};
     for (int i = 0; i < SET_COUNT; i++) {
         float ry = l.top + i * l.rowH;
         if (i == settingsSel) ui.rect(l.x + 16 * s, ry + 4 * s, l.w - 32 * s, l.rowH - 8 * s, vec4(accent.x, accent.y, accent.z, 0.22f), 12 * s);

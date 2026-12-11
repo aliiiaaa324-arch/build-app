@@ -238,11 +238,16 @@ public:
     void drawHud(float dt);
     // ---- on-screen controls (iPhone): floating joystick on the left, look by dragging on the right, action buttons
     struct TouchBtn { const char* ar; const char* en; vec2 c; float r; bool held = false; bool show = true; };
-    enum { B_FIRE, B_JUMP, B_SPRINT, B_ENTER, B_CAMERA, B_HERO, B_MENU, B_COUNT };
+    enum { B_FIRE, B_JUMP, B_SPRINT, B_ENTER, B_CAMERA, B_HERO, B_MENU, B_LEFT, B_RIGHT, B_GAS, B_PEDAL, B_COUNT };
     std::vector<vec2> taps;   // fingers that touched down this frame (menus)
     TouchBtn btns[B_COUNT];
     bool touchUI = false;
     int joyId = -1, lookId = -1;
+    // steering wheel controls: the finger on the wheel turns it (angle from where it landed)
+    int wheelId = -1;
+    float wheelLast = 0, wheelAng = 0;
+    vec2 wheelC; float wheelR = 0;
+    bool pedalMode() const { return (myCar || myBoat) && driveControls() != 0; }
     vec2 joyOrigin, joyKnob, lookLast;
     std::vector<int> knownIds;
     void layoutTouch() {
@@ -256,6 +261,16 @@ public:
         btns[B_HERO] = {L("HERO", "\xd8\xaa\xd8\xa8\xd8\xaf\xd9\x8a\xd9\x84"), "HERO", vec2(W - 60 * u, 310 * u), 32 * u};
         btns[B_MENU] = {L("MENU", "\xd8\xa7\xd9\x84\xd9\x82\xd8\xa7\xd8\xa6\xd9\x85\xd8\xa9"), "MENU", vec2(W - 60 * u, 150 * u), 30 * u};
         btns[B_FIRE].show = !car;
+        // arrows / steering wheel: pedals on the right (gas, brake-then-reverse), the handbrake above them
+        bool pedals = car && driveControls() != 0;
+        btns[B_LEFT] = {"", "", vec2(300 * u, H - 110 * u), 52 * u};
+        btns[B_RIGHT] = {"", "", vec2(450 * u, H - 110 * u), 52 * u};
+        btns[B_GAS] = {L("GAS", "بنزين"), "GAS", vec2(W - 110 * u, H - 140 * u), 62 * u};
+        btns[B_PEDAL] = {L("BRAKE", "فرامل"), "BRAKE", vec2(W - 250 * u, H - 105 * u), 50 * u};
+        btns[B_LEFT].show = btns[B_RIGHT].show = pedals && driveControls() == 1;
+        btns[B_GAS].show = btns[B_PEDAL].show = pedals;
+        if (pedals) { btns[B_JUMP].c = vec2(W - 250 * u, H - 235 * u); btns[B_JUMP].r = 38 * u; btns[B_JUMP].en = "HANDBRAKE"; btns[B_JUMP].ar = L("HANDBRAKE", "فرامل يد"); }
+        wheelC = vec2(370 * u, H - 165 * u); wheelR = 92 * u;
         btns[B_SPRINT].show = !car;
         btns[B_CAMERA].show = car;
         btns[B_HERO].show = !car;
@@ -265,23 +280,42 @@ public:
         layoutTouch();
         float W = float(R.width()), H = float(R.height()), u = H / 720.0f;
         for (auto& b : btns) b.held = false;
-        bool joySeen = false, lookSeen = false;
+        bool joySeen = false, lookSeen = false, wheelSeen = false;
+        bool wheelMode = pedalMode() && driveControls() == 2;
         vec2 look;
         for (int i = 0; i < in.touchCount; i++) {
             const TouchPoint& tp = in.touches[i];
             bool isNew = std::find(knownIds.begin(), knownIds.end(), tp.id) == knownIds.end();
             if (isNew) taps.push_back(tp.p);
             if (tp.id == joyId) { joySeen = true; joyKnob = tp.p; continue; }
+            if (tp.id == wheelId) {
+                wheelSeen = true;
+                float a = std::atan2(tp.p.y - wheelC.y, tp.p.x - wheelC.x), d = a - wheelLast;
+                while (d > PI) d -= TAU;
+                while (d < -PI) d += TAU;
+                wheelAng = clampf(wheelAng + d, -PI * 0.75f, PI * 0.75f);
+                wheelLast = a;
+                continue;
+            }
             if (tp.id == lookId) { lookSeen = true; look = look + (tp.p - lookLast); lookLast = tp.p; continue; }
             bool onBtn = false;
             for (auto& b : btns)
                 if (b.show && length(tp.p - b.c) < b.r * 1.15f) { b.held = true; onBtn = true; }
             if (onBtn || !isNew) continue;
             // a new finger: left half lower part starts the joystick where it lands; anywhere else drags the camera
-            if (joyId < 0 && tp.p.x < W * 0.45f && tp.p.y > H * 0.3f) { joyId = tp.id; joyOrigin = joyKnob = tp.p; joySeen = true; }
+            if (wheelMode && wheelId < 0 && length(tp.p - wheelC) < wheelR * 1.25f) {
+                wheelId = tp.id; wheelSeen = true; wheelLast = std::atan2(tp.p.y - wheelC.y, tp.p.x - wheelC.x);
+            } else if (!pedalMode() && joyId < 0 && tp.p.x < W * 0.45f && tp.p.y > H * 0.3f) { joyId = tp.id; joyOrigin = joyKnob = tp.p; joySeen = true; }
             else if (lookId < 0) { lookId = tp.id; lookLast = tp.p; lookSeen = true; }
         }
         if (!joySeen) joyId = -1;
+        if (!wheelSeen) { wheelId = -1; wheelAng *= 0.8f; if (std::fabs(wheelAng) < 0.01f) wheelAng = 0; }   // let go: it centres itself
+        if (pedalMode()) {
+            float steer = driveControls() == 2 ? clampf(wheelAng / (PI * 0.5f), -1.0f, 1.0f)
+                                               : (btns[B_RIGHT].held ? 1.0f : 0.0f) - (btns[B_LEFT].held ? 1.0f : 0.0f);
+            float pedal = (btns[B_GAS].held ? 1.0f : 0.0f) - (btns[B_PEDAL].held ? 1.0f : 0.0f);
+            in.move = vec2(steer, pedal);
+        }
         if (!lookSeen) lookId = -1;
         knownIds.clear();
         for (int i = 0; i < in.touchCount; i++) knownIds.push_back(in.touches[i].id);
@@ -305,15 +339,36 @@ public:
         if (!touchUI) return;
         vec4 edge(1, 1, 1, 0.35f), fill(0.02f, 0.03f, 0.05f, 0.35f), accent(0.914f, 0.722f, 0.373f, 1);
         float H = float(R.height());
-        vec2 base = joyId >= 0 ? joyOrigin : vec2(330 * u, H - 150 * u);
-        vec2 knob = joyId >= 0 ? joyKnob : base;
-        ui.circle(base, 72 * u, fill);
-        ui.ring(base, 72 * u, 2.5f * u, edge);
-        ui.circle(knob, 30 * u, joyId >= 0 ? vec4(accent.x, accent.y, accent.z, 0.85f) : vec4(1, 1, 1, 0.45f));
+        if (!pedalMode()) {
+            vec2 base = joyId >= 0 ? joyOrigin : vec2(330 * u, H - 150 * u);
+            vec2 knob = joyId >= 0 ? joyKnob : base;
+            ui.circle(base, 72 * u, fill);
+            ui.ring(base, 72 * u, 2.5f * u, edge);
+            ui.circle(knob, 30 * u, joyId >= 0 ? vec4(accent.x, accent.y, accent.z, 0.85f) : vec4(1, 1, 1, 0.45f));
+        } else if (driveControls() == 2) {
+            // a steering wheel: rim, three spokes and a hub, turned with the finger; a mark at the top shows centre
+            vec4 rim = wheelId >= 0 ? vec4(accent.x, accent.y, accent.z, 0.8f) : vec4(1, 1, 1, 0.55f);
+            ui.ring(wheelC, wheelR, 14 * u, vec4(0.03f, 0.035f, 0.04f, 0.55f), 64);
+            ui.ring(wheelC, wheelR, 3 * u, rim, 64);
+            ui.ring(wheelC, wheelR - 11 * u, 2 * u, edge, 64);
+            for (float sa : {0.0f, PI, PI * 0.5f}) {   // spokes: left, right and down (screen y grows down)
+                float a = sa + wheelAng;
+                ui.line(wheelC + vec2(std::cos(a), std::sin(a)) * 26.0f * u, wheelC + vec2(std::cos(a), std::sin(a)) * (wheelR - 8 * u), 9 * u, vec4(0.05f, 0.055f, 0.06f, 0.7f));
+            }
+            float top = -PI * 0.5f + wheelAng;
+            ui.line(wheelC + vec2(std::cos(top), std::sin(top)) * (wheelR - 7 * u), wheelC + vec2(std::cos(top), std::sin(top)) * (wheelR + 7 * u), 6 * u, accent);
+            ui.circle(wheelC, 28 * u, vec4(0.05f, 0.055f, 0.06f, 0.75f));
+            ui.ring(wheelC, 28 * u, 2 * u, edge);
+        }
         for (auto& b : btns) {
             if (!b.show) continue;
             ui.circle(b.c, b.r, b.held ? vec4(accent.x, accent.y, accent.z, 0.55f) : fill);
             ui.ring(b.c, b.r, 2.5f * u, b.held ? accent : edge);
+            if (&b == &btns[B_LEFT] || &b == &btns[B_RIGHT]) {   // arrow heads
+                float sg = &b == &btns[B_LEFT] ? -1.0f : 1.0f, a = b.r * 0.45f;
+                ui.tri(b.c + vec2(sg * a, 0), b.c + vec2(-sg * a * 0.6f, -a), b.c + vec2(-sg * a * 0.6f, a), vec4(1, 1, 1, 0.9f));
+                continue;
+            }
             float ts = std::min(22.0f * u, b.r * 0.5f);
             ui.text(b.c.x, b.c.y - ts * 0.45f, ts * 0.8f, L(b.en, b.ar), vec4(1, 1, 1, 0.95f), UI::Center, false);
         }
@@ -1751,6 +1806,7 @@ public:
         if (introOn && introUpdate(dt, touched)) touched = Input();
         touchUI = false;
         taps.clear();
+        if (getenv("NL_DRIVECTRL")) driveControls() = std::atoi(getenv("NL_DRIVECTRL")) % 3;
         if (touched.touchControls || getenv("NL_TOUCH")) applyTouch(touched);   // NL_TOUCH: test shots of the phone controls
         lifeInput(touched);
         if (settingsOpen) dt = 0.0f;   // the settings menu pauses the world

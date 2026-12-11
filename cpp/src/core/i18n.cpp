@@ -8,6 +8,7 @@ namespace nl {
 Lang& language() { static Lang l = Lang::EN; return l; }
 bool& subtitles() { static bool s = true; return s; }
 int& savedQuality() { static int q = -1; return q; }
+int& driveControls() { static int d = 0; return d; }
 
 std::string userDir() {
     const char* home = std::getenv("HOME");
@@ -26,6 +27,7 @@ void loadLanguage() {
         if (k == "language") language() = v == "ar" ? Lang::AR : Lang::EN;
         if (k == "subtitles") subtitles() = v != "off";
         if (k == "quality") savedQuality() = std::atoi(v.c_str());
+        if (k == "drive") driveControls() = std::atoi(v.c_str()) % 3;
     }
 }
 
@@ -34,6 +36,7 @@ void saveLanguage() {
     f << "language " << (arabic() ? "ar" : "en") << "\n";
     f << "subtitles " << (subtitles() ? "on" : "off") << "\n";
     if (savedQuality() >= 0) f << "quality " << savedQuality() << "\n";
+    f << "drive " << driveControls() << "\n";
 }
 
 }  // namespace nl
