@@ -246,6 +246,11 @@ void useAction() {
             if (length(vec2(s.p.x - p.x, s.p.z - p.z)) < 1.7f) { homeUse(s.kind); return; }
         return;
     }
+    if (inMarket) {
+        for (auto& s : marketSpots)
+            if (length(vec2(s.p.x - p.x, s.p.z - p.z)) < 1.7f) { marketUse(s.kind); return; }
+        return;
+    }
     if (inHotel) {
         for (auto& s : hotelSpots)
             if (length(vec2(s.p.x - p.x, s.p.z - p.z)) < 1.7f) { hotelUse(s.kind); return; }
@@ -509,6 +514,8 @@ void lifeUpdate(float dt, const Input& input) {
             static const char* en[7] = {"E  Leave", "E  Sleep 8 hours", "E  Shower", "E  Change clothes", "E  Work out (30 min)", "E  Eat ($8)", "E  Customise home"};
             static const char* ar[7] = {"E  اطلع", "E  نام 8 ساعات", "E  تروش", "E  غير ملابسك", "E  تمرن (30 دقيقة)", "E  كل ($8)", "E  عدل البيت"};
             for (auto& s : homeSpots) if (length(vec2(s.p.x - p.x, s.p.z - p.z)) < 1.7f) { hint = L(en[s.kind], ar[s.kind]); break; }
+        } else if (inMarket) {
+            for (auto& s : marketSpots) if (length(vec2(s.p.x - p.x, s.p.z - p.z)) < 1.7f) { hint = marketHint(s.kind); break; }
         } else if (inHotel) {
             static const char* en[6] = {"E  Check out", "E  Sleep 8 hours", "E  Shower / bath", "E  Minibar ($15)", "E  Room service ($45)", "E  Change clothes"};
             static const char* ar[6] = {"E  اطلع من الفندق", "E  نام 8 ساعات", "E  تروش / حمام", "E  الميني بار ($15)", "E  روم سيرفس ($45)", "E  غير ملابسك"};
@@ -598,7 +605,7 @@ void updateHealth(float dt) {
 
 void updateCops(float dt) {
     vec3 me = myCar ? myCar->position() : player.position();
-    int want = (atHome || inHotel) ? 0 : std::min(3, std::max(0, life.heat.stars - 1));
+    int want = (atHome || inHotel || inMarket) ? 0 : std::min(3, std::max(0, life.heat.stars - 1));
     copT -= dt;
     if (int(cops.size()) < want && copT <= 0) {
         copT = 6.0f;
@@ -1317,7 +1324,7 @@ void lifeSubmit() {
             d.model = mat4();
             R.submit(d);
         }
-    if (!atHome && !inHotel) {
+    if (!atHome && !inHotel && !inMarket) {
         // your front door in the street: a green ring
         DrawItem d;
         d.mesh = &shopMarker; d.sub = {0, shopMarkerCount, 0}; d.mat = &homeMarkMat;

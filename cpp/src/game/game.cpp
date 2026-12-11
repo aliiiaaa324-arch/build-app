@@ -2,6 +2,7 @@
 #include "softbed.h"
 #include "../platform/app.h"
 #include "../render/renderer.h"
+#include "../render/gltf.h"
 #include "../physics/physics.h"
 #include "../world/city.h"
 #include "human.h"
@@ -35,6 +36,7 @@ namespace nl {
 class Game : public App {
 #include "game_life.inl"
 #include "game_hotel.inl"
+#include "game_market.inl"
 #include "game_crash.inl"
 #include "game_intro.inl"
 public:
@@ -1727,6 +1729,25 @@ public:
             cam.pos = sp + vec3(-14, 1.7f, 18); cam.target = sp + vec3(-6, 3.0f, -30); cam.fov = 0.95f;
             return true;
         }
+        if (s == "market") {
+            phoneOpen = false;
+            tod.hour = 11.0f;
+            int st = 0;
+            for (size_t i = 0; i < stores.list.size(); i++) if (stores.list[i].kind == StoreKind::Convenience) { st = int(i); break; }
+            enterMarket(st);
+            vec3 O = marketOrigin;
+            player.body.pos = O + vec3(1.6f, 0.05f, -kMkD + 4.5f);
+            const char* c = getenv("NL_CAM");
+            float v[6];
+            if (c && std::sscanf(c, "%f,%f,%f,%f,%f,%f", v, v + 1, v + 2, v + 3, v + 4, v + 5) == 6) {
+                cam.pos = O + vec3(v[0], v[1], v[2]); cam.target = O + vec3(v[3], v[4], v[5]);
+            } else {
+                cam.pos = O + vec3(kMkW - 1.0f, 2.3f, -kMkD + 1.0f);
+                cam.target = O + vec3(-2.0f, 0.9f, kMkD * 0.5f);
+            }
+            cam.fov = 1.15f;
+            return true;
+        }
         if ((s == "hotel" || s == "hotelsuite" || s == "hotelpent") && !hotels.empty()) {
             phoneOpen = false;
             hotelIdx = 0;
@@ -1970,7 +1991,8 @@ public:
             int atDoor = (!myCar && !tr.car) ? stores.nearDoor(player.position(), 2.2f) : -1;
             storeNear = atPump >= 0 ? atPump : atDoor;
             if (input.enter && !prevEnter && storeNear >= 0 && !shop.open && storeCooldown <= 0) {
-                storeBuy(storeNear, atPump >= 0);
+                if (atPump < 0 && stores.list[size_t(storeNear)].kind == StoreKind::Convenience && !inMarket) enterMarket(storeNear);
+                else storeBuy(storeNear, atPump >= 0);
                 prevEnter = true;
             }
         }
@@ -2077,6 +2099,7 @@ public:
             }
         }
         lifeUpdate(dt, input);
+        if (inMarket) { for (auto& l : marketLamps) frameLights.push_back(l); env.lightScale = std::max(env.lightScale, 1.0f); env.lights = &frameLights; }
         if (inHotel) { for (auto& l : hotelLamps) frameLights.push_back(l); env.lightScale = std::max(env.lightScale, 1.0f); env.lights = &frameLights; }
         if (atHome) { for (auto& l : homeLamps) frameLights.push_back(l); env.lightScale = std::max(env.lightScale, 1.0f); env.lights = &frameLights; }
         R.begin();
@@ -2102,6 +2125,7 @@ public:
         stores.submit(R, cam.pos);
         lifeSubmit();
         hotelSubmit();
+        marketSubmit();
         if (beamCount) {
             auto drawBeam = [&](vec3 p, Material* m) {
                 if (length(p - cam.pos) > 900.0f) return;
