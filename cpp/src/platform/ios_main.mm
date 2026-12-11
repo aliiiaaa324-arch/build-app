@@ -328,10 +328,10 @@ private:
     if (nl::TextureCache::maxSize() >= 4096) self.preferredFramesPerSecond = 120;
     nl::loadLanguage();
     // graphics preset by the device until the player picks one in Settings: Low up to 4 GB (older phones),
-    // Medium up to 6 GB, High up to 9 GB, Ultra above
+    // Medium up to 6 GB, Ultra on the strong ones (Pro iPhones, iPads with M chips), as on the strongest Android phones
     if (nl::savedQuality() < 0) {
         const unsigned long long GB = 1024ull * 1024 * 1024;
-        nl::graphicsQuality().applyPreset(mem <= 4 * GB ? 0 : mem <= 6 * GB ? 1 : mem <= 9 * GB ? 2 : 3);
+        nl::graphicsQuality().applyPreset(mem <= 4 * GB ? 0 : mem <= 6 * GB ? 1 : 3);
     }
 }
 
