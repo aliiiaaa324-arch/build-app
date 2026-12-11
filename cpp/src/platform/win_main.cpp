@@ -125,7 +125,7 @@ static void writeDefaultSettings(const std::string& path) {
          "# shadows: 1024 .. 4096 (overrides the preset), ssao / ssr / sunshafts: on / off\n"
          "# shadows = 4096\n# ssao = on\n# ssr = on\n# sunshafts = on\n"
          "sharpen = 1.0\n"
-         "textures = 4k\n"
+         "# textures: 8k (strong GPUs, 8 GB+ VRAM), 4k, 2k\ntextures = 8k\n"
          "fullscreen = on\nvsync = on\nwidth = 1600\nheight = 900\n"
          "# language: en / ar\nlanguage = en\n"
          "# subtitles of the story scenes: on / off\nsubtitles = on\n"
@@ -157,7 +157,7 @@ int main(int argc, char** argv) {
     std::string up = S.count("upscaler") ? S["upscaler"] : "taau";
     Q.upscaler = up == "off" ? 0 : up == "dlss" ? 2 : 1;
     std::string tex = S["textures"];
-    nl::TextureCache::maxSize() = tex == "8k" ? 8192 : tex == "2k" ? 2048 : tex == "1k" ? 1024 : 4096;
+    nl::TextureCache::maxSize() = tex == "4k" ? 4096 : tex == "2k" ? 2048 : tex == "1k" ? 1024 : 8192;   // full 8K unless lowered
     if (S.count("width")) gW = std::max(640, std::atoi(S["width"].c_str()));
     if (S.count("height")) gH = std::max(360, std::atoi(S["height"].c_str()));
 

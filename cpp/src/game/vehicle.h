@@ -45,7 +45,7 @@ struct CarModel {
     std::vector<uint32_t> glbI;
     // bonnet (front) and boot lid (rear): the top panels split from the body, hinged at the windscreen / at the tail;
     // an engine bay and a boot floor fill the holes when they are open
-    Mesh glbHood, glbBoot, bayMesh;
+    Mesh glbHood, glbBoot, bayMesh, engineMesh;
     // exhaust: muffler, pipe along the floor, tail pipe(s) with chrome tips under the rear bumper (sub 0 chrome, 1 steel)
     Mesh exhMesh;
     vec3 exhTip[2];

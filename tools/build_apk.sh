@@ -22,7 +22,7 @@ cp -a "$ROOT/cpp/assets" "$STAGE/assets/assets"
 cp -a "$ROOT/web/assets" "$STAGE/assets/web_assets"
 cp -a "$ROOT/godot/assets" "$STAGE/assets/godot_assets"
 [ -d "$ROOT/NeonLegacy/Resources" ] && cp -a "$ROOT/NeonLegacy/Resources" "$STAGE/assets/Resources"
-find "$STAGE/assets" \( -name '*_8k.*' -o -name '*_4k.*' \) -delete   # phones use the 2K textures
+# every texture ships (2K / 4K / 8K): the game picks the size by the device's memory
 # the launcher icon (res/mipmap-*)
 "$BT/aapt2" compile --dir "$ROOT/cpp/android/res" -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/base.apk" --manifest "$ROOT/cpp/android/AndroidManifest.xml" -I "$JAR" -R "$OUT/res.zip" --auto-add-overlay

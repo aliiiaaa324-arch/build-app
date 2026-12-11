@@ -55,6 +55,174 @@ void addBox(std::vector<Vertex>& v, std::vector<uint32_t>& idx, vec3 c, vec3 h) 
     for (auto i : b.idx) idx.push_back(base + i);
 }
 
+/// a closed cylinder from a to c (any direction), for hoses, pulleys, caps, reservoirs
+void cylinder(MeshBuilder& b, vec3 a, vec3 c, float r, int seg = 14, bool caps = true) {
+    vec3 ax = c - a;
+    float L = nl::length(ax);
+    if (L < 1e-5f) return;
+    ax = ax * (1.0f / L);
+    vec3 u = std::fabs(ax.y) < 0.9f ? normalize(cross(ax, vec3(0, 1, 0))) : normalize(cross(ax, vec3(1, 0, 0)));
+    vec3 w = cross(ax, u);
+    uint32_t base = uint32_t(b.v.size());
+    for (int i = 0; i <= seg; i++) {
+        float t = 6.2831853f * float(i) / float(seg);
+        vec3 n = u * std::cos(t) + w * std::sin(t);
+        b.add(a + n * r, n, vec2(float(i) / seg, 0));
+        b.add(c + n * r, n, vec2(float(i) / seg, 1));
+    }
+    for (int i = 0; i < seg; i++) {
+        uint32_t k = base + uint32_t(i) * 2;
+        float t = 6.2831853f * (i + 0.5f) / seg;
+        vec3 n = u * std::cos(t) + w * std::sin(t);
+        b.tri(k, k + 1, k + 3, n); b.tri(k, k + 3, k + 2, n);
+    }
+    if (!caps) return;
+    for (int e = 0; e < 2; e++) {
+        vec3 o = e ? c : a, n = e ? ax : ax * -1.0f;
+        uint32_t ctr = b.add(o, n, vec2(0.5f, 0.5f)), first = uint32_t(b.v.size());
+        for (int i = 0; i <= seg; i++) {
+            float t = 6.2831853f * float(i) / float(seg);
+            b.add(o + (u * std::cos(t) + w * std::sin(t)) * r, n, vec2(0.5f + 0.5f * std::cos(t), 0.5f + 0.5f * std::sin(t)));
+        }
+        for (int i = 0; i < seg; i++) b.tri(ctr, first + uint32_t(i), first + uint32_t(i) + 1, n);
+    }
+}
+
+/// a bent hose through a few points (rubber)
+void hose(MeshBuilder& b, std::initializer_list<vec3> pts, float r) {
+    const vec3* prev = nullptr;
+    for (const vec3& p : pts) { if (prev) { cylinder(b, *prev, p, r, 10, false); cylinder(b, p, p + vec3(0.0001f, 0, 0), r, 10, false); } prev = &p; }
+    // round the joints: a short fat ring at every bend
+    for (const vec3& p : pts) { vec3 q = p; cylinder(b, q - vec3(0, r, 0), q + vec3(0, r, 0), r * 1.02f, 10, true); }
+}
+
+/// a detailed engine bay under the bonnet: radiator with fins and fan shroud, aluminium block and head, ribbed
+/// valve cover with coil packs and an oil filler cap, intake plenum and runners, throttle body, air box and intake
+/// duct, accessory belt on its pulleys, battery with terminals and cables, coolant / brake / washer reservoirs,
+/// fuse box, strut towers with top mounts, hoses and a wiring loom. `metal` and `plastic` take their colours from
+/// the vertex colour. Bay: x from x0 (bulkhead) to x1 (radiator), floor at yF, opening at yT, half width bw
+void buildEngineBay(MeshBuilder& metal, MeshBuilder& plastic, float x0, float x1, float yF, float yT, float zc, float bw) {
+    float L = x1 - x0, H = yT - yF;
+    auto C = [](MeshBuilder& b, float r, float g, float bl) { b.color = vec4(r, g, bl, 1); };
+    auto box = [](MeshBuilder& b, vec3 c, vec3 h) { b.box(c, vec3(h.x, 0, 0), vec3(0, h.y, 0), vec3(0, 0, h.z)); };
+    // radiator: core of thin vertical fins between tanks, a black fan shroud behind with the fan's hub
+    float rx = x1 - 0.04f, rz = bw * 0.82f, ry0 = yF + 0.04f, ry1 = yT - 0.05f;
+    C(plastic, 0.06f, 0.06f, 0.065f);
+    box(plastic, vec3(rx, ry1 - 0.025f, zc), vec3(0.03f, 0.025f, rz));     // top tank
+    box(plastic, vec3(rx, ry0 + 0.025f, zc), vec3(0.03f, 0.025f, rz));     // bottom tank
+    C(metal, 0.32f, 0.32f, 0.33f);
+    for (float z = -rz + 0.01f; z < rz; z += 0.012f) box(metal, vec3(rx, (ry0 + ry1) * 0.5f, zc + z), vec3(0.022f, (ry1 - ry0) * 0.5f - 0.05f, 0.0015f));
+    C(plastic, 0.035f, 0.035f, 0.04f);
+    box(plastic, vec3(rx - 0.05f, (ry0 + ry1) * 0.5f, zc), vec3(0.012f, (ry1 - ry0) * 0.5f - 0.03f, rz * 0.92f));   // shroud
+    cylinder(plastic, vec3(rx - 0.065f, (ry0 + ry1) * 0.5f, zc - rz * 0.4f), vec3(rx - 0.1f, (ry0 + ry1) * 0.5f, zc - rz * 0.4f), 0.05f, 16);
+    cylinder(plastic, vec3(rx - 0.065f, (ry0 + ry1) * 0.5f, zc + rz * 0.4f), vec3(rx - 0.1f, (ry0 + ry1) * 0.5f, zc + rz * 0.4f), 0.05f, 16);
+    // engine: block (cast aluminium), head, valve cover with ribs, all leaning slightly back
+    float ex = x0 + L * 0.42f, ez = zc - bw * 0.05f, el = std::min(L * 0.24f, 0.26f), ew = bw * 0.46f;
+    float by0 = yF + 0.06f, by1 = yT - 0.2f;
+    C(metal, 0.55f, 0.56f, 0.57f);
+    box(metal, vec3(ex, (by0 + by1) * 0.5f, ez), vec3(el, (by1 - by0) * 0.5f, ew));                    // block
+    C(metal, 0.18f, 0.18f, 0.19f);
+    box(metal, vec3(ex, by0 + 0.02f, ez), vec3(el * 1.02f, 0.03f, ew * 1.02f));                         // oil pan lip
+    C(metal, 0.6f, 0.61f, 0.62f);
+    box(metal, vec3(ex, by1 + 0.04f, ez), vec3(el * 0.92f, 0.04f, ew * 0.92f));                         // head
+    C(plastic, 0.07f, 0.07f, 0.08f);
+    float vy = by1 + 0.1f;
+    box(plastic, vec3(ex, vy, ez), vec3(el * 0.86f, 0.025f, ew * 0.8f));                                // valve cover
+    C(metal, 0.62f, 0.12f, 0.1f);   // red crinkle ribs
+    for (int k = 0; k < 7; k++) box(metal, vec3(ex - el * 0.7f + k * el * 0.23f, vy + 0.028f, ez), vec3(0.006f, 0.006f, ew * 0.72f));
+    C(plastic, 0.85f, 0.7f, 0.1f);  // oil filler cap
+    cylinder(plastic, vec3(ex + el * 0.55f, vy + 0.025f, ez - ew * 0.5f), vec3(ex + el * 0.55f, vy + 0.05f, ez - ew * 0.5f), 0.025f, 16);
+    for (int k = 0; k < 4; k++) {     // coil packs with their connectors
+        float cz = ez - ew * 0.45f + k * ew * 0.3f;
+        C(plastic, 0.03f, 0.03f, 0.03f); box(plastic, vec3(ex - el * 0.1f, vy + 0.05f, cz), vec3(0.03f, 0.022f, 0.022f));
+        C(plastic, 0.55f, 0.45f, 0.1f); box(plastic, vec3(ex - el * 0.1f + 0.035f, vy + 0.055f, cz), vec3(0.008f, 0.01f, 0.012f));
+    }
+    // exhaust heat shield on the radiator side of the block (bright pressed steel)
+    C(metal, 0.78f, 0.76f, 0.72f);
+    box(metal, vec3(ex + el + 0.03f, by1 - 0.04f, ez), vec3(0.02f, 0.06f, ew * 0.85f));
+    // intake: plenum on the bulkhead side with four runners into the head, throttle body, duct to the air box
+    C(plastic, 0.09f, 0.09f, 0.1f);
+    float px = ex - el - 0.08f;
+    box(plastic, vec3(px, by1 + 0.02f, ez), vec3(0.05f, 0.05f, ew * 0.85f));
+    for (int k = 0; k < 4; k++) {
+        float cz = ez - ew * 0.45f + k * ew * 0.3f;
+        hose(plastic, {vec3(px + 0.03f, by1 + 0.06f, cz), vec3(px + 0.07f, by1 + 0.1f, cz), vec3(ex - el * 0.85f, by1 + 0.06f, cz)}, 0.022f);
+    }
+    C(metal, 0.7f, 0.7f, 0.72f);
+    cylinder(metal, vec3(px, by1 + 0.02f, ez + ew * 0.9f), vec3(px, by1 + 0.02f, ez + ew * 1.12f), 0.04f, 18);   // throttle body
+    float abx = x1 - 0.22f, abz = zc + bw * 0.55f;
+    C(plastic, 0.05f, 0.05f, 0.055f);
+    box(plastic, vec3(abx, yF + H * 0.55f, abz), vec3(0.12f, 0.07f, std::min(0.14f, bw * 0.32f)));   // air box
+    box(plastic, vec3(abx, yF + H * 0.55f + 0.075f, abz), vec3(0.125f, 0.008f, std::min(0.145f, bw * 0.33f)));   // its lid seam
+    C(plastic, 0.03f, 0.03f, 0.03f);
+    hose(plastic, {vec3(abx - 0.12f, yF + H * 0.58f, abz), vec3(px + 0.02f, by1 + 0.03f, ez + ew * 1.2f)}, 0.038f);
+    // accessory drive on the side of the block: crank, alternator, compressor pulleys and the ribbed belt
+    float sz = ez - ew - 0.02f;
+    struct P { float x, y, r; } pul[3] = {{ex + el * 0.2f, by0 + 0.08f, 0.07f}, {ex + el * 0.6f, by1 + 0.0f, 0.055f}, {ex - el * 0.5f, by0 + 0.12f, 0.06f}};
+    for (auto& q : pul) {
+        C(metal, 0.4f, 0.4f, 0.42f);
+        cylinder(metal, vec3(q.x, q.y, sz), vec3(q.x, q.y, sz - 0.03f), q.r, 20);
+        C(metal, 0.65f, 0.66f, 0.67f);
+        cylinder(metal, vec3(q.x, q.y, sz - 0.03f), vec3(q.x, q.y, sz - 0.032f), q.r * 0.4f, 14);
+    }
+    C(plastic, 0.025f, 0.025f, 0.025f);
+    for (int k = 0; k < 3; k++) {
+        const P &a = pul[k], &b = pul[(k + 1) % 3];
+        vec3 d = normalize(vec3(b.x - a.x, b.y - a.y, 0)), nrm(-d.y, d.x, 0);
+        hose(plastic, {vec3(a.x, a.y, sz - 0.015f) + nrm * a.r, vec3(b.x, b.y, sz - 0.015f) + nrm * b.r}, 0.008f);
+    }
+    C(metal, 0.58f, 0.58f, 0.6f);
+    box(metal, vec3(pul[1].x, pul[1].y, sz + 0.07f), vec3(0.06f, 0.055f, 0.06f));   // alternator body
+    // strut towers with their top mounts and three studs
+    for (float sd : {-1.0f, 1.0f}) {
+        float tz = zc + sd * bw * 0.88f, tx = x0 + L * 0.3f;
+        C(metal, 0.12f, 0.12f, 0.13f);
+        cylinder(metal, vec3(tx, yF, tz), vec3(tx, yT - 0.08f, tz), 0.075f, 18);
+        C(metal, 0.5f, 0.5f, 0.52f);
+        cylinder(metal, vec3(tx, yT - 0.08f, tz), vec3(tx, yT - 0.065f, tz), 0.055f, 18);
+        for (int k = 0; k < 3; k++) {
+            float a = k * 2.094f;
+            cylinder(metal, vec3(tx + std::cos(a) * 0.045f, yT - 0.065f, tz + std::sin(a) * 0.045f), vec3(tx + std::cos(a) * 0.045f, yT - 0.045f, tz + std::sin(a) * 0.045f), 0.007f, 8);
+        }
+    }
+    // battery: black case, red + / black - terminals, cables off into the bay
+    float bx = x1 - 0.3f, bz = zc - bw * 0.62f, bt = yF + H * 0.62f;
+    C(plastic, 0.04f, 0.04f, 0.045f);
+    box(plastic, vec3(bx, bt - 0.09f, bz), vec3(0.11f, 0.09f, 0.075f));
+    C(plastic, 0.12f, 0.12f, 0.13f);
+    box(plastic, vec3(bx, bt + 0.005f, bz), vec3(0.105f, 0.006f, 0.07f));
+    C(plastic, 0.75f, 0.06f, 0.05f);
+    cylinder(plastic, vec3(bx + 0.07f, bt, bz - 0.04f), vec3(bx + 0.07f, bt + 0.03f, bz - 0.04f), 0.014f, 12);
+    hose(plastic, {vec3(bx + 0.07f, bt + 0.03f, bz - 0.04f), vec3(bx + 0.12f, bt + 0.02f, bz - 0.08f), vec3(ex + el, by0 + 0.1f, ez - ew)}, 0.009f);
+    C(plastic, 0.02f, 0.02f, 0.02f);
+    cylinder(plastic, vec3(bx - 0.07f, bt, bz - 0.04f), vec3(bx - 0.07f, bt + 0.03f, bz - 0.04f), 0.014f, 12);
+    hose(plastic, {vec3(bx - 0.07f, bt + 0.03f, bz - 0.04f), vec3(bx - 0.13f, bt - 0.05f, bz - 0.06f), vec3(bx - 0.15f, yF + 0.02f, bz)}, 0.009f);
+    // fuse box beside the battery
+    C(plastic, 0.06f, 0.06f, 0.065f);
+    box(plastic, vec3(bx - 0.2f, bt - 0.04f, bz + 0.02f), vec3(0.07f, 0.04f, 0.06f));
+    // coolant expansion tank (milky plastic, pink coolant), brake fluid (amber), washer (blue cap)
+    C(plastic, 0.86f, 0.8f, 0.78f);
+    box(plastic, vec3(x0 + L * 0.66f, yF + H * 0.66f, zc + bw * 0.78f), vec3(0.06f, 0.05f, 0.05f));
+    C(plastic, 0.85f, 0.35f, 0.5f);
+    box(plastic, vec3(x0 + L * 0.66f, yF + H * 0.62f, zc + bw * 0.78f), vec3(0.061f, 0.025f, 0.051f));
+    C(plastic, 0.03f, 0.03f, 0.03f);
+    cylinder(plastic, vec3(x0 + L * 0.66f, yF + H * 0.66f + 0.05f, zc + bw * 0.78f), vec3(x0 + L * 0.66f, yF + H * 0.66f + 0.075f, zc + bw * 0.78f), 0.025f, 16);
+    C(plastic, 0.82f, 0.68f, 0.3f);
+    box(plastic, vec3(x0 + 0.08f, yT - 0.12f, zc - bw * 0.6f), vec3(0.035f, 0.035f, 0.045f));
+    C(plastic, 0.85f, 0.75f, 0.15f);
+    cylinder(plastic, vec3(x0 + 0.08f, yT - 0.085f, zc - bw * 0.6f), vec3(x0 + 0.08f, yT - 0.07f, zc - bw * 0.6f), 0.02f, 14);
+    C(plastic, 0.1f, 0.35f, 0.85f);
+    cylinder(plastic, vec3(x1 - 0.12f, yT - 0.12f, zc + bw * 0.82f), vec3(x1 - 0.12f, yT - 0.1f, zc + bw * 0.82f), 0.022f, 14);
+    // radiator hoses and the heater hoses through the bulkhead; a wiring loom along the head
+    C(plastic, 0.025f, 0.025f, 0.025f);
+    hose(plastic, {vec3(rx - 0.02f, ry1 - 0.03f, zc + rz * 0.5f), vec3(ex + el + 0.08f, by1 + 0.02f, zc + rz * 0.4f), vec3(ex + el * 0.6f, by1 + 0.04f, ez + ew * 0.6f)}, 0.022f);
+    hose(plastic, {vec3(rx - 0.02f, ry0 + 0.05f, zc - rz * 0.5f), vec3(ex + el + 0.06f, by0 + 0.06f, zc - rz * 0.3f), vec3(ex + el * 0.4f, by0 + 0.08f, ez - ew * 0.5f)}, 0.022f);
+    hose(plastic, {vec3(ex - el, by1 - 0.05f, ez + ew * 0.7f), vec3(x0 + 0.06f, by1 - 0.02f, ez + ew * 0.6f), vec3(x0 + 0.01f, by1 - 0.02f, ez + ew * 0.6f)}, 0.012f);
+    hose(plastic, {vec3(ex - el, by1 - 0.08f, ez + ew * 0.5f), vec3(x0 + 0.06f, by1 - 0.05f, ez + ew * 0.45f), vec3(x0 + 0.01f, by1 - 0.05f, ez + ew * 0.45f)}, 0.012f);
+    C(plastic, 0.02f, 0.02f, 0.02f);
+    hose(plastic, {vec3(ex - el * 0.8f, vy + 0.035f, ez + ew * 0.85f), vec3(ex + el * 0.8f, vy + 0.035f, ez + ew * 0.85f), vec3(bx - 0.2f, bt, bz + 0.02f)}, 0.007f);
+}
+
 }  // namespace
 
 CarModel* CarModel::get(CarType t) {
@@ -971,11 +1139,14 @@ CarModel* CarModel::getGlb(const std::string& id, CarType t) {
                 for (float sd : {-1.0f, 1.0f}) addBox(bv, bi, vec3(cx, yTop - depth * 0.5f, zc + sd * bw), vec3(len, depth * 0.5f, 0.02f));
                 for (float ex : {x0, x1}) addBox(bv, bi, vec3(ex, yTop - depth * 0.5f, zc), vec3(0.02f, depth * 0.5f, bw));   // bulkhead / radiator wall
                 if (end == 0) {
-                    addBox(bv, bi, vec3(cx, yTop - depth + 0.16f, zc), vec3(len * 0.42f, 0.14f, hw * 0.34f));             // block
-                    addBox(bv, bi, vec3(cx, yTop - depth + 0.32f, zc), vec3(len * 0.36f, 0.025f, hw * 0.26f));            // cam cover
-                    addBox(bv, bi, vec3(x1 - len * 0.35f, yTop - depth + 0.12f, zc - hw * 0.48f), vec3(0.09f, 0.09f, 0.12f)); // battery
-                    addBox(bv, bi, vec3(x1 - len * 0.3f, yTop - depth + 0.1f, zc + hw * 0.5f), vec3(0.08f, 0.08f, 0.06f));   // washer bottle
-                    for (float sd : {-1.0f, 1.0f}) addBox(bv, bi, vec3(x0 + len * 0.4f, yTop - depth * 0.35f, zc + sd * bw * 0.85f), vec3(0.07f, 0.1f, 0.07f)); // strut towers
+                    MeshBuilder metal, plastic;
+                    buildEngineBay(metal, plastic, x0, x1, yTop - depth, yTop, zc, bw);
+                    std::vector<Vertex> ev = metal.v; std::vector<uint32_t> ei = metal.idx;
+                    uint32_t nm = uint32_t(ei.size()), b0 = uint32_t(ev.size());
+                    for (auto& q : plastic.v) ev.push_back(q);
+                    for (auto k : plastic.idx) ei.push_back(b0 + k);
+                    m->engineMesh.subs = {{0, nm, 0}, {nm, uint32_t(ei.size()) - nm, 1}};
+                    m->engineMesh.upload(ev, ei);
                 }
                 m->bayMesh.subs.clear();
                 // the two ends share one mesh: append
@@ -2045,6 +2216,13 @@ void Vehicle::submit(Renderer& r, const Camera& cam) {
                 exhChrome.twoSided = true;
                 if (model->exhMesh.subs[0].count) put(model->exhMesh, model->exhMesh.subs[0], &exhChrome, X);
                 put(model->exhMesh, model->exhMesh.subs[1], &exhSteel, X);
+            }
+            if (hoodOpen > 0.01f && !model->engineMesh.subs.empty()) {
+                static Material engMetal, engPlastic;
+                engMetal.metallic = 0.85f; engMetal.roughness = 0.38f; engMetal.specular = 0.7f;
+                engPlastic.metallic = 0.0f; engPlastic.roughness = 0.55f; engPlastic.specular = 0.45f;
+                put(model->engineMesh, model->engineMesh.subs[0], &engMetal, X);
+                put(model->engineMesh, model->engineMesh.subs[1], &engPlastic, X);
             }
             if ((hoodOpen > 0.01f || bootOpen > 0.01f) && !model->bayMesh.subs.empty()) {
                 static Material bay;

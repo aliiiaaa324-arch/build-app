@@ -1538,7 +1538,8 @@ public:
                     }
                 }
                 c->hoodOpen = c->hoodTarget = 1; c->bootOpen = c->bootTarget = std::atoi(getenv("NL_LIDS")) > 1 ? 1.0f : 0.0f;
-                if (getenv("NL_EXHCAM")) { cam.pos = vec3(-105.3f, 0.5f, -325.9f); cam.target = vec3(-104.0f, 0.3f, -328.2f); cam.fov = 0.6f; }
+                if (getenv("NL_ENGCAM")) { cam.pos = vec3(-103.0f, 1.75f, -334.2f); cam.target = vec3(-104.0f, 0.55f, -331.9f); cam.fov = 0.62f; }
+                else if (getenv("NL_EXHCAM")) { cam.pos = vec3(-105.3f, 0.5f, -325.9f); cam.target = vec3(-104.0f, 0.3f, -328.2f); cam.fov = 0.6f; }
                 else { cam.pos = getenv("NL_LIDBACK") ? vec3(-99.0f, 2.3f, -325.2f) : vec3(-99.0f, 2.3f, -335.4f); cam.target = vec3(-104.0f, 0.6f, -330.3f); cam.fov = 0.7f; }
             }
             else if (getenv("NL_WHEELCAM")) { cam.pos = vec3(-109.5f, 0.2f, -328.4f); cam.target = vec3(-104.0f, 0.2f, -328.4f); cam.fov = 0.45f; }   // wheel at ground level
