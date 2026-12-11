@@ -41,7 +41,7 @@ int loadProp(const char* id) {
         M.meshes.back().upload(part.verts, part.idx);
         M.counts.push_back(uint32_t(part.idx.size()));
         SubMesh sm; sm.first = 0; sm.count = uint32_t(part.idx.size()); sm.material = part.material < 0 ? 0 : part.material;
-        M.meshes.back().subs.push_back(sm);
+        M.meshes.back().subs.assign(1, sm);   // upload() already adds a default sub (material 0)
     }
     M.ok = true;
     return int(marketModels.size()) - 1;
@@ -128,12 +128,12 @@ void buildMarket() {
         marketParts.push_back(std::move(p));
     }
     // the furniture: shelves in back-to-back pairs down the middle, fridges along the back wall, produce on the left
-    auto place = [&](int model, vec3 at, float yaw, bool solid = true) {
+    auto place = [&](int model, vec3 at, float yaw, bool solid = true, float sc = 1.0f) {
         if (!marketModels[size_t(model)]->ok) return;
         const PropModel& M = *marketModels[size_t(model)];
         PropInst pi; pi.model = model;
-        pi.X = mat4::translate(O + at) * mat4::rotateY(yaw);
-        vec3 h = (M.bmax - M.bmin) * 0.5f, c = (M.bmax + M.bmin) * 0.5f;
+        pi.X = mat4::translate(O + at) * mat4::rotateY(yaw) * mat4::scale(vec3(sc));
+        vec3 h = (M.bmax - M.bmin) * (0.5f * sc), c = (M.bmax + M.bmin) * (0.5f * sc);
         bool turned = std::fabs(std::sin(yaw)) > 0.7f;
         vec3 hw = turned ? vec3(h.z, h.y, h.x) : h;
         vec3 cw = O + at + vec3(0, c.y, 0);
@@ -157,7 +157,11 @@ void buildMarket() {
     const PropModel& F = *marketModels[FRIDGE];
     float fw = F.ok ? (F.bmax.x - F.bmin.x) : 2.4f, fd = F.ok ? (F.bmax.z - F.bmin.z) : 0.67f;
     for (float x = -W + 0.6f + fw * 0.5f; x + fw * 0.5f < W - 0.4f; x += fw + 0.05f) {
-        place(FRIDGE, {x, 0, D - fd * 0.5f - 0.05f}, PI);   // open side to the aisles
+        place(FRIDGE, {x, 0, D - fd * 0.5f - 0.05f}, PI);   // the model opens toward +z: turn it to face the aisles
+        // stock it: rows of jars, fruit and bottles on its three shelves (the still life at 60 %)
+        for (float sy : {0.55f, 0.95f, 1.42f})
+            for (float dx : {-0.84f, -0.28f, 0.28f, 0.84f})
+                place(PROPS, {x + dx, sy, D - fd * 0.5f - 0.02f}, PI * 0.5f, false, 0.6f);
         marketSpots.push_back({O + vec3(x, 0, D - fd - 0.8f), 2});
     }
     const PropModel& P = *marketModels[PRODUCE];
@@ -165,6 +169,9 @@ void buildMarket() {
     for (int k = 0; k < 4; k++) {
         float z = -D + 4.0f + k * (pd + 0.05f);
         place(PRODUCE, {-W + pw * 0.5f + 0.05f, 0, z}, 0);
+        // stock the stand: the groceries still life on two of its shelves, at each end
+        for (float sy : {0.52f, 1.22f})
+            for (float dz : {-0.32f, 0.32f}) place(PROPS, {-W + pw * 0.45f + 0.05f, sy, z + dz}, PI * 0.5f, false);
         if (k == 1) marketSpots.push_back({O + vec3(-W + pw + 0.8f, 0, z), 3});
     }
     // the bag of shopping and the fruit stand on the checkout counter's end, a paper bag by the till

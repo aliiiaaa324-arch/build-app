@@ -944,7 +944,8 @@ CarModel* CarModel::getGlb(const std::string& id, CarType t) {
     // surface fairing: the generated meshes are lumpy (wobbly reflections on what should be smooth panels). Taubin
     // smoothing (shrink-free) over welded vertices irons out the bumps; normals are rebuilt from the faired faces,
     // keeping hard edges (faces more than ~55 degrees apart are not averaged)
-    if (!clean && !getenv("NL_NOFAIR")) {
+    // off by default: the downloaded models are already clean, and fairing melts their panel lines, handles and grilles
+    if (!clean && getenv("NL_FAIR")) {
         std::unordered_map<uint64_t, uint32_t> weld;
         std::vector<uint32_t> wid(v.size());
         std::vector<vec3> wp;
