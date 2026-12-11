@@ -1244,6 +1244,11 @@ CarModel* CarModel::getGlb(const std::string& id, CarType t) {
                 l.swap(keep);
             }
             if (moved > 40 && lx1 - lx0 > 0.35f) {
+                {   // the opening's real extent: the lid's vertices (centroids of long triangles sit well inside its edges)
+                    float vx0 = 1e9f, vx1 = -1e9f;
+                    for (auto& [mt, l] : lid) for (uint32_t k : l) { vx0 = std::min(vx0, v[k].p.x); vx1 = std::max(vx1, v[k].p.x); }
+                    if (vx0 < vx1) { lx0 = std::max(vx0, end == 0 ? gx1 - 0.05f : bmn.x); lx1 = std::min(vx1, end == 0 ? bmx.x : gx0 + 0.05f); }
+                }
                 Mesh& M = end == 0 ? m->glbHood : m->glbBoot;
                 std::vector<uint32_t> li;
                 for (auto& [mt, l] : lid) { M.subs.push_back({uint32_t(li.size()), uint32_t(l.size()), mt}); li.insert(li.end(), l.begin(), l.end()); }
