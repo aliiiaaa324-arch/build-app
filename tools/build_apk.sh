@@ -22,11 +22,11 @@ cp -a "$ROOT/cpp/assets" "$STAGE/assets/assets"
 cp -a "$ROOT/web/assets" "$STAGE/assets/web_assets"
 cp -a "$ROOT/godot/assets" "$STAGE/assets/godot_assets"
 [ -d "$ROOT/NeonLegacy/Resources" ] && cp -a "$ROOT/NeonLegacy/Resources" "$STAGE/assets/Resources"
-find "$STAGE/assets" -name '*_8k.*' -delete
+find "$STAGE/assets" \( -name '*_8k.*' -o -name '*_4k.*' \) -delete   # phones use the 2K textures
 # the launcher icon (res/mipmap-*)
 "$BT/aapt2" compile --dir "$ROOT/cpp/android/res" -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/base.apk" --manifest "$ROOT/cpp/android/AndroidManifest.xml" -I "$JAR" -R "$OUT/res.zip" --auto-add-overlay
-( cd "$STAGE" && zip -q -r -n .jpg:.png:.glb:.ktx:.ogg "$OUT/base.apk" lib assets )
+( cd "$STAGE" && zip -q -r -9 -n .jpg:.png:.ktx:.ogg "$OUT/base.apk" lib assets )
 "$BT/zipalign" -p -f 4 "$OUT/base.apk" "$OUT/aligned.apk"
 if [ ! -f "$KS" ]; then
   keytool -genkeypair -keystore "$KS" -alias neonlegacy -keyalg RSA -keysize 2048 -validity 10000 \
