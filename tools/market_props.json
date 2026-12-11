@@ -1,0 +1,12 @@
+{
+ "mk_shelves": {"src": "15db5f6f195c4995898af1b0ce431f80/model.glb", "height": 1.55, "budget": 45000, "blank_images": [33, 39],
+                "credit": "\"Convenience Store Shelves\" by ellieharrodine, CC BY 4.0, https://sketchfab.com/3d-models/15db5f6f195c4995898af1b0ce431f80"},
+ "mk_fridge": {"src": "2302bcbf46b14f7580eff342c560e10a/model.glb", "height": 2.05, "budget": 30000,
+               "credit": "\"Market refrigerator\" by oraz_cg, CC BY 4.0, https://sketchfab.com/3d-models/2302bcbf46b14f7580eff342c560e10a"},
+ "mk_produce": {"src": "2b777f898a3d4ee9bf124390f0440b31/model.glb", "height": 2.0, "budget": 20000,
+                "credit": "\"Display Case for Groceries\" by k.che4in, CC BY 4.0, https://sketchfab.com/3d-models/2b777f898a3d4ee9bf124390f0440b31"},
+ "mk_props": {"src": "5f70eef5ded14bc0bdfb64ca4aef8f32/model.glb", "height": 0.62, "budget": 30000,
+              "credit": "\"Supermarket props\" by Pasha., CC BY 4.0, https://sketchfab.com/3d-models/5f70eef5ded14bc0bdfb64ca4aef8f32"},
+ "mk_bag": {"src": "86d735e7933c4486aa60d70c55529b1b/model.glb", "height": 0.38, "budget": 15000,
+            "credit": "\"Grocery Bag\" by adresen, CC BY 4.0, https://sketchfab.com/3d-models/86d735e7933c4486aa60d70c55529b1b"}
+}
