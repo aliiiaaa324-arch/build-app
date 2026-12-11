@@ -29,6 +29,7 @@ std::vector<Vehicle*> cops;
 float copT = 0;
 bool wasSeen = false;
 int lastStars = 0;
+int lastRecordTier = -1;
 // home
 bool atHome = false;
 vec3 homeOrigin{20000.0f, 0.0f, 20000.0f};
@@ -481,6 +482,15 @@ void lifeUpdate(float dt, const Input& input) {
         }
         if (seen) wasSeen = true;
         if (life.heat.stars == 0 && lastStars > 0) notify(L("The police lost you", "الشرطة فقدت أثرك"), 4.0f);
+        {   // the record moving between levels is told to the player
+            int t = life.recordTier();
+            if (lastRecordTier >= 0 && t != lastRecordTier) {
+                static const char* en[] = {"clean", "minor offences", "known to the police", "dangerous", "most wanted"};
+                static const char* ar[] = {"نظيف", "مخالفات بسيطة", "معروف عند الشرطة", "خطير", "المطلوب الأول"};
+                notify(std::string(t > lastRecordTier ? L("Criminal record worse: ", "سجلك الإجرامي زاد: ") : L("Criminal record eased: ", "سجلك الإجرامي خف: ")) + L(en[t], ar[t]), 5.0f);
+            }
+            lastRecordTier = t;
+        }
         lastStars = life.heat.stars;
         wanted = life.heat.stars;
         updateCops(dt);
@@ -564,6 +574,7 @@ void updateHealth(float dt) {
             int bill = std::min(money, 500);
             money -= bill;
             life.heat = Heat();
+            life.record = clampf(life.record + 6.0f, 0, 100);   // the arrest goes on file
             player.spawn(phys, city.spawn + vec3(0, 0.5f, 0), heroLook(hero));
             hp = 100; armor = 0; downT = -1; lastCarHp = -1;
             notify(std::string(L("You woke up at the clinic - bill $", "صحيت في العيادة - الفاتورة $")) + std::to_string(bill), 6.0f);
@@ -1124,6 +1135,18 @@ void drawPhone(float s) {
             bar("Body fat", "الدهون", life.fat, vec4(0.85f, 0.8f, 0.4f, 1));
             bar("Criminal reputation", "السمعة الإجرامية", life.reputation / 100, vec4(0.7f, 0.3f, 0.9f, 1));
             bar("Partner trust", "ثقة الشريك", life.affinity / 100, vec4(1.0f, 0.5f, 0.6f, 1));
+            {   // the criminal record: what the city's files say about you, and where it is taking the story
+                static const char* tierEn[] = {"Clean", "Minor offences", "Known to the police", "Dangerous", "Most wanted"};
+                static const char* tierAr[] = {"نظيف", "مخالفات بسيطة", "معروف عند الشرطة", "خطير", "المطلوب الأول"};
+                int t = life.recordTier();
+                vec4 rc = t == 0 ? vec4(0.4f, 0.85f, 0.5f, 1) : t <= 2 ? vec4(0.95f, 0.7f, 0.25f, 1) : vec4(0.95f, 0.25f, 0.2f, 1);
+                bar("Criminal record", "السجل الإجرامي", life.record / 100, rc);
+                ui.text(tx, y - 12 * s, 16 * s, std::string(L(tierEn[t], tierAr[t])) + "  -  " +
+                        (t >= 4 ? L("the story is heading for a dark ending", "القصة رايحة لنهاية مظلمة")
+                         : t == 0 ? L("a clean record opens the way out", "السجل النظيف يفتح لك طريق الخلاص")
+                                  : L("stay peaceful and it fades", "خلك مسالم ويخف")), rc, al, false);
+                y += 26 * s;
+            }
             std::string lean = life.leaningRoute();
             if (!lean.empty()) ui.text(tx, y, 18 * s, std::string(L("Your choices lean to: ", "قراراتك تميل إلى: ")) + lean, accent, al, false);
             break;

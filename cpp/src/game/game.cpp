@@ -435,11 +435,17 @@ public:
                     int sides = camp.sideDone();
                     std::string lean = life.leaningRoute();   // the choices in your conversations decide first
                     std::string route = !lean.empty() ? lean : money >= 1000000 ? "POWER" : (sides >= 40 ? "LOYALTY" : (sides >= 20 ? "REDEMPTION" : "SACRIFICE"));
+                    // the criminal record outweighs everything at the extremes: a violent past ends in power and blood,
+                    // a clean one opens the way out
+                    if (life.recordTier() >= 4) route = "POWER";
+                    else if (life.recordTier() == 0 && route == "POWER") route = "REDEMPTION";
+                    else if (life.recordTier() == 0 && route == "SACRIFICE") route = "REDEMPTION";
                     camp.routeFlags["final_route"] = route;
                 }
                 int idx = camp.active;
                 if (camp.advance()) {
                     money += m.reward;
+                    if (!m.main) life.kindness(3.0f);   // honest side work eases the record
                     if (life.affinity > 70) { money += m.reward / 10; notify(L("Partner bonus +10%", "مكافأة الشريك +10%"), 4.0f); }
                     life.post({"Pulse", "بلس"}, {"Something big just went down in the city...", "شي كبير صار بالمدينة..."}, 500 + lifeRng.below(900));
                     notify(L("Mission complete: ", "\xd8\xa7\xd9\x83\xd8\xaa\xd9\x85\xd9\x84\xd8\xaa \xd8\xa7\xd9\x84\xd9\x85\xd9\x87\xd9\x85\xd8\xa9: ") + camp.missions[size_t(idx)].name() + "  +$" + std::to_string(camp.missions[size_t(idx)].reward), 6.0f);
@@ -695,6 +701,7 @@ public:
                     if (c->contains(from + f * t, 0.02f)) {
                         float power = clampf(0.25f + life.muscle * 0.9f, 0.2f, 1.0f);
                         c->punch(from, f, power);
+                        life.crime(1, p, witnesses(p, 25.0f), topColor(), -1, {"Vandalism", "تخريب ممتلكات"});
                         punchAt = from + f * t;
                         punchT = 0;
                         hit = true;
@@ -773,8 +780,14 @@ public:
                 if (d < best && d > 2.0f) { best = d; who = int(i); hp = h->pos + vec3(0, 1.3f, 0); dir = normalize(hp - cam.pos); }
             }
         }
-        if (who >= 0) crowd.agentHuman(who)->hit(hp, dir * 320.0f + vec3(0, 40.0f, 0), true);
-        crowd.alarm(player.position(), 70.0f);
+        vec3 me = player.position();
+        if (who >= 0) {
+            crowd.agentHuman(who)->hit(hp, dir * 320.0f + vec3(0, 40.0f, 0), true);
+            life.crime(4, me, witnesses(me, 45.0f), topColor(), -1, {"Shots fired, a person is down", "إطلاق نار وفيه مصاب"});
+        } else {
+            life.crime(1, me, witnesses(me, 35.0f), topColor(), -1, {"Shots fired in the street", "إطلاق نار بالشارع"});
+        }
+        crowd.alarm(me, 70.0f);
     }
 
     void toggleCar(bool instant = false) {
@@ -987,8 +1000,10 @@ public:
             vec3 r = h->pos - c;
             float along = dot(r, f), lat = std::fabs(r.x * f.z - r.z * f.x);
             if (along > -2.4f && along < 2.6f && lat < 1.1f) {
+                bool fresh = !h->reeling();
                 h->hit(h->pos + vec3(0, 0.9f, 0), (f * v * 75.0f) + vec3(0, v * 30.0f, 0), v > 7.0f);
                 crowd.alarm(h->pos, 40.0f);
+                if (fresh) life.crime(v > 7.0f ? 4 : 2, h->pos, witnesses(h->pos, 40.0f), topColor(), carId(myCar), {"Hit and run", "دهس وهروب"});
             }
         }
     }
@@ -1689,6 +1704,7 @@ public:
                 c->hoodOpen = c->hoodTarget = 1; c->bootOpen = c->bootTarget = std::atoi(getenv("NL_LIDS")) > 1 ? 1.0f : 0.0f;
                 if (getenv("NL_ENGSTAGE")) c->setEngineStage(std::atoi(getenv("NL_ENGSTAGE")));
                 if (getenv("NL_ENGCAM")) { cam.pos = vec3(-103.0f, 1.75f, -334.2f); cam.target = vec3(-104.0f, 0.55f, -331.9f); cam.fov = 0.62f; }
+                if (const char* e = getenv("NL_CAM")) std::sscanf(e, "%f,%f,%f,%f,%f,%f", &cam.pos.x, &cam.pos.y, &cam.pos.z, &cam.target.x, &cam.target.y, &cam.target.z);
                 else if (getenv("NL_EXHCAM")) { cam.pos = vec3(-105.3f, 0.5f, -325.9f); cam.target = vec3(-104.0f, 0.3f, -328.2f); cam.fov = 0.6f; }
                 else { cam.pos = getenv("NL_LIDBACK") ? vec3(-99.0f, 2.3f, -325.2f) : vec3(-99.0f, 2.3f, -335.4f); cam.target = vec3(-104.0f, 0.6f, -330.3f); cam.fov = 0.7f; }
             }

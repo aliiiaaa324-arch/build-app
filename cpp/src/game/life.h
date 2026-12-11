@@ -63,6 +63,13 @@ public:
     float hunger = 80, energy = 85, hygiene = 90;
     float muscle = 0.25f, fat = 0.2f;
     float reputation = 0;         // criminal reputation 0..100
+    // criminal record 0..100: grows with every violent act, fades while you live peacefully; it weighs on the ending
+    float record = 0;
+    float peaceful = 0;           // game hours since the last crime
+    /// 0 clean, 1 minor, 2 known to the police, 3 dangerous, 4 most wanted
+    int recordTier() const { return record < 15 ? 0 : record < 35 ? 1 : record < 60 ? 2 : record < 80 ? 3 : 4; }
+    /// a kind act (helping someone, a calm job done): the record eases
+    void kindness(float amount) { record = record - amount < 0 ? 0 : record - amount; }
     float affinity = 55;          // Ethan <-> Sofia
     int followers = 120;          // social account
     Heat heat;

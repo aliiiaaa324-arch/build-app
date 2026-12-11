@@ -1794,6 +1794,8 @@ void Human::hit(vec3 point, vec3 imp, bool lethal) {
     hitTimer = 0;
 }
 
+bool Human::reeling() const { return dead || (ragdoll.built() && ragdoll.mode != Ragdoll::Mode::Animated); }
+
 void Human::update(float dt) {
     if (rig) { rigUpdate(dt); return; }
     if (!model) return;

@@ -241,6 +241,7 @@ const EngineKit& engineKit(const std::string& name) {
 /// which engine a car carries: big diesels in trucks and off-roaders, a flat six in the sports cars, a turbo
 /// straight six in everything else
 std::string engineFor(const std::string& id) {
+    if (const char* e = getenv("NL_ENGINE")) return e;   // shots: try another engine in a bay
     for (const char* s : {"pickup", "suv", "military", "ontario", "truck", "van"}) if (id.find(s) != std::string::npos) return "v8diesel";
     for (const char* s : {"coupe", "naran", "goblin"}) if (id.find(s) != std::string::npos) return "boxer6";
     return "i6turbo";
@@ -1257,20 +1258,59 @@ CarModel* CarModel::getGlb(const std::string& id, CarType t) {
                 float x0 = lx0 + 0.06f, x1 = lx1 - 0.08f, depth = 0.3f, yTop = gy0 - 0.16f, bw = hw * (end == 0 ? 0.68f : 0.56f);   // the bay fills the bonnet's opening
                 // the engine bay goes down to the subframe (about the axle line); the boot floor stays shallow
                 if (end == 0) depth = std::clamp(yTop - std::max(m->wheelAt[0].y * 0.8f, m->wheelAt[0].y + 0.06f - 0.12f * (m->wheelAt[0].y < 0.38f)), 0.3f, 0.75f);
+                std::fprintf(stderr, "bay %s end%d x0 %.2f x1 %.2f yTop %.2f depth %.2f bw %.2f hw %.2f wheelY %.2f ly1 %.2f\n", id.c_str(), end, x0, x1, yTop, depth, bw, hw, m->wheelAt[0].y, ly1);
                 if (end == 0) {
                     // some models are closed shells: panels inside the bay (under the bonnet) would hide the engine.
                     // Nothing in there is seen with the bonnet shut, so the bay's volume is cleared
                     size_t cleared = 0;
+                    // the bay's volume: a box in x (along), z (across) and above the tub floor. Panels inside it go;
+                    // big panels that only cross it (a deck spanning the whole nose) are cut along the box's faces
+                    float bx0 = x0 + 0.02f, bx1 = x1 - 0.02f, bz0 = zc - hw * 0.7f, bz1 = zc + hw * 0.7f, by0 = yTop - depth + 0.02f;
+                    auto bd = [&](int pl, const vec3& q) {
+                        return pl == 0 ? q.x - bx0 : pl == 1 ? bx1 - q.x : pl == 2 ? q.z - bz0 : pl == 3 ? bz1 - q.z : q.y - by0;
+                    };
+                    auto lerpB = [](const Vertex& A, const Vertex& B, float t) {
+                        Vertex o;
+                        o.p = A.p + (B.p - A.p) * t; o.n = normalize(A.n + (B.n - A.n) * t);
+                        o.uv = A.uv + (B.uv - A.uv) * t; o.c = A.c + (B.c - A.c) * t;
+                        return o;
+                    };
+                    auto clipB = [&](const std::vector<Vertex>& P, int pl, bool keepInside) {
+                        std::vector<Vertex> o;
+                        for (size_t q = 0; q < P.size(); q++) {
+                            const Vertex& A = P[q]; const Vertex& B = P[(q + 1) % P.size()];
+                            float da = bd(pl, A.p), db = bd(pl, B.p);
+                            if (!keepInside) { da = -da; db = -db; }
+                            if (da >= 0) o.push_back(A);
+                            if ((da >= 0) != (db >= 0)) o.push_back(lerpB(A, B, da / (da - db)));
+                        }
+                        return o;
+                    };
                     for (auto& [mt, l] : byMat) {
                         if (mt == GLASS) continue;
                         std::vector<uint32_t> keep;
                         keep.reserve(l.size());
                         for (size_t k = 0; k + 2 < l.size(); k += 3) {
-                            vec3 ce = (v[l[k]].p + v[l[k + 1]].p + v[l[k + 2]].p) * (1.0f / 3.0f);
-                            bool inside = ce.x > x0 + 0.02f && ce.x < x1 - 0.02f && ce.y > yTop - depth + 0.02f &&
-                                          std::fabs(ce.z - zc) < hw * 0.7f;
-                            if (inside) { cleared++; continue; }
-                            keep.push_back(l[k]); keep.push_back(l[k + 1]); keep.push_back(l[k + 2]);
+                            const vec3 &a = v[l[k]].p, &b = v[l[k + 1]].p, &c = v[l[k + 2]].p;
+                            int ins = 0; bool touches = true;
+                            for (const vec3* q : {&a, &b, &c}) { bool in = true; for (int pl = 0; pl < 5; pl++) in = in && bd(pl, *q) >= 0; ins += in; }
+                            for (int pl = 0; pl < 5 && touches; pl++) touches = std::max({bd(pl, a), bd(pl, b), bd(pl, c)}) > 0;
+                            if (ins == 3) { cleared++; continue; }
+                            if (!touches) { keep.push_back(l[k]); keep.push_back(l[k + 1]); keep.push_back(l[k + 2]); continue; }
+                            // crosses the box: keep only what lies outside it
+                            std::vector<Vertex> P = {v[l[k]], v[l[k + 1]], v[l[k + 2]]};
+                            bool cut = false;
+                            for (int pl = 0; pl < 5 && P.size() >= 3; pl++) {
+                                std::vector<Vertex> out = clipB(P, pl, false);
+                                if (out.size() >= 3) {
+                                    uint32_t b0 = uint32_t(v.size());
+                                    for (auto& q : out) v.push_back(q);
+                                    for (uint32_t q = 1; q + 1 < out.size(); q++) { keep.push_back(b0); keep.push_back(b0 + q); keep.push_back(b0 + q + 1); }
+                                }
+                                P = clipB(P, pl, true);
+                                cut = true;
+                            }
+                            if (cut) cleared++;
                         }
                         l.swap(keep);
                     }

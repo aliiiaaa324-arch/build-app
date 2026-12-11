@@ -112,6 +112,8 @@ public:
     void submit(Renderer& r);
     /// gunshot / punch / car impact at a world point; lethal hits drop the body into a ragdoll
     void hit(vec3 point, vec3 impulse, bool lethal);
+    /// already down or staggering from an earlier hit (a second hit is not a new crime)
+    bool reeling() const;
     void lookAt(const vec3* worldTarget) { hasLook = worldTarget != nullptr; if (worldTarget) lookTarget = *worldTarget; }
     void reach(int hand, const vec3* worldTarget);   // hand 0 left, 1 right; null clears
     /// grip a bar at the reach target: `along` runs along the bar (the wheel rim's tangent), `out` is the way the

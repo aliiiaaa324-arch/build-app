@@ -104,6 +104,9 @@ void Life::update(float dt, float gameHours, int activity) {
     if (hunger < 10) muscle = clampf(muscle - gameHours * 0.01f, 0, 1);
     // reputation fades slowly when you lie low
     if (heat.stars == 0) reputation = clampf(reputation - gameHours * 0.15f, 0, 100);
+    // the record: after a calm day it starts to fade, faster the longer you keep out of trouble
+    peaceful += gameHours;
+    if (heat.stars == 0 && peaceful > 2.0f) record = clampf(record - gameHours * (peaceful > 24.0f ? 0.9f : 0.4f), 0, 100);
     for (auto& p : feed) p.age += dt;
 }
 
@@ -127,6 +130,8 @@ void Life::workout(float minutes) {
 
 void Life::crime(int severity, vec3 where, int witnesses, vec3 top, int car, const Text& what) {
     reputation = clampf(reputation + severity * 2.5f, 0, 100);
+    record = clampf(record + severity * 3.5f, 0, 100);   // aggression: violence and theft fill the record
+    peaceful = 0;
     if (witnesses <= 0 && severity < 3) return;   // nobody saw it: no description, no search
     heat.stars = std::min(5, std::max(heat.stars, severity));
     heat.lastSeen = where;
@@ -205,6 +210,7 @@ std::string Life::serialize() const {
     o << "needs " << hunger << " " << energy << " " << hygiene << "\n";
     o << "body " << muscle << " " << fat << "\n";
     o << "rep " << reputation << " " << affinity << " " << followers << "\n";
+    o << "record " << record << " " << peaceful << "\n";
     o << "home " << homeWall << " " << homeFloor << " " << homeFurniture << "\n";
     o << "wardrobe"; for (int w : wardrobe) o << " " << w; o << "\n";
     o << "wearing " << wearing << "\n";
@@ -230,6 +236,7 @@ void Life::deserialize(const std::string& s) {
         if (k == "needs") l >> hunger >> energy >> hygiene;
         else if (k == "body") l >> muscle >> fat;
         else if (k == "rep") l >> reputation >> affinity >> followers;
+        else if (k == "record") l >> record >> peaceful;
         else if (k == "home") l >> homeWall >> homeFloor >> homeFurniture;
         else if (k == "penthouse") { int v = 0; l >> v; penthouse = v != 0; }
         else if (k == "relics") { l >> relics; if (relics == "-") relics.clear(); }
