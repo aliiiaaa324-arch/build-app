@@ -367,7 +367,7 @@ Texture* gaugeTexture() {
     // centre: trip display, gear, fuel bars
     cv.rect(440, 110, 584, 300, vec3(0.012f, 0.02f, 0.03f), 1.0f, 10);
     cv.rect(442, 112, 582, 116, vec3(0.08f, 0.09f, 0.11f), 1.0f, 2);
-    cv.label(512, 185, 64, 1, white);           // gear
+    // gear: drawn live over this spot (gearTexture), so the window is left dark
     cv.line(vec2(470, 245), vec2(554, 245), 1.5f, dim);
     for (int i = 0; i < 8; i++) cv.rect(462 + i * 13.0f, 262, 471 + i * 13.0f, 282, i < 6 ? white : dim, 0.9f, 2);   // fuel
     cv.rect(462, 124, 562, 130, blue, 0.8f, 3);
@@ -375,6 +375,22 @@ Texture* gaugeTexture() {
     vec3 lamps[4] = {vec3(0.1f, 0.8f, 0.2f), vec3(0.1f, 0.8f, 0.2f), blue, amber};
     for (int i = 0; i < 4; i++) cv.disc(vec2(420 + i * 62.0f, 360), 7, lamps[i], i == 3 ? 0.2f : 0.75f);
     return cv.upload("interior_gauges");
+}
+/// the gear letter shown in the cluster's centre window: one 128 px cell each for N, 1 .. 6, R (live, by the gearbox)
+Texture* gearTexture() {
+    Canvas cv(1024, 128, vec3(0.012f, 0.02f, 0.03f));
+    vec3 white(0.88f, 0.90f, 0.93f), red(0.95f, 0.30f, 0.15f);
+    float s = 84.0f, th = s * 0.11f;
+    for (int k = 0; k < 8; k++) {
+        float x = 64.0f + 128.0f * k - s * 0.3f, y = 64.0f - s * 0.5f;
+        auto L = [&](float ax, float ay, float bx, float by, vec3 c) { cv.line(vec2(x + ax * s, y + ay * s), vec2(x + bx * s, y + by * s), th, c); };
+        if (k == 0) { L(0.05f, 1, 0.05f, 0, white); L(0.05f, 0, 0.55f, 1, white); L(0.55f, 1, 0.55f, 0, white); }        // N
+        else if (k == 7) {                                                                                               // R
+            L(0.05f, 1, 0.05f, 0, red); L(0.05f, 0, 0.40f, 0, red); L(0.40f, 0, 0.55f, 0.12f, red); L(0.55f, 0.12f, 0.55f, 0.36f, red);
+            L(0.55f, 0.36f, 0.40f, 0.48f, red); L(0.40f, 0.48f, 0.05f, 0.48f, red); L(0.30f, 0.48f, 0.58f, 1, red);
+        } else cv.glyph(x, y, s, k, white, th);
+    }
+    return cv.upload("interior_gear");
 }
 namespace {
 

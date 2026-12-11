@@ -347,26 +347,57 @@ public:
             ui.circle(knob, 30 * u, joyId >= 0 ? vec4(accent.x, accent.y, accent.z, 0.85f) : vec4(1, 1, 1, 0.45f));
         } else if (driveControls() == 2) {
             // a steering wheel: rim, three spokes and a hub, turned with the finger; a mark at the top shows centre
-            vec4 rim = wheelId >= 0 ? vec4(accent.x, accent.y, accent.z, 0.8f) : vec4(1, 1, 1, 0.55f);
-            ui.ring(wheelC, wheelR, 14 * u, vec4(0.03f, 0.035f, 0.04f, 0.55f), 64);
-            ui.ring(wheelC, wheelR, 3 * u, rim, 64);
-            ui.ring(wheelC, wheelR - 11 * u, 2 * u, edge, 64);
+            // see-through: a thick leather rim with grip bumps, three wide spokes and a round hub, all half clear
+            bool held = wheelId >= 0;
+            float al = held ? 0.62f : 0.42f;
+            vec4 leather(0.06f, 0.065f, 0.07f, al), hi(1, 1, 1, held ? 0.5f : 0.3f);
+            ui.ring(wheelC, wheelR, 20 * u, leather, 72);
+            ui.ring(wheelC, wheelR + 9 * u, 1.5f * u, hi, 72);                 // outer and inner edge highlights
+            ui.ring(wheelC, wheelR - 9 * u, 1.5f * u, hi, 72);
+            for (int k = 0; k < 36; k++) {                                     // grip bumps round the rim
+                float a = TAU * k / 36.0f + wheelAng;
+                vec2 d(std::cos(a), std::sin(a));
+                ui.line(wheelC + d * (wheelR - 6 * u), wheelC + d * (wheelR + 6 * u), 2 * u, vec4(1, 1, 1, al * 0.18f));
+            }
             for (float sa : {0.0f, PI, PI * 0.5f}) {   // spokes: left, right and down (screen y grows down)
                 float a = sa + wheelAng;
-                ui.line(wheelC + vec2(std::cos(a), std::sin(a)) * 26.0f * u, wheelC + vec2(std::cos(a), std::sin(a)) * (wheelR - 8 * u), 9 * u, vec4(0.05f, 0.055f, 0.06f, 0.7f));
+                vec2 d(std::cos(a), std::sin(a));
+                ui.line(wheelC + d * 30.0f * u, wheelC + d * (wheelR - 8 * u), 18 * u, leather);
+                ui.line(wheelC + d * 30.0f * u, wheelC + d * (wheelR - 8 * u), 2 * u, vec4(1, 1, 1, al * 0.35f));
             }
-            float top = -PI * 0.5f + wheelAng;
-            ui.line(wheelC + vec2(std::cos(top), std::sin(top)) * (wheelR - 7 * u), wheelC + vec2(std::cos(top), std::sin(top)) * (wheelR + 7 * u), 6 * u, accent);
-            ui.circle(wheelC, 28 * u, vec4(0.05f, 0.055f, 0.06f, 0.75f));
-            ui.ring(wheelC, 28 * u, 2 * u, edge);
+            float top = -PI * 0.5f + wheelAng;   // the centre mark at 12 o'clock
+            ui.line(wheelC + vec2(std::cos(top), std::sin(top)) * (wheelR - 9 * u), wheelC + vec2(std::cos(top), std::sin(top)) * (wheelR + 9 * u), 7 * u, vec4(accent.x, accent.y, accent.z, 0.85f));
+            ui.circle(wheelC, 34 * u, leather);
+            ui.ring(wheelC, 34 * u, 2 * u, hi);
+            ui.ring(wheelC, 14 * u, 2 * u, vec4(accent.x, accent.y, accent.z, al));
         }
         for (auto& b : btns) {
             if (!b.show) continue;
-            ui.circle(b.c, b.r, b.held ? vec4(accent.x, accent.y, accent.z, 0.55f) : fill);
-            ui.ring(b.c, b.r, 2.5f * u, b.held ? accent : edge);
-            if (&b == &btns[B_LEFT] || &b == &btns[B_RIGHT]) {   // arrow heads
+            bool special = &b == &btns[B_GAS] || &b == &btns[B_PEDAL];
+            if (!special) {
+                ui.circle(b.c, b.r, b.held ? vec4(accent.x, accent.y, accent.z, 0.45f) : vec4(fill.x, fill.y, fill.z, 0.28f));
+                ui.ring(b.c, b.r, 2.5f * u, b.held ? accent : vec4(1, 1, 1, 0.3f));
+            }
+            if (&b == &btns[B_LEFT] || &b == &btns[B_RIGHT]) {   // see-through arrow keys
                 float sg = &b == &btns[B_LEFT] ? -1.0f : 1.0f, a = b.r * 0.45f;
-                ui.tri(b.c + vec2(sg * a, 0), b.c + vec2(-sg * a * 0.6f, -a), b.c + vec2(-sg * a * 0.6f, a), vec4(1, 1, 1, 0.9f));
+                vec2 c = b.c;
+                ui.tri(c + vec2(sg * a, 0), c + vec2(-sg * a * 0.6f, -a), c + vec2(-sg * a * 0.6f, a), vec4(1, 1, 1, b.held ? 0.95f : 0.7f));
+                continue;
+            }
+            if (&b == &btns[B_GAS] || &b == &btns[B_PEDAL]) {     // pedals: tall throttle, wide brake, with rubber ribs
+                bool gas = &b == &btns[B_GAS];
+                float pw = gas ? b.r * 1.1f : b.r * 1.8f, ph = gas ? b.r * 2.1f : b.r * 1.5f;
+                float x0 = b.c.x - pw * 0.5f, y0 = b.c.y - ph * 0.5f;
+                vec4 face(0.05f, 0.055f, 0.06f, b.held ? 0.7f : 0.45f);
+                ui.rect(x0, y0, pw, ph, face, 12 * u);
+                if (b.held) ui.rect(x0, y0, pw, ph, vec4(accent.x, accent.y, accent.z, 0.25f), 12 * u);
+                int ribs = gas ? 7 : 5;
+                for (int k = 0; k < ribs; k++) {
+                    float y = y0 + ph * (k + 1.0f) / (ribs + 1.0f);
+                    ui.line(vec2(x0 + pw * 0.18f, y), vec2(x0 + pw * 0.82f, y), 3 * u, vec4(1, 1, 1, 0.22f));
+                }
+                float ts = 17 * u;
+                ui.text(b.c.x, y0 + ph + 6 * u, ts, L(b.en, b.ar), vec4(1, 1, 1, 0.8f), UI::Center, false);
                 continue;
             }
             float ts = std::min(22.0f * u, b.r * 0.5f);
@@ -664,6 +695,52 @@ public:
             }
         });
         return hit;
+    }
+    // the phone in the hero's hand: open it on foot and the right hand brings a phone up in front of the chest,
+    // screen turned to the face; it goes back down when the phone is put away
+    bool phoneHeld = false;
+    vec3 phoneAt, phoneX, phoneY, phoneZ;
+    Mesh phoneMesh;
+    uint32_t phoneBodyN = 0, phoneScreenN = 0;
+    Material phoneBodyMat, phoneScreenMat;
+    void updatePhoneHold() {
+        bool want = phoneOpen && !myCar && !myBoat && punchT < 0 && !player.body.dead;
+        if (!want) { if (phoneHeld) { player.body.reach(1, nullptr); phoneHeld = false; } return; }
+        const Human& b = player.body;
+        float h = b.look.height, yw = b.yaw;
+        vec3 fwd(std::sin(yw), 0, std::cos(yw)), right(-std::cos(yw), 0, std::sin(yw));
+        phoneAt = b.pos + fwd * 0.30f + right * 0.06f + vec3(0, h * 0.70f, 0);
+        vec3 eye = b.pos + vec3(0, h * 0.93f, 0) + fwd * 0.08f;
+        phoneZ = normalize(eye - phoneAt);                 // the screen looks at the eyes
+        phoneX = normalize(cross(vec3(0, 1, 0), phoneZ));
+        phoneY = cross(phoneZ, phoneX);
+        vec3 grip = phoneAt - phoneZ * 0.02f - phoneY * 0.03f;   // the palm behind and below the screen's middle
+        player.body.reach(1, &grip);
+        phoneHeld = true;
+    }
+    void submitPhone() {
+        if (!phoneHeld) return;
+        if (!phoneBodyN) {
+            MeshBuilder mb;
+            mb.color = vec4(1, 1, 1, 1);
+            mb.box(vec3(0, 0, 0), vec3(0.036f, 0, 0), vec3(0, 0.075f, 0), vec3(0, 0, 0.0042f));          // aluminium frame
+            phoneBodyN = uint32_t(mb.idx.size());
+            mb.box(vec3(0, 0, 0.0044f), vec3(0.0335f, 0, 0), vec3(0, 0.0715f, 0), vec3(0, 0, 0.0003f));   // glass screen
+            phoneScreenN = uint32_t(mb.idx.size()) - phoneBodyN;
+            phoneMesh = mb.build();
+            phoneBodyMat.tint = vec3(0.16f, 0.16f, 0.17f); phoneBodyMat.metallic = 0.9f; phoneBodyMat.roughness = 0.3f;
+            phoneScreenMat.tint = vec3(0.02f, 0.03f, 0.05f); phoneScreenMat.roughness = 0.05f; phoneScreenMat.specular = 0.9f;
+            phoneScreenMat.emissive = TextureCache::solid(70, 120, 190); phoneScreenMat.emission = 1.4f;
+        }
+        mat4 M;
+        M.m[0] = phoneX.x; M.m[1] = phoneX.y; M.m[2] = phoneX.z; M.m[3] = 0;
+        M.m[4] = phoneY.x; M.m[5] = phoneY.y; M.m[6] = phoneY.z; M.m[7] = 0;
+        M.m[8] = phoneZ.x; M.m[9] = phoneZ.y; M.m[10] = phoneZ.z; M.m[11] = 0;
+        M.m[12] = phoneAt.x; M.m[13] = phoneAt.y; M.m[14] = phoneAt.z; M.m[15] = 1;
+        DrawItem d;
+        d.mesh = &phoneMesh; d.model = M;
+        d.sub = {0, phoneBodyN, 0}; d.mat = &phoneBodyMat; R.submit(d);
+        d.sub = {phoneBodyN, phoneScreenN, 0}; d.mat = &phoneScreenMat; R.submit(d);
     }
     void updatePunch(float dt) {
         if (punchT < 0) return;
@@ -1907,6 +1984,7 @@ public:
         if (reloadT > 0 && (reloadT -= dt) <= 0) { int n = std::min(12, ammoReserve); ammo = n; ammoReserve -= n; }
         if (fire && !prevFire && !myCar && !myBoat && !tr.car) shoot();
         updatePunch(dt);
+        updatePhoneHold();
         prevFire = fire;
         phys.step(dt);
         for (auto& c : parked) c->update(dt);
@@ -1989,6 +2067,7 @@ public:
         // tinted glass rather than standing up through the roof
         bool driverHidden = myCar && !tr.car && !myCar->cockpitAvailable();
         if (!driverHidden && (!myCar || !myCar->cockpit || player.body.hasRig())) player.body.submit(R);
+        submitPhone();
         {
             DrawItem d;
             d.mesh = &shopMarker; d.sub = {0, shopMarkerCount, 0}; d.mat = &shopMarkerMat;

@@ -14,6 +14,7 @@ namespace nl {
 
 /// the instrument cluster face (speedometer and rev counter, no needles: those are live geometry)
 Texture* gaugeTexture();
+Texture* gearTexture();
 
 struct CabinFit {
     float x0, x1;        // rear and front of the cabin (local x, forward +)

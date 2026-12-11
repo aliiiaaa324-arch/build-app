@@ -51,6 +51,7 @@ struct CarModel {
     std::vector<Material> engMats;
     std::vector<int> engStage;
     std::string engineName;
+    std::vector<int> lidMatIds;      // materials other than the paint that went onto a lid
     // exhaust: muffler, pipe along the floor, tail pipe(s) with chrome tips under the rear bumper (sub 0 chrome, 1 steel)
     Mesh exhMesh;
     vec3 exhTip[2];
