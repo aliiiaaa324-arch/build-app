@@ -1,0 +1,38 @@
+# Codemagic (cloud Mac, free minutes each month): builds the iPhone IPA without a Mac of your own.
+# Same steps as .github/workflows/ios.yml. The IPA is unsigned: sign it yourself (e.g. with your own Apple ID
+# in a sideloading tool) before installing.
+workflows:
+  ios-unsigned:
+    name: Neon Legacy Beta - iPhone IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: latest
+    triggering:
+      events: [push]
+      branch_patterns:
+        - pattern: main
+    scripts:
+      - name: Submodules
+        script: git submodule update --init --recursive
+      - name: Build MetalANGLE.framework (GL ES on Metal)
+        script: tools/build_metalangle.sh "$CM_BUILD_DIR/metalangle-out"
+      - name: Generate Xcode project (iOS)
+        script: |
+          xcodebuild -version
+          cmake -S cpp -B ios-build -G Xcode -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 \
+            -DCMAKE_OSX_ARCHITECTURES=arm64 -DNL_METALANGLE_DIR="$CM_BUILD_DIR/metalangle-out"
+      - name: Build for iPhone (unsigned) and pack the IPA
+        script: |
+          set -o pipefail
+          xcodebuild -project ios-build/NeonLegacy.xcodeproj -scheme NeonLegacy -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee build-ios.log | grep -E "error:|BUILD" || true
+          APP=$(find ios-build -path '*Release-iphoneos/NeonLegacy.app' -type d | head -1)
+          test -n "$APP"
+          mkdir -p Payload out && cp -R "$APP" Payload/
+          zip -qry out/NeonLegacy-Beta.ipa Payload
+          ls -lh out/NeonLegacy-Beta.ipa
+    artifacts:
+      - out/NeonLegacy-Beta.ipa
+      - build-ios.log
