@@ -1,0 +1,38 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p10",
+  "seed": 27019177,
+  "gender": 0.0,
+  "ageYears": 26,
+  "weight": 0.6,
+  "muscle": 0.55,
+  "height": 0.62,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.26,
+  "asian": 0.19,
+  "caucasian": 0.69,
+  "eyes": "blackbrown",
+  "hair": "long01",
+  "makeup": 0.6,
+  "lipstick": "pink",
+  "eyeMakeup": "winged",
+  "earrings": "big_hoops",
+  "earringMetal": "silver",
+  "outfit": "female_casualsuit01",
+  "shoes": "sandals",
+  "hairTint": "#8a6a48",
+  "hairColor": "#8a6a48",
+  "beardColor": "#8a6a48",
+  "outfitTint": "#ffffff",
+  "accessories": [
+   "pearl_necklace"
+  ],
+  "carry": "phone"
+ }
+}

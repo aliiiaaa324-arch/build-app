@@ -1,0 +1,55 @@
+name: Build iPhone IPA (C++ engine)
+
+on:
+  push:
+    branches: [ 'claude/**', 'main' ]
+    paths-ignore: [ 'README.md' ]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Cache MetalANGLE (GL ES on Metal)
+        uses: actions/cache@v4
+        with:
+          path: metalangle-out
+          key: metalangle-ios-${{ hashFiles('tools/build_metalangle.sh') }}
+
+      - name: Build MetalANGLE.framework
+        run: tools/build_metalangle.sh "$GITHUB_WORKSPACE/metalangle-out"
+
+      - name: Generate Xcode project (iOS)
+        run: |
+          xcodebuild -version
+          cmake -S cpp -B ios-build -G Xcode -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 -DCMAKE_OSX_ARCHITECTURES=arm64 -DNL_METALANGLE_DIR="$GITHUB_WORKSPACE/metalangle-out"
+
+      - name: Build for iPhone (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios-build/NeonLegacy.xcodeproj -scheme NeonLegacy -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee build-ios.log | grep -E "error:|BUILD" || true
+          APP=$(find ios-build -path '*Release-iphoneos/NeonLegacy.app' -type d | head -1)
+          test -n "$APP"
+          mkdir -p Payload out && cp -R "$APP" Payload/
+          zip -qry out/NeonLegacy-unsigned.ipa Payload
+          ls -lh out/NeonLegacy-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NeonLegacy-ipa
+          path: |
+            out/NeonLegacy-unsigned.ipa
+            build-ios.log
+          retention-days: 14

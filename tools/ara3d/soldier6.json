@@ -1,0 +1,20 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "preset": "The Soldier",
+ "params": {
+  "name": "soldier6",
+  "seed": 93580685,
+  "african": 0.7,
+  "asian": 0.05,
+  "caucasian": 0.3,
+  "ageYears": 38,
+  "muscle": 0.78,
+  "weight": 0.52,
+  "height": 0.58,
+  "rig": "game",
+  "faceBones": false,
+  "detail": "medium",
+  "facialHair": "none"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p21",
+  "seed": 80419174,
+  "gender": 1.0,
+  "ageYears": 52,
+  "weight": 0.63,
+  "muscle": 0.35,
+  "height": 0.55,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.0,
+  "asian": 0.87,
+  "caucasian": 0.09,
+  "eyes": "brownlight",
+  "hair": "short02",
+  "facialHair": "stubble",
+  "outfit": "male_elegantsuit01",
+  "shoes": "loafers",
+  "hairTint": "#9a9590",
+  "hairColor": "#9a9590",
+  "beardColor": "#9a9590"
+ }
+}

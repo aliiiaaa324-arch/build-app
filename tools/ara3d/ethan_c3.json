@@ -1,0 +1,15 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "preset": "The Miami Dealer",
+ "params": {
+  "outfit": "none",
+  "top": "oversized_tee",
+  "bottom": "cargo_pants",
+  "shoes": "sneakers",
+  "accessories": [
+   "cuban_chain"
+  ],
+  "name": "ethan_c3"
+ }
+}

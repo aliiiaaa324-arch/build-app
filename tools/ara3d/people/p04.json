@@ -1,0 +1,39 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p04",
+  "seed": 57523569,
+  "gender": 0.0,
+  "ageYears": 54,
+  "weight": 0.62,
+  "muscle": 0.41,
+  "height": 0.44,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.0,
+  "asian": 0.88,
+  "caucasian": 0.17,
+  "eyes": "brown",
+  "hair": "bob02",
+  "makeup": 0.6,
+  "lipstick": "nude",
+  "eyeMakeup": "smoky",
+  "earrings": "studs",
+  "earringMetal": "gold",
+  "outfit": "toigo_dress_with_tiered_skirt",
+  "shoes": "sneakers",
+  "hairTint": "#9a9590",
+  "hairColor": "#9a9590",
+  "beardColor": "#9a9590",
+  "outfitTint": "#ffffff",
+  "accessories": [
+   "watch_silver",
+   "fine_pendant"
+  ],
+  "hat": "baseball_cap"
+ }
+}

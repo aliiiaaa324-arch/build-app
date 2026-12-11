@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>NEON LEGACY</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;color:#fff}
+  canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #hud{position:fixed;inset:0;pointer-events:none}
+  .glass{background:rgba(10,12,18,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:14px}
+  #mini{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:14px;width:150px;height:150px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.5)}
+  #status{position:absolute;right:calc(14px + env(safe-area-inset-right));top:10px;text-align:right;text-shadow:0 1px 3px #000}
+  #money{font-size:26px;font-weight:800;color:#7dff9a;letter-spacing:.5px}
+  #clock{font-size:15px;opacity:.9}
+  #stars{font-size:20px;color:#ffd84a;letter-spacing:2px;min-height:24px}
+  #bars{position:absolute;left:calc(172px + env(safe-area-inset-left));bottom:18px;width:120px}
+  .bar{height:6px;border-radius:3px;background:rgba(0,0,0,.5);margin-top:4px;overflow:hidden}.bar i{display:block;height:100%}
+  #place{position:absolute;left:calc(172px + env(safe-area-inset-left));bottom:46px;font-size:13px;text-shadow:0 1px 3px #000;opacity:.95}
+  #place b{display:block;font-size:17px}
+  #speedo{position:absolute;right:calc(190px + env(safe-area-inset-right));bottom:22px;font-size:34px;font-weight:800;text-shadow:0 2px 4px #000;display:none}
+  #speedo small{font-size:13px;font-weight:600;opacity:.8}
+  #objective{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:6px 14px;font-size:14px;display:none}
+  #toast{position:absolute;top:48px;left:50%;transform:translateX(-50%);padding:8px 16px;font-size:15px;opacity:0;transition:opacity .3s}
+  #controls{position:fixed;inset:0;pointer-events:none}
+  #stick{position:absolute;left:calc(40px + env(safe-area-inset-left));bottom:30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);pointer-events:auto;display:none}
+  #knob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.45)}
+  .btn{position:absolute;width:62px;height:62px;border-radius:50%;background:rgba(15,15,20,.5);border:2px solid rgba(255,255,255,.35);pointer-events:auto;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;text-shadow:0 1px 2px #000}
+  .btn.on{background:rgba(255,120,40,.6)}
+  .top{position:absolute;top:10px;pointer-events:auto;padding:6px 10px;font-size:13px;font-weight:700}
+  #use{position:absolute;right:calc(250px + env(safe-area-inset-right));bottom:120px;display:none;align-items:center;gap:8px;padding:8px 14px;pointer-events:auto;font-size:14px;font-weight:700;cursor:pointer}
+  #use i{font-style:normal;background:#fff;color:#000;border-radius:6px;padding:1px 7px;font-size:12px}
+  #menu{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,86vw);max-height:92vh;display:none;flex-direction:column;z-index:6;pointer-events:auto}
+  #menu .mh{display:flex;flex-direction:column;padding:12px 16px 8px;position:relative;border-bottom:1px solid rgba(255,255,255,.15)}
+  #menu .mh b{font-size:19px}#menu .mh small{opacity:.7;font-size:12px;margin-top:2px}
+  #menu .x{position:absolute;right:12px;top:10px;font-style:normal;font-size:18px;cursor:pointer;padding:4px 8px}
+  #menu .ml{overflow-y:auto;padding:6px}
+  #menu .mi{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:10px;margin:3px 0;background:rgba(255,255,255,.07);cursor:pointer}
+  #menu .mi:active{background:rgba(255,140,60,.45)}#menu .mi.off{opacity:.4}#menu .mi.head{background:none;cursor:default;padding:6px 12px 2px;opacity:.8}
+  #menu .mi small{display:block;opacity:.7;font-size:11.5px;margin-top:2px}#menu .mi span{font-weight:800;color:#7dff9a;white-space:nowrap;margin-left:10px}
+  #big{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);font-size:92px;font-weight:900;text-shadow:0 4px 18px rgba(0,0,0,.7);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;letter-spacing:2px;z-index:5}
+  #prog{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:240px;padding:8px 12px;display:none;font-size:13px;text-align:center}
+  #prog .bar{margin-top:6px}
+  #race{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:none;padding:6px 14px;text-align:center;font-variant-numeric:tabular-nums}
+  #race .pos{font-size:30px;font-weight:900}#race .pos small{font-size:15px;opacity:.75}
+  #race .row{font-size:13px;opacity:.95;display:flex;gap:14px;justify-content:center}
+  #slip{color:#6cf;font-weight:800;font-size:13px;letter-spacing:1px;min-height:16px}
+  #bodyhud{position:absolute;left:calc(172px + env(safe-area-inset-left));bottom:92px;font-size:11px;opacity:.85;text-shadow:0 1px 2px #000}
+  #qbtn{left:calc(14px + env(safe-area-inset-left))}
+  #loading{position:fixed;inset:0;background:#05040a url(assets/ui/logo.jpg) center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:5vh;z-index:9}
+  #loading:after{content:'';position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,rgba(5,4,10,.85));pointer-events:none}
+  #loading>*{position:relative;z-index:1}
+  #menu .logo{width:100%;height:clamp(48px,13vh,120px);flex-shrink:0;background:url(assets/ui/logo_small.jpg) center 46%/cover;border-radius:14px 14px 0 0}
+  #menu .tabs{display:flex;gap:4px;padding:6px 8px 0;overflow-x:auto;flex-shrink:0}
+  #menu .tab{padding:7px 12px;border-radius:9px;font-size:13px;font-weight:700;background:rgba(255,255,255,.07);cursor:pointer;white-space:nowrap}
+  #menu .tab.sel{background:linear-gradient(90deg,#ff3cac,#b03cff)}
+  #menu .mi input[type=range]{width:120px;accent-color:#ff3cac}
+  .btn{width:calc(62px*var(--bs,1));height:calc(62px*var(--bs,1));opacity:var(--bo,.9)}
+  .btn.big{width:calc(78px*var(--bs,1));height:calc(78px*var(--bs,1));font-size:15px}
+  .btn.pedal{border-radius:16px;height:calc(92px*var(--bs,1));width:calc(58px*var(--bs,1))}
+  .btn.hide{display:none}
+  .layout-spread #mini{top:54px;bottom:auto;width:118px;height:118px}
+  .layout-spread #place{left:calc(144px + env(safe-area-inset-left));top:58px;bottom:auto}
+  .layout-spread #bars{left:calc(144px + env(safe-area-inset-left));top:104px;bottom:auto}
+  .layout-spread #bodyhud{left:calc(144px + env(safe-area-inset-left));top:126px;bottom:auto}
+  .layout-spread #speedo{right:auto;left:50%;transform:translateX(-50%);bottom:10px}
+  .nomini #mini{display:none}
+  #hud{transform-origin:0 0}
+  #fade{position:fixed;inset:0;background:#05040a;opacity:0;transition:opacity .35s;pointer-events:none;z-index:8}
+  #hbtn{left:calc(232px + env(safe-area-inset-left))}
+  #fps{position:absolute;top:10px;left:50%;transform:translateX(-50%);font:700 11px monospace;opacity:.8;display:none;text-shadow:0 1px 2px #000}
+  #loading h1{font-size:46px;letter-spacing:8px;margin:0;background:linear-gradient(90deg,#ff3cac,#ffb86c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #lbar{width:260px;height:4px;background:#222;margin-top:20px;border-radius:2px}#lbar i{display:block;height:100%;width:0;background:#ff3cac;border-radius:2px;transition:width .2s}
+  #ltext{margin-top:10px;font-size:13px;opacity:.7}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">
+  <canvas id="mini" width="300" height="300"></canvas>
+  <div id="status"><div id="money">$0</div><div id="clock">12:00</div><div id="stars"></div></div>
+  <div id="place"><b id="street"></b><span id="district"></span></div>
+  <div id="bars"><div class="bar"><i id="hp" style="background:#5cdb5c;width:100%"></i></div><div class="bar"><i id="en" style="background:#4aa3ff;width:100%"></i></div><div class="bar"><i id="wind" style="background:#ffd34a;width:100%"></i></div></div>
+  <div id="speedo"><span id="kmh">0</span> <small>KM/H</small></div>
+  <div id="objective" class="glass"></div>
+  <div id="toast" class="glass"></div>
+  <div id="race" class="glass"><div class="pos" id="rpos">1<small>/6</small></div><div class="row"><span id="rlap"></span><span id="rcp"></span><span id="rtime"></span></div><div id="slip"></div></div>
+  <div id="bodyhud"></div>
+  <div id="fps"></div>
+  <div id="use" class="glass"><i>R</i><span></span></div>
+  <div id="prog" class="glass"><span></span><div class="bar"><i style="background:#ffb000;width:0"></i></div></div>
+</div>
+<div id="controls">
+  <div id="stick"><div id="knob"></div></div>
+</div>
+<div id="menu" class="glass"></div>
+<div id="fade"></div>
+<div id="big"></div>
+<div id="loading"><div id="lbar"><i></i></div><div id="ltext">Loading Port Solano…</div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

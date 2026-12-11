@@ -1,0 +1,16 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "preset": "The Miami Dealer",
+ "params": {
+  "outfit": "none",
+  "top": "tropical_short_shirt",
+  "bottom": "trousers",
+  "shoes": "loafers",
+  "accessories": [
+   "sunglasses_sleek",
+   "belt"
+  ],
+  "name": "ethan_c6"
+ }
+}

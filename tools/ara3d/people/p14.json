@@ -1,0 +1,40 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p14",
+  "seed": 50121495,
+  "gender": 0.0,
+  "ageYears": 26,
+  "weight": 0.6,
+  "muscle": 0.46,
+  "height": 0.41,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.0,
+  "asian": 0.86,
+  "caucasian": 0.03,
+  "eyes": "brownlight",
+  "hair": "toigo_curled_under_bob_with_bangs",
+  "makeup": 0.6,
+  "lipstick": "red",
+  "eyeMakeup": "smoky",
+  "earrings": "none",
+  "earringMetal": "silver",
+  "outfit": "none",
+  "top": "lace_top",
+  "bottom": "baggy_jeans",
+  "shoes": "sandals",
+  "hairTint": "#3b2a1e",
+  "hairColor": "#3b2a1e",
+  "beardColor": "#3b2a1e",
+  "accessories": [
+   "sunglasses_sleek",
+   "gold_necklace"
+  ],
+  "carry": "phone"
+ }
+}

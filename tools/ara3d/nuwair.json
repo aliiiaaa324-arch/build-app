@@ -1,0 +1,42 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "nuwair",
+  "seed": 9157,
+  "gender": 0.0,
+  "ageYears": 34,
+  "weight": 0.36,
+  "muscle": 0.45,
+  "height": 0.6,
+  "proportions": 0.6,
+  "attractiveness": 0.6,
+  "african": 0.08,
+  "asian": 0.05,
+  "caucasian": 0.87,
+  "eyes": "blackbrown",
+  "hair": "rehmanpolanski_hair_bun_brown",
+  "hairTint": "#151110",
+  "eyebrows": "eyebrow010",
+  "outfit": "set_pantsuit",
+  "shoes": "heels",
+  "earrings": "studs",
+  "earringMetal": "gold",
+  "accessories": [
+   "watch_gold"
+  ],
+  "makeup": 0.4,
+  "lipstick": "berry",
+  "eyeMakeup": "winged",
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "garmentStyles": {
+   "set_pantsuit": {
+    "pattern": "solid",
+    "color": "#23252c"
+   }
+  }
+ }
+}

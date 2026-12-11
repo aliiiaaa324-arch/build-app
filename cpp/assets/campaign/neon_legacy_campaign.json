@@ -1,0 +1,5808 @@
+{
+ "game": "NEON LEGACY",
+ "version": "3.0",
+ "mission_count": 143,
+ "main_mission_count": 93,
+ "side_mission_count": 50,
+ "chapters": [
+  {
+   "number": 1,
+   "title": "CHAPTER 01 — SOUTHBOUND",
+   "city": "ميامي",
+   "summary": "Ethan runs from New York into Miami as its most wanted man. A night with a stranger named Sofia ends in handcuffs, an honest job ends in an old love, and a call from the prison changes everything.",
+   "title_ar": "الفصل 01 — الهروب جنوباً",
+   "summary_ar": "إيثان يهرب من نيويورك ويوصل ميامي وهو المطلوب الأول فيها. ليلة مع غريبة اسمها صوفيا تنتهي بالكلبشات، وشغل حلال ينتهي بحب قديم، واتصال من السجن يقلب كل شي."
+  },
+  {
+   "number": 2,
+   "title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Sofia walks out on bail, and the officer who signed her papers is the man New York called a hero. Wanted again, Ethan and Sofia run north to a hut over the sea and meet two people who rob banks for a living.",
+   "title_ar": "الفصل 02 — بطل نيويورك",
+   "summary_ar": "صوفيا تطلع بكفالة، والضابط اللي وقّع أوراقها هو الرجّال اللي سمّته نيويورك بطل. مطلوبين من جديد، يهربون شمال لكوخ على البحر ويتعرفون على اثنين شغلتهم سرقة البنوك."
+  },
+  {
+   "number": 3,
+   "title": "CHAPTER 03 — CORAL COAST",
+   "city": "فورت لودرديل",
+   "summary": "A small bank, hostages, a leap off a roof into the sea, and a laugh on the police radio. Max knew all along.",
+   "title_ar": "الفصل 03 — ساحل المرجان",
+   "summary_ar": "بنك صغير، ورهائن، وقفزة من السطح للبحر، وضحكة على لاسلكي الشرطة. ماكس كان عارف من البداية."
+  },
+  {
+   "number": 4,
+   "title": "CHAPTER 04 — BURN NOTICE",
+   "city": "ميامي",
+   "summary": "Ricky takes a murder he never committed and lands on death row. Someone sold the crew, Nuwair opens the box she kept for ten years, and a dead man answers the phone.",
+   "title_ar": "الفصل 04 — الحرق",
+   "summary_ar": "ريكي يتورط بجريمة قتل ما سواها ويصير محكوم بالإعدام. أحد باع الفريق، ونوير تفتح الصندوق اللي خبّته عشر سنين، ورجّال كانوا يحسبونه انتهى يرد على التلفون."
+  },
+  {
+   "number": 5,
+   "title": "CHAPTER 05 — NO CLEAN EXIT",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "A meeting between old friends becomes an ambush, Sofia's phone rings with Max's voice, and the crew comes back together for the impossible.",
+   "title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "summary_ar": "لقاء بين أصدقاء قدام يصير كمين، وتلفون صوفيا يرن بصوت ماكس، والفريق يرجع يتجمع عشان المستحيل."
+  },
+  {
+   "number": 6,
+   "title": "CHAPTER 06 — NEON LEGACY",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "A banker who knows too much, a storm, a yacht, and the man New York called a hero. Four ways it can end.",
+   "title_ar": "الفصل 06 — إرث النيون",
+   "summary_ar": "مصرفي يعرف أكثر من اللازم، وعاصفة، ويخت، والرجّال اللي سمّته نيويورك بطل. أربع نهايات ممكنة."
+  }
+ ],
+ "missions": [
+  {
+   "id": "M01",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Southbound",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Ethan crosses into Miami at 3 a.m. in a car with New York plates. Every screen in the city is already showing his face.",
+   "objectives": [
+    "Ditch the New York car",
+    "Steal something local",
+    "Find a motel off the main road"
+   ],
+   "reward": 9000,
+   "requires": [],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 11,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "جنوباً",
+   "contact": "",
+   "summary_ar": "إيثان يدخل ميامي الساعة ثلاث الفجر بسيارة لوحاتها من نيويورك. وكل شاشة في المدينة تعرض وجهه.",
+   "objectives_ar": [
+    "تخلص من سيارة نيويورك",
+    "اسرق سيارة من هنا",
+    "دوّر موتيل بعيد عن الشارع العام"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Twelve hundred miles and they still got here first.",
+     "ar": "ألف ومية ميل وبرضه سبقوني."
+    },
+    {
+     "who": "ETHAN",
+     "en": "New face, new car, new city. Same name on the news.",
+     "ar": "وجه جديد، سيارة جديدة، مدينة جديدة. ونفس الاسم بالأخبار."
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Most Wanted",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "A police checkpoint closes the causeway. Ethan has to lose the patrols before sunrise turns him into a target.",
+   "objectives": [
+    "Slip past the checkpoint",
+    "Lose the patrol cars",
+    "Lie low until the scanner goes quiet"
+   ],
+   "reward": 13100,
+   "requires": [
+    "M01"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 14,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "المطلوب الأول",
+   "contact": "",
+   "summary_ar": "نقطة تفتيش تقفل الجسر. لازم إيثان يضيّع الدوريات قبل ما الشمس تطلع ويصير هدف واضح.",
+   "objectives_ar": [
+    "تجاوز نقطة التفتيش",
+    "ضيّع سيارات الدورية",
+    "اختفِ لين يهدى جهاز الشرطة"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "In New York I was a rumour. Here I'm the headline.",
+     "ar": "في نيويورك كنت إشاعة. هنا صرت العنوان الرئيسي."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Breathe. Drive like you belong. Nobody looks twice at boring.",
+     "ar": "تنفس. سوق كأنك من هنا. محد يطالع الشي العادي مرتين."
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "The Girl at the Pump",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "ميامي",
+   "summary": "At a gas station a woman drives off in Ethan's car with his money in the glovebox. He catches her. She is not sorry.",
+   "objectives": [
+    "Chase the stolen car",
+    "Cut her off before the bridge",
+    "Talk"
+   ],
+   "reward": 17200,
+   "requires": [
+    "M02"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 17,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "البنت اللي عند المضخة",
+   "contact": "",
+   "summary_ar": "في محطة بنزين، وحدة تشرد بسيارة إيثان وفلوسه بالدرج. يلحقها ويمسكها. وهي مو ندمانة أبداً.",
+   "objectives_ar": [
+    "الحق السيارة المسروقة",
+    "اقطع طريقها قبل الجسر",
+    "تكلم معها"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "You leave keys in a running car in this city, you're donating it.",
+     "ar": "اللي يخلي المفتاح بسيارة شغالة بهالمدينة، كأنه متبرع فيها."
+    },
+    {
+     "who": "ETHAN",
+     "en": "And you are?",
+     "ar": "وإنتي مين؟"
+    },
+    {
+     "who": "SOFIA",
+     "en": "Sofia. And you're the guy on every TV in Miami. Relax. I don't talk to cops.",
+     "ar": "صوفيا. وإنت الرجّال اللي على كل شاشة بميامي. ارتاح، أنا ما أكلم شرطة."
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Ride Along",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Sofia wants to know if the famous Ethan can actually drive. A night race through downtown settles it.",
+   "objectives": [
+    "Meet the racers under the overpass",
+    "Win the downtown sprint",
+    "Get out before the cops arrive"
+   ],
+   "reward": 21300,
+   "requires": [
+    "M03"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 20,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "جولة تجربة",
+   "contact": "",
+   "summary_ar": "صوفيا تبي تعرف إذا إيثان المشهور يعرف يسوق صدق. سباق ليلي بوسط البلد يحسم الموضوع.",
+   "objectives_ar": [
+    "قابل المتسابقين تحت الجسر",
+    "افز بسباق وسط البلد",
+    "اطلع قبل ما توصل الشرطة"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "If you can't beat these kids, you can't outrun what's chasing you.",
+     "ar": "إذا ما تقدر تغلب هالعيال، ما راح تقدر تهرب من اللي يلاحقك."
+    },
+    {
+     "who": "ETHAN",
+     "en": "And if I win?",
+     "ar": "وإذا فزت؟"
+    },
+    {
+     "who": "SOFIA",
+     "en": "Then I'll tell you about a job.",
+     "ar": "أجل أعلمك عن شغلة."
+    }
+   ]
+  },
+  {
+   "id": "M05",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Small Change",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "ميامي",
+   "summary": "Sofia's job: a currency exchange that keeps a week of cash in a back room. Ethan studies it like he used to.",
+   "objectives": [
+    "Watch the exchange at closing time",
+    "Photograph the guard rotation",
+    "Plan two ways out"
+   ],
+   "reward": 19400,
+   "requires": [
+    "M04"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "فكّة",
+   "contact": "",
+   "summary_ar": "شغلة صوفيا: محل صرافة يخلي فلوس أسبوع كامل بغرفة ورا. إيثان يدرسه مثل ما كان يسوي زمان.",
+   "objectives_ar": [
+    "راقب الصرافة وقت الإغلاق",
+    "صوّر تبديل الحراس",
+    "خطط لطريقين للهروب"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "One guard, one camera, one door. Too easy. Easy jobs are the ones that bite.",
+     "ar": "حارس واحد، كاميرا وحدة، باب واحد. سهلة زيادة. والسهلة هي اللي تعض."
+    },
+    {
+     "who": "SOFIA",
+     "en": "You always this cheerful?",
+     "ar": "دايم كذا متفائل؟"
+    }
+   ]
+  },
+  {
+   "id": "M06",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Wrong Night",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "ميامي",
+   "summary": "The robbery goes fine for ninety seconds. Then a silent alarm nobody knew about lights up every police radio in the district.",
+   "objectives": [
+    "Get inside the exchange",
+    "Empty the back room",
+    "Escape the police net"
+   ],
+   "reward": 23500,
+   "requires": [
+    "M05"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 11,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "الليلة الغلط",
+   "contact": "",
+   "summary_ar": "السرقة ماشية تمام تسعين ثانية. بعدين إنذار صامت محد يدري عنه يشغّل كل لاسلكي شرطة بالمنطقة.",
+   "objectives_ar": [
+    "ادخل الصرافة",
+    "فضّ الغرفة اللي ورا",
+    "اهرب من حصار الشرطة"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "Ethan, there's a light blinking under the counter!",
+     "ar": "إيثان، في لمبة تومض تحت الكاونتر!"
+    },
+    {
+     "who": "ETHAN",
+     "en": "Silent alarm. We have three minutes. Go!",
+     "ar": "إنذار صامت. عندنا ثلاث دقايق. يلا!"
+    }
+   ]
+  },
+  {
+   "id": "M07",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Cuffs",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Sofia pulls the patrols away so Ethan can get clear with the bag. She is fast. She is not fast enough.",
+   "objectives": [
+    "Draw the patrols away",
+    "Keep them on you for two minutes",
+    "Survive the crash"
+   ],
+   "reward": 27600,
+   "requires": [
+    "M06"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 14,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "الكلبشات",
+   "contact": "",
+   "summary_ar": "صوفيا تسحب الدوريات وراها عشان إيثان يطلع بالشنطة. هي سريعة، بس مو بالسرعة الكافية.",
+   "objectives_ar": [
+    "اسحب الدوريات وراك",
+    "خلهم يلاحقونك دقيقتين",
+    "انجُ من الحادث"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "Take the bag and go. If you come back for me, we both lose.",
+     "ar": "خذ الشنطة وامشِ. إذا رجعت لي بنخسر ثنينا."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Sofia—",
+     "ar": "صوفيا—"
+    },
+    {
+     "who": "SOFIA",
+     "en": "Go!",
+     "ar": "امشِ!"
+    }
+   ]
+  },
+  {
+   "id": "M08",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Central",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Ethan watches the prison bus carry Sofia to Miami Central. He makes a promise he has no idea how to keep.",
+   "objectives": [
+    "Follow the prison bus at a distance",
+    "Watch the gates close",
+    "Get rid of the bag"
+   ],
+   "reward": 31700,
+   "requires": [
+    "M07"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 17,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "السجن المركزي",
+   "contact": "",
+   "summary_ar": "إيثان يشوف باص السجن ياخذ صوفيا للسجن المركزي في ميامي. ويوعد وعد ما يدري كيف بيوفي فيه.",
+   "objectives_ar": [
+    "الحق باص السجن من بعيد",
+    "شوف البوابة وهي تتسكر",
+    "تخلص من الشنطة"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Ten years ago I left someone behind on a bridge. Not again.",
+     "ar": "قبل عشر سنين تركت واحد ورايا على جسر. مو مرة ثانية."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Hold on, Sofia. I'm getting you out.",
+     "ar": "اصبري يا صوفيا. بطلعك."
+    }
+   ]
+  },
+  {
+   "id": "M09",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Honest Work",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "To stay invisible Ethan needs a legal job. Ricky Dade runs a tow yard and pays cash, no questions.",
+   "objectives": [
+    "Find Ricky's tow yard",
+    "Pass his driving test",
+    "Take the night shift"
+   ],
+   "reward": 29800,
+   "requires": [
+    "M08"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 20,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "شغل حلال",
+   "contact": "RICKY",
+   "summary_ar": "عشان يختفي، إيثان يحتاج شغل قانوني. ريكي ديد عنده ساحة سحب سيارات ويدفع كاش، بدون أسئلة.",
+   "objectives_ar": [
+    "دوّر ساحة السحب حقت ريكي",
+    "اجتز اختبار السواقة حقه",
+    "استلم الشفت الليلي"
+   ],
+   "scene": [
+    {
+     "who": "RICKY",
+     "en": "You drive a tow truck like you're running from something.",
+     "ar": "تسوق السطحة كأنك هارب من شي."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Just in a hurry.",
+     "ar": "بس مستعجل."
+    },
+    {
+     "who": "RICKY",
+     "en": "Everybody in my yard is in a hurry. Night shift. Don't make me regret it.",
+     "ar": "كل اللي بساحتي مستعجلين. الشفت الليلي لك. لا تخليني أندم."
+    }
+   ]
+  },
+  {
+   "id": "M10",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Tow Truck Hours",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Illegally parked cars, a drunk on a scooter and a Ferrari owner who tries to bribe him. The most honest night of Ethan's life.",
+   "objectives": [
+    "Tow three cars from the marina lot",
+    "Refuse the bribe",
+    "Bring the trucks back to the yard"
+   ],
+   "reward": 33900,
+   "requires": [
+    "M09"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "ساعات السطحة",
+   "contact": "RICKY",
+   "summary_ar": "سيارات واقفة غلط، وسكران على سكوتر، وصاحب سيارة فخمة يحاول يرشيه. أنظف ليلة بحياة إيثان.",
+   "objectives_ar": [
+    "اسحب ثلاث سيارات من موقف المرسى",
+    "ارفض الرشوة",
+    "رجّع السطحات للساحة"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Huh. Turns out honest work pays about what it costs.",
+     "ar": "طلع الشغل الحلال يجيب قد ما يكلّف بالضبط."
+    },
+    {
+     "who": "RICKY",
+     "en": "Welcome to the real world, New York.",
+     "ar": "هلا والله بالعالم الحقيقي، يا نيويورك."
+    }
+   ]
+  },
+  {
+   "id": "M11",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "A Face From Ten Years",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "The last car on the list belongs to a woman Ethan once planned to marry. Nuwair Haddad has not changed. Everything else has.",
+   "objectives": [
+    "Tow the car on Ocean Avenue",
+    "Face the owner",
+    "Follow her inside"
+   ],
+   "reward": 38000,
+   "requires": [
+    "M10"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 11,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "وجه من عشر سنين",
+   "contact": "NUWAIR",
+   "summary_ar": "آخر سيارة بالقائمة لوحدة كان إيثان ناوي يتزوجها. نوير حداد ما تغيرت. وكل شي غيرها تغير.",
+   "objectives_ar": [
+    "اسحب السيارة اللي بشارع المحيط",
+    "واجه صاحبتها",
+    "الحقها لداخل"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "Ten years, Ethan. Ten years, and you come back to tow my car?",
+     "ar": "عشر سنين يا إيثان. عشر سنين وترجع عشان تسحب سيارتي؟"
+    },
+    {
+     "who": "ETHAN",
+     "en": "I didn't know it was yours.",
+     "ar": "ما كنت أدري إنها سيارتك."
+    },
+    {
+     "who": "NUWAIR",
+     "en": "You never knew anything that was mine.",
+     "ar": "إنت عمرك ما دريت عن شي يخصني."
+    }
+   ]
+  },
+  {
+   "id": "M12",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "All Night Talk",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "They talk until sunrise about New York, the jobs, the night everything fell apart. Before he leaves, she says she kept something for him.",
+   "objectives": [
+    "Drive Nuwair to the late diner",
+    "Talk until morning",
+    "Take her home"
+   ],
+   "reward": 42100,
+   "requires": [
+    "M11"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 14,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "سهرة طويلة",
+   "contact": "NUWAIR",
+   "summary_ar": "يسولفون لين طلوع الشمس عن نيويورك، والسرقات، والليلة اللي خربت فيها كل شي. وقبل ما يطلع تقوله إنها خبّت له شي.",
+   "objectives_ar": [
+    "وصّل نوير للمطعم الليلي",
+    "سولفوا لين الصبح",
+    "رجّعها بيتها"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "You think I stopped? I just got better at not getting caught.",
+     "ar": "تحسبني وقفت؟ بس صرت أشطر بإني ما أنمسك."
+    },
+    {
+     "who": "NUWAIR",
+     "en": "I kept something from New York. One day you'll need it. Not today.",
+     "ar": "خبّيت شي من أيام نيويورك. يوم من الأيام بتحتاجه. مو اليوم."
+    },
+    {
+     "who": "ETHAN",
+     "en": "What is it?",
+     "ar": "وش هو؟"
+    },
+    {
+     "who": "NUWAIR",
+     "en": "The truth, maybe. Goodnight, Ethan.",
+     "ar": "يمكن الحقيقة. تصبح على خير يا إيثان."
+    }
+   ]
+  },
+  {
+   "id": "M13",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "The Door to the Past",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Driving home along the water, the skyline turns into another skyline. Ethan remembers New York, Jim, and the bridge. A phone call cuts it off.",
+   "objectives": [
+    "Drive the coast road at night",
+    "Stop at the old pier",
+    "Answer the phone"
+   ],
+   "reward": 40200,
+   "requires": [
+    "M12"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 17,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "باب الماضي",
+   "contact": "",
+   "summary_ar": "وهو راجع على البحر، أبراج ميامي تصير أبراج ثانية. إيثان يتذكر نيويورك، وجيم، والجسر. واتصال يقطع الذكرى.",
+   "objectives_ar": [
+    "سوق على طريق الساحل بالليل",
+    "وقف عند الرصيف القديم",
+    "رد على التلفون"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Jim used to say a plan is just a story you tell before it goes wrong.",
+     "ar": "جيم كان يقول الخطة مجرد قصة تحكيها قبل ما تخرب."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Unknown number. At this hour?",
+     "ar": "رقم غريب؟ بهالوقت؟"
+    }
+   ]
+  },
+  {
+   "id": "M14",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Collect Call",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "The call is from Miami Central. An officer named Max Rourke introduces himself politely. Sofia wants out. Bail is fifty thousand.",
+   "objectives": [
+    "Listen to the officer",
+    "Talk to Sofia",
+    "Agree to the amount"
+   ],
+   "reward": 44300,
+   "requires": [
+    "M13"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 20,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "مكالمة من السجن",
+   "contact": "",
+   "summary_ar": "الاتصال من السجن المركزي. ضابط اسمه ماكس رورك يعرّف بنفسه بكل أدب. صوفيا تبي تطلع، والكفالة خمسين ألف.",
+   "objectives_ar": [
+    "اسمع الضابط",
+    "كلّم صوفيا",
+    "وافق على المبلغ"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "Mr. Cole? This is Officer Max Rourke, Miami Central. A friend of yours would like a word.",
+     "ar": "السيد كول؟ معك الضابط ماكس رورك من السجن المركزي. في صديقة لك تبي تكلمك."
+    },
+    {
+     "who": "SOFIA",
+     "en": "I didn't give them your name, Ethan. I swear. Can you pay?",
+     "ar": "ما عطيتهم اسمك يا إيثان، أحلف لك. تقدر تدفع؟"
+    },
+    {
+     "who": "ETHAN",
+     "en": "I'll find it.",
+     "ar": "بدبّرها."
+    }
+   ]
+  },
+  {
+   "id": "M15",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Everything Must Go",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Ethan sells everything he brought from New York: the watch, the car parts, the gun he swore he'd never use again.",
+   "objectives": [
+    "Sell the watch at the pawn shop",
+    "Strip and sell the car",
+    "Count what you have"
+   ],
+   "reward": 48400,
+   "requires": [
+    "M14"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "كل شي للبيع",
+   "contact": "",
+   "summary_ar": "إيثان يبيع كل شي جابه من نيويورك: الساعة، وقطع السيارة، والمسدس اللي حلف ما يستخدمه مرة ثانية.",
+   "objectives_ar": [
+    "بع الساعة بمحل الرهن",
+    "فكّ السيارة وبع قطعها",
+    "احسب اللي عندك"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Forty thousand. Ten short.",
+     "ar": "أربعين ألف. ناقص عشرة."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Funny. Ten years ago I was carrying forty million.",
+     "ar": "تضحك. قبل عشر سنين كنت شايل أربعين مليون."
+    }
+   ]
+  },
+  {
+   "id": "M16",
+   "type": "main",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Short by Ten",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Ricky has a solution: a boat whose owner stopped paying. Repossess it tonight, keep ten percent. It turns out the owner has friends.",
+   "objectives": [
+    "Reach the private dock",
+    "Take the boat",
+    "Lose the owner's crew on the water"
+   ],
+   "reward": 52500,
+   "requires": [
+    "M15"
+   ],
+   "unlock": "Chapter 1 story progression",
+   "estimated_minutes": 11,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "ناقص عشرة",
+   "contact": "RICKY",
+   "summary_ar": "ريكي عنده حل: قارب صاحبه وقف يدفع. استرده الليلة وخذ عشرة بالمية. ويطلع صاحب القارب عنده ربع.",
+   "objectives_ar": [
+    "روح للرصيف الخاص",
+    "خذ القارب",
+    "ضيّع ربع صاحبه بالبحر"
+   ],
+   "scene": [
+    {
+     "who": "RICKY",
+     "en": "Legal job. Mostly legal. Legal enough.",
+     "ar": "شغلة قانونية. تقريباً قانونية. قانونية بما فيه الكفاية."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Ricky, there are four guys with bats on that dock.",
+     "ar": "ريكي، في أربعة رجال معهم عصي على الرصيف."
+    },
+    {
+     "who": "RICKY",
+     "en": "Then don't stop to chat.",
+     "ar": "أجل لا توقف تسولف."
+    }
+   ]
+  },
+  {
+   "id": "M17",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Release",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ethan pays the bail in cash. Sofia walks out. Across the lot, Officer Max Rourke watches them leave and writes down the plate.",
+   "objectives": [
+    "Pay the bail at Miami Central",
+    "Pick Sofia up at the gate",
+    "Drive away without looking back"
+   ],
+   "reward": 50600,
+   "requires": [
+    "M16"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 14,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "الإفراج",
+   "contact": "",
+   "summary_ar": "إيثان يدفع الكفالة كاش. صوفيا تطلع. ومن بعيد بالموقف، الضابط ماكس رورك يطالعهم ويكتب رقم اللوحة.",
+   "objectives_ar": [
+    "ادفع الكفالة بالسجن المركزي",
+    "استلم صوفيا من البوابة",
+    "امشِ ولا تلتفت"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "Fifty thousand. Nobody ever paid fifty cents for me.",
+     "ar": "خمسين ألف. عمري ما أحد دفع علي خمسين سنت."
+    },
+    {
+     "who": "ETHAN",
+     "en": "I left a man behind once. I don't do that anymore.",
+     "ar": "تركت رجّال ورايا مرة. ما عاد أسويها."
+    },
+    {
+     "who": "SOFIA",
+     "en": "That cop by the door. He was looking at you like he knows you.",
+     "ar": "الشرطي اللي عند الباب كان يطالعك كأنه يعرفك."
+    }
+   ]
+  },
+  {
+   "id": "M18",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Police Ears",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ethan buys a police-band interceptor from a fence who once worked in New York, the same kind of box he used on the Hudson Crown job.",
+   "objectives": [
+    "Find the fence behind the laundromat",
+    "Buy the interceptor",
+    "Tune it to Max's channel"
+   ],
+   "reward": 54700,
+   "requires": [
+    "M17"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 17,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "آذان الشرطة",
+   "contact": "",
+   "summary_ar": "إيثان يشتري جهاز تنصت على لاسلكي الشرطة من تاجر مسروقات اشتغل زمان في نيويورك، نفس نوع الجهاز اللي استخدمه في سرقة هدسون كراون.",
+   "objectives_ar": [
+    "دوّر التاجر اللي ورا المغسلة",
+    "اشترِ جهاز التنصت",
+    "اضبطه على قناة ماكس"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Unit seven, Rourke. He's already asking about me.",
+     "ar": "الوحدة سبعة، رورك. قاعد يسأل عني من الحين."
+    },
+    {
+     "who": "SOFIA",
+     "en": "Asking what?",
+     "ar": "يسأل عن وش؟"
+    },
+    {
+     "who": "ETHAN",
+     "en": "About New York.",
+     "ar": "عن نيويورك."
+    }
+   ]
+  },
+  {
+   "id": "M19",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Pack Light",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "The radio says Max is building a case. Ethan and Sofia hide the interceptor, pack what they can carry, and plan the road north.",
+   "objectives": [
+    "Hide the interceptor in the car door",
+    "Buy supplies",
+    "Pick the back roads north"
+   ],
+   "reward": 58800,
+   "requires": [
+    "M18"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 20,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "شيلة خفيفة",
+   "contact": "",
+   "summary_ar": "اللاسلكي يقول إن ماكس يجهز قضية. إيثان وصوفيا يخبون الجهاز، ويشيلون اللي يقدرون عليه، ويخططون لطريق الشمال.",
+   "objectives_ar": [
+    "خبِّ الجهاز داخل باب السيارة",
+    "اشترِ أغراض",
+    "اختر الطرق الخلفية للشمال"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "We could stay. Be boring. Tow cars.",
+     "ar": "نقدر نقعد. نصير عاديين. نسحب سيارات."
+    },
+    {
+     "who": "ETHAN",
+     "en": "A man like Max doesn't let boring people sleep.",
+     "ar": "رجّال مثل ماكس ما يخلي العاديين يرقدون."
+    }
+   ]
+  },
+  {
+   "id": "M20",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Roadblock",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "On the causeway north a single car blocks both lanes. Max steps out alone, hands empty, smiling.",
+   "objectives": [
+    "Drive onto the causeway",
+    "Stop at the roadblock",
+    "Hear him out"
+   ],
+   "reward": 62900,
+   "requires": [
+    "M19"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "الحاجز",
+   "contact": "",
+   "summary_ar": "على الجسر الشمالي، سيارة وحدة تقفل المسارين. ماكس ينزل لحاله، يدينه فاضية، ويبتسم.",
+   "objectives_ar": [
+    "ادخل الجسر",
+    "وقف عند الحاجز",
+    "اسمع وش عنده"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "No need to run, Ethan. Where would you even go?",
+     "ar": "ما له داعي تهرب يا إيثان. وين بتروح أصلاً؟"
+    },
+    {
+     "who": "ETHAN",
+     "en": "Move the car.",
+     "ar": "شيل السيارة."
+    },
+    {
+     "who": "MAX",
+     "en": "You don't recognise me. That's fine. New York did.",
+     "ar": "ما عرفتني. عادي. نيويورك عرفتني."
+    }
+   ]
+  },
+  {
+   "id": "M21",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "The Hero's Face",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ethan finally places him: the cop on every New York front page, the man who stopped the Hudson Crown robbery. The hero of New York.",
+   "objectives": [
+    "Face Max on the causeway",
+    "Keep your hand off the gun",
+    "Get back in the car"
+   ],
+   "reward": 61000,
+   "requires": [
+    "M20"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 11,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "وجه البطل",
+   "contact": "",
+   "summary_ar": "إيثان أخيراً يعرفه: الشرطي اللي كان على كل جريدة في نيويورك، الرجّال اللي وقّف سرقة هدسون كراون. بطل نيويورك.",
+   "objectives_ar": [
+    "واجه ماكس على الجسر",
+    "خل يدك بعيد عن المسدس",
+    "ارجع للسيارة"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "You touch her and I'll kill you.",
+     "ar": "تلمسها وأذبحك."
+    },
+    {
+     "who": "MAX",
+     "en": "You can't fight the hero of New York, Ethan. Ask Jim.",
+     "ar": "ما تقدر تتحدى بطل نيويورك يا إيثان. اسأل جيم."
+    },
+    {
+     "who": "SOFIA",
+     "en": "Who's Jim?",
+     "ar": "مين جيم؟"
+    }
+   ]
+  },
+  {
+   "id": "M22",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Flashback: Hudson Crown",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "New York, ten years ago. Ethan and Jim Calloway walk into Hudson Crown Bank with forty million dollars of other people's money waiting in the vault.",
+   "objectives": [
+    "Enter the bank with Jim",
+    "Open the vault",
+    "Load the van"
+   ],
+   "reward": 65100,
+   "requires": [
+    "M21"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 14,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "ذكرى: هدسون كراون",
+   "contact": "",
+   "summary_ar": "نيويورك، قبل عشر سنين. إيثان وجيم كالواي يدخلون بنك هدسون كراون، وفي الخزنة أربعين مليون دولار من فلوس الناس.",
+   "objectives_ar": [
+    "ادخل البنك مع جيم",
+    "افتح الخزنة",
+    "حمّل الفان"
+   ],
+   "scene": [
+    {
+     "who": "JIM",
+     "en": "Inside man says the guards change at 2:10. We have eleven minutes.",
+     "ar": "رجّالنا من الداخل يقول الحراس يتبدلون الساعة ثنتين وعشر. عندنا إحدعش دقيقة."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Who is this inside man, Jim?",
+     "ar": "مين هالرجّال اللي من الداخل يا جيم؟"
+    },
+    {
+     "who": "JIM",
+     "en": "Somebody who'll be very rich and very famous by morning.",
+     "ar": "واحد بيصير غني ومشهور مرة الصبح."
+    }
+   ]
+  },
+  {
+   "id": "M23",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Flashback: The Bridge",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "The escape route was clean until it wasn't. Police at both ends of the bridge. Jim's van stalls. Ethan keeps driving.",
+   "objectives": [
+    "Run the bridge",
+    "Break through the police line",
+    "Leave Jim behind"
+   ],
+   "reward": 69200,
+   "requires": [
+    "M22"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 17,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "ذكرى: الجسر",
+   "contact": "",
+   "summary_ar": "طريق الهروب كان نظيف لين ما صار مو نظيف. شرطة على طرفين الجسر. فان جيم يطفي. وإيثان يكمل.",
+   "objectives_ar": [
+    "اقطع الجسر",
+    "اخترق صف الشرطة",
+    "اترك جيم وراك"
+   ],
+   "scene": [
+    {
+     "who": "JIM",
+     "en": "Ethan! Ethan, don't you leave me here!",
+     "ar": "إيثان! إيثان لا تخليني هنا!"
+    },
+    {
+     "who": "ETHAN",
+     "en": "I'm sorry, Jim. I'm sorry.",
+     "ar": "سامحني يا جيم. سامحني."
+    }
+   ]
+  },
+  {
+   "id": "M24",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Back to Now",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ethan comes back to the causeway. Max is still talking. When Ethan floors it, every patrol car in the county is waiting.",
+   "objectives": [
+    "Ram through Max's car",
+    "Escape the pursuit",
+    "Cross the county line"
+   ],
+   "reward": 73300,
+   "requires": [
+    "M23"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 20,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "رجوع للحاضر",
+   "contact": "",
+   "summary_ar": "إيثان يرجع للحاضر على الجسر. ماكس للحين يتكلم. ولما إيثان يدعس، كل دورية بالمقاطعة تكون منتظرة.",
+   "objectives_ar": [
+    "اصدم سيارة ماكس واعبر",
+    "اهرب من المطاردة",
+    "اطلع من حدود المقاطعة"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "I'm stronger than you, Ethan. I always was. Run, and I'll enjoy it.",
+     "ar": "أنا أقوى منك يا إيثان. دايم كنت. اهرب وبستانس."
+    },
+    {
+     "who": "SOFIA",
+     "en": "Ethan, what did you do in New York?",
+     "ar": "إيثان، وش سويت في نيويورك؟"
+    },
+    {
+     "who": "ETHAN",
+     "en": "Later. Drive.",
+     "ar": "بعدين. سوقي."
+    }
+   ]
+  },
+  {
+   "id": "M25",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "North Shore",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Sofia takes the wheel up the coast to Fort Lauderdale while Ethan tells her everything: the bank, the bridge, Jim.",
+   "objectives": [
+    "Drive north on the coast road",
+    "Avoid the highway patrols",
+    "Reach Fort Lauderdale"
+   ],
+   "reward": 71400,
+   "requires": [
+    "M24"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "الشاطئ الشمالي",
+   "contact": "",
+   "summary_ar": "صوفيا تسوق على الساحل لين فورت لودرديل، وإيثان يحكي لها كل شي: البنك، والجسر، وجيم.",
+   "objectives_ar": [
+    "سوق شمال على طريق الساحل",
+    "تجنب دوريات الطريق السريع",
+    "وصل فورت لودرديل"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "So the hero of New York is the man who caught your partner.",
+     "ar": "يعني بطل نيويورك هو اللي مسك شريكك."
+    },
+    {
+     "who": "ETHAN",
+     "en": "That's what the papers said.",
+     "ar": "هذا اللي قالته الجرايد."
+    },
+    {
+     "who": "SOFIA",
+     "en": "And what do you say?",
+     "ar": "وإنت وش تقول؟"
+    }
+   ]
+  },
+  {
+   "id": "M26",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "The Hut",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "An empty fishing hut on stilts over the sea. No neighbours, one road in. Home, for now.",
+   "objectives": [
+    "Find the hut on the north shore",
+    "Fix the generator",
+    "Watch the road at night"
+   ],
+   "reward": 75500,
+   "requires": [
+    "M25"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 11,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "الكوخ",
+   "contact": "",
+   "summary_ar": "كوخ صيد فاضي على أعمدة فوق البحر. ما فيه جيران، وطريق واحد بس يوصله. هذا البيت، الحين.",
+   "objectives_ar": [
+    "دوّر الكوخ على الشاطئ الشمالي",
+    "صلّح المولد",
+    "راقب الطريق بالليل"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "It smells like fish and bad decisions.",
+     "ar": "ريحته سمك وقرارات غلط."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Then we'll fit right in.",
+     "ar": "أجل بنتأقلم بسرعة."
+    }
+   ]
+  },
+  {
+   "id": "M27",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Quiet Money",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Bail took everything. Ethan works the docks and chops parts for cash, keeping the interceptor on day and night.",
+   "objectives": [
+    "Load cargo at the port",
+    "Sell parts at the scrapyard",
+    "Listen to the police band"
+   ],
+   "reward": 79600,
+   "requires": [
+    "M26"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 14,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "فلوس هادية",
+   "contact": "",
+   "summary_ar": "الكفالة أخذت كل شي. إيثان يشتغل بالميناء ويفكك قطع سيارات عشان الكاش، والجهاز شغال ليل ونهار.",
+   "objectives_ar": [
+    "حمّل بضايع بالميناء",
+    "بع قطع بالتشليح",
+    "اسمع لاسلكي الشرطة"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Rourke asked for files from New York. Old files.",
+     "ar": "رورك طلب ملفات من نيويورك. ملفات قديمة."
+    },
+    {
+     "who": "SOFIA",
+     "en": "Then we need money. Real money. And I know who has a plan.",
+     "ar": "أجل نحتاج فلوس. فلوس صدق. وأنا أعرف مين عنده خطة."
+    }
+   ]
+  },
+  {
+   "id": "M28",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Sofia's Friends",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Sofia takes Ethan to meet two people she trusts: a man who plans getaways and a woman who opens vaults. Ethan knows both of them.",
+   "objectives": [
+    "Drive to the boat shed",
+    "Meet the crew",
+    "Hear the pitch"
+   ],
+   "reward": 83700,
+   "requires": [
+    "M27"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 17,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "ربع صوفيا",
+   "contact": "RICKY",
+   "summary_ar": "صوفيا تاخذ إيثان يقابل اثنين تثق فيهم: رجّال يخطط للهروب، ومرة تفتح الخزايين. وإيثان يعرف الاثنين.",
+   "objectives_ar": [
+    "روح لمخزن القوارب",
+    "قابل الفريق",
+    "اسمع الفكرة"
+   ],
+   "scene": [
+    {
+     "who": "RICKY",
+     "en": "Well, well. My night-shift driver.",
+     "ar": "يا هلا. سواق الشفت الليلي حقي."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Ricky? You tow cars.",
+     "ar": "ريكي؟ إنت تسحب سيارات."
+    },
+    {
+     "who": "RICKY",
+     "en": "I tow lots of things. Banks, mostly.",
+     "ar": "أسحب أشياء كثير. بنوك غالباً."
+    }
+   ]
+  },
+  {
+   "id": "M29",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Two Faces of Ricky",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ricky shows Ethan the other half of the tow yard: armoured-car routes, alarm schematics, and a list of small banks with old vaults.",
+   "objectives": [
+    "Follow Ricky to the back office",
+    "Study the bank list",
+    "Pick a target"
+   ],
+   "reward": 81800,
+   "requires": [
+    "M28"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 20,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "وجهين ريكي",
+   "contact": "RICKY",
+   "summary_ar": "ريكي يوري إيثان النص الثاني من ساحة السحب: طرق سيارات نقل الأموال، ومخططات الإنذارات، وقائمة بنوك صغيرة خزاينها قديمة.",
+   "objectives_ar": [
+    "الحق ريكي للمكتب اللي ورا",
+    "ادرس قائمة البنوك",
+    "اختر الهدف"
+   ],
+   "scene": [
+    {
+     "who": "RICKY",
+     "en": "Coral Coast Savings. Vault from 1974. Two guards, both bored.",
+     "ar": "بنك كورال كوست. خزنته من سنة أربعة وسبعين. حارسين، والثنين طفشانين."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Bored guards are the ones who shoot.",
+     "ar": "الحراس الطفشانين هم اللي يطلقون النار."
+    }
+   ]
+  },
+  {
+   "id": "M30",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Nuwair's Rules",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Nuwair is the crew's vault specialist. She agrees to the job on three conditions, and the third one is about Ethan.",
+   "objectives": [
+    "Meet Nuwair at the marina",
+    "Agree to her rules",
+    "Take her to see the bank"
+   ],
+   "reward": 85900,
+   "requires": [
+    "M29"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "شروط نوير",
+   "contact": "NUWAIR",
+   "summary_ar": "نوير هي خبيرة الخزايين بالفريق. توافق على الشغلة بثلاث شروط، والشرط الثالث عن إيثان.",
+   "objectives_ar": [
+    "قابل نوير بالمرسى",
+    "وافق على شروطها",
+    "خذها تشوف البنك"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "One: nobody gets hurt. Two: we split even. Three: if it goes wrong, you don't leave anyone on a bridge.",
+     "ar": "واحد: محد يتأذى. ثنين: القسمة بالتساوي. ثلاثة: إذا خربت، ما تخلي أحد على جسر."
+    },
+    {
+     "who": "ETHAN",
+     "en": "That's fair.",
+     "ar": "حقك."
+    },
+    {
+     "who": "NUWAIR",
+     "en": "It's not fair. It's the price.",
+     "ar": "مو حقي. هذا الثمن."
+    }
+   ]
+  },
+  {
+   "id": "M31",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Casing Coral Coast",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Sofia and Nuwair walk into Coral Coast Savings as customers and walk out knowing every camera, door and habit.",
+   "objectives": [
+    "Open an account at the bank",
+    "Count the cameras",
+    "Follow the manager home"
+   ],
+   "reward": 90000,
+   "requires": [
+    "M30"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 11,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "دراسة البنك",
+   "contact": "NUWAIR",
+   "summary_ar": "صوفيا ونوير يدخلون بنك كورال كوست كأنهم زباين، ويطلعون وهم يعرفون كل كاميرا وباب وعادة.",
+   "objectives_ar": [
+    "افتح حساب بالبنك",
+    "عدّ الكاميرات",
+    "الحق المدير لين بيته"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "The manager eats lunch at his desk. The vault timer is set from that desk.",
+     "ar": "المدير يتغدى على مكتبه. ومؤقت الخزنة يتضبط من نفس المكتب."
+    },
+    {
+     "who": "SOFIA",
+     "en": "So we need him hungry and somewhere else.",
+     "ar": "يعني نبيه جوعان وفي مكان ثاني."
+    }
+   ]
+  },
+  {
+   "id": "M32",
+   "type": "main",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Wheels",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Three getaway cars, stolen from three different cities, parked where nobody will look.",
+   "objectives": [
+    "Steal a fast sedan",
+    "Steal a van with clean plates",
+    "Hide both near the bank"
+   ],
+   "reward": 94100,
+   "requires": [
+    "M31"
+   ],
+   "unlock": "Chapter 2 story progression",
+   "estimated_minutes": 14,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "العجلات",
+   "contact": "",
+   "summary_ar": "ثلاث سيارات هروب، مسروقة من ثلاث مدن مختلفة، موقفة في أماكن محد بيدوّر فيها.",
+   "objectives_ar": [
+    "اسرق سيدان سريعة",
+    "اسرق فان لوحاته نظيفة",
+    "خبّهم قريب من البنك"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "One to run, one to switch, one to disappear.",
+     "ar": "وحدة للهروب، ووحدة للتبديل، ووحدة نختفي فيها."
+    },
+    {
+     "who": "RICKY",
+     "en": "You've done this before.",
+     "ar": "واضح إنك سويتها قبل."
+    }
+   ]
+  },
+  {
+   "id": "M33",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Inside Voice",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "A young teller at Coral Coast hates her manager. Sofia buys her coffee three mornings in a row and learns when the vault timer opens.",
+   "objectives": [
+    "Meet the teller at the café",
+    "Win her trust",
+    "Get the vault schedule"
+   ],
+   "reward": 92200,
+   "requires": [
+    "M32"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 17,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "صوت من الداخل",
+   "contact": "",
+   "summary_ar": "موظفة صغيرة في البنك تكره مديرها. صوفيا تعزمها على قهوة ثلاث أيام ورا بعض، وتعرف متى ينفتح مؤقت الخزنة.",
+   "objectives_ar": [
+    "قابل الموظفة بالكافيه",
+    "اكسب ثقتها",
+    "خذ جدول فتح الخزنة"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "Ten fifteen, every Friday. She didn't even know she told me.",
+     "ar": "عشر وربع، كل جمعة. ما انتبهت حتى إنها قالت لي."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Then we don't let her be there on Friday.",
+     "ar": "أجل ما نخليها تكون موجودة يوم الجمعة."
+    }
+   ]
+  },
+  {
+   "id": "M34",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Roof Access",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Nuwair's exit plan is insane: no cars at all. Two parachutes on the bank roof and a boat waiting offshore.",
+   "objectives": [
+    "Climb the building next door at night",
+    "Hide the parachutes on the bank roof",
+    "Mark the landing zone in the water"
+   ],
+   "reward": 96300,
+   "requires": [
+    "M33"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 20,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "طريق السطح",
+   "contact": "NUWAIR",
+   "summary_ar": "خطة نوير للهروب مجنونة: بدون سيارات أبداً. مظلتين على سطح البنك وقارب منتظر بالبحر.",
+   "objectives_ar": [
+    "اطلع على المبنى اللي جنبه بالليل",
+    "خبِّ المظلات على سطح البنك",
+    "علّم مكان النزول بالبحر"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "You want us to jump off a bank.",
+     "ar": "تبينا ننط من فوق بنك؟"
+    },
+    {
+     "who": "NUWAIR",
+     "en": "Every cop in Florida will block the roads. Nobody blocks the sky.",
+     "ar": "كل شرطة فلوريدا بيسكرون الطرق. محد يسكر السما."
+    }
+   ]
+  },
+  {
+   "id": "M35",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Dry Run",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Everything at half speed with no money involved: the route, the timings, the jump from a quarry cliff.",
+   "objectives": [
+    "Drive the route twice",
+    "Time the patrols",
+    "Practise the jump"
+   ],
+   "reward": 100400,
+   "requires": [
+    "M34"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "بروفة",
+   "contact": "",
+   "summary_ar": "كل شي بنص السرعة وبدون فلوس: الطريق، والتوقيت، والنطة من فوق جرف محجر.",
+   "objectives_ar": [
+    "سوق الطريق مرتين",
+    "احسب وقت الدوريات",
+    "تدرّب على النطة"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "My heart is still somewhere up on that cliff.",
+     "ar": "قلبي للحين معلق فوق ذاك الجرف."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Leave it there. We'll pick it up after Friday.",
+     "ar": "خليه هناك. ناخذه بعد الجمعة."
+    }
+   ]
+  },
+  {
+   "id": "M36",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Kane",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Lieutenant Marlon Kane of Fort Lauderdale PD starts asking about the new faces at the marina. Sofia makes sure he asks the wrong questions.",
+   "objectives": [
+    "Spot Kane's unmarked car",
+    "Lead him to the wrong marina",
+    "Lose him in traffic"
+   ],
+   "reward": 104500,
+   "requires": [
+    "M35"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 11,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "كين",
+   "contact": "",
+   "summary_ar": "الملازم مارلون كين من شرطة فورت لودرديل يبدأ يسأل عن الوجيه الجديدة بالمرسى. وصوفيا تتأكد إنه يسأل الأسئلة الغلط.",
+   "objectives_ar": [
+    "انتبه لسيارة كين المدنية",
+    "ودّه للمرسى الغلط",
+    "ضيّعه بالزحمة"
+   ],
+   "scene": [
+    {
+     "who": "KANE",
+     "en": "Miss, you look like someone I'm supposed to be looking for.",
+     "ar": "يا أخت، شكلك مثل وحدة المفروض أدوّر عليها."
+    },
+    {
+     "who": "SOFIA",
+     "en": "Officer, I look like half of Florida.",
+     "ar": "يا حضرة الضابط، شكلي مثل نص فلوريدا."
+    }
+   ]
+  },
+  {
+   "id": "M37",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Opening Hours",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Friday, 10:02. The manager gets a call about his car being towed. Ricky is driving the tow truck. Ethan and Sofia walk in.",
+   "objectives": [
+    "Get the manager out of the building",
+    "Enter the bank",
+    "Take control of the lobby"
+   ],
+   "reward": 102600,
+   "requires": [
+    "M36"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 14,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "وقت الدوام",
+   "contact": "RICKY",
+   "summary_ar": "الجمعة، عشر ودقيقتين. المدير يجيه اتصال إن سيارته تنسحب. وريكي هو اللي سايق السطحة. إيثان وصوفيا يدخلون.",
+   "objectives_ar": [
+    "طلّع المدير من المبنى",
+    "ادخل البنك",
+    "سيطر على الصالة"
+   ],
+   "scene": [
+    {
+     "who": "RICKY",
+     "en": "Sir, your car's on my truck. You want it, come outside.",
+     "ar": "أستاذ، سيارتك على سطحتي. تبيها؟ اطلع برا."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Everybody stay calm. Nobody here is a hero today.",
+     "ar": "الكل يهدى. محد هنا بطل اليوم."
+    }
+   ]
+  },
+  {
+   "id": "M38",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Nobody Moves",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Eleven hostages, one panicking guard. Ethan has to keep the room calm while Nuwair works the vault.",
+   "objectives": [
+    "Disarm the guard without firing",
+    "Keep the hostages calm",
+    "Watch the street"
+   ],
+   "reward": 106700,
+   "requires": [
+    "M37"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 17,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "محد يتحرك",
+   "contact": "",
+   "summary_ar": "إحدعش رهينة، وحارس مرتبك. لازم إيثان يخلي الصالة هادية وهو نوير تشتغل على الخزنة.",
+   "objectives_ar": [
+    "خذ سلاح الحارس بدون إطلاق نار",
+    "هدّي الرهائن",
+    "راقب الشارع"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Put it down. You have kids? Then you want to see them tonight.",
+     "ar": "نزّله. عندك عيال؟ أجل تبي تشوفهم الليلة."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Phones on the floor. You'll get them back. I promise.",
+     "ar": "التلفونات على الأرض. بترجع لكم، وعد."
+    }
+   ]
+  },
+  {
+   "id": "M39",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "The Vault",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "A 1974 vault and a timer that opens at 10:15. Nuwair has four minutes of drilling before the timer resets.",
+   "objectives": [
+    "Guard Nuwair at the vault door",
+    "Bag the cash",
+    "Head for the stairs"
+   ],
+   "reward": 110800,
+   "requires": [
+    "M38"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 20,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "الخزنة",
+   "contact": "NUWAIR",
+   "summary_ar": "خزنة من سنة أربعة وسبعين، ومؤقت ينفتح عشر وربع. نوير عندها أربع دقايق تخرق قبل ما المؤقت يرجع يتقفل.",
+   "objectives_ar": [
+    "احمِ نوير عند باب الخزنة",
+    "عبّي الفلوس بالشنط",
+    "روح للدرج"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "Thirty seconds. Twenty. Come on, old girl.",
+     "ar": "ثلاثين ثانية. عشرين. يلا يا العجوز."
+    },
+    {
+     "who": "SOFIA",
+     "en": "Nuwair, sirens!",
+     "ar": "نوير، صفارات!"
+    },
+    {
+     "who": "NUWAIR",
+     "en": "I hear them. Open. It's open!",
+     "ar": "سامعتهم. انفتحت. انفتحت!"
+    }
+   ]
+  },
+  {
+   "id": "M40",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Surrounded",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Police cars seal the street in ninety seconds, too fast. Lieutenant Kane picks up the bank phone to negotiate. Ethan buys time.",
+   "objectives": [
+    "Answer Kane's call",
+    "Release the hostages",
+    "Get everyone to the roof"
+   ],
+   "reward": 114900,
+   "requires": [
+    "M39"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "محاصرين",
+   "contact": "",
+   "summary_ar": "سيارات الشرطة تسكر الشارع بتسعين ثانية. أسرع من اللازم. الملازم كين يرفع تلفون البنك يفاوض. وإيثان يكسب وقت.",
+   "objectives_ar": [
+    "رد على اتصال كين",
+    "اطلق سراح الرهائن",
+    "طلّع الكل للسطح"
+   ],
+   "scene": [
+    {
+     "who": "KANE",
+     "en": "Nobody's hurt yet. Let's keep it that way. What do you want?",
+     "ar": "للحين محد تأذى. خلنا نخليها كذا. وش تبي؟"
+    },
+    {
+     "who": "ETHAN",
+     "en": "I want you to know the hostages are walking out now. All of them.",
+     "ar": "أبيك تعرف إن الرهائن طالعين الحين. كلهم."
+    },
+    {
+     "who": "KANE",
+     "en": "Somebody called this in before you got here. Did you know that?",
+     "ar": "في أحد بلّغ قبل ما توصلون. كنت تدري؟"
+    }
+   ]
+  },
+  {
+   "id": "M41",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Leap",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Helicopter blades, police on the stairs, the sea two hundred metres away. Ethan and Sofia run off the edge of the roof.",
+   "objectives": [
+    "Reach the roof",
+    "Jump",
+    "Steer for the landing zone"
+   ],
+   "reward": 113000,
+   "requires": [
+    "M40"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 11,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "القفزة",
+   "contact": "",
+   "summary_ar": "مراوح هليكوبتر، وشرطة على الدرج، والبحر على بعد ميتين متر. إيثان وصوفيا يركضون وينطون من حافة السطح.",
+   "objectives_ar": [
+    "اطلع للسطح",
+    "انطّ",
+    "وجّه المظلة لمكان النزول"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "If I die, I'm haunting you!",
+     "ar": "إذا متّ بطلع لك بكل حلم!"
+    },
+    {
+     "who": "ETHAN",
+     "en": "Pull the cord, Sofia!",
+     "ar": "اسحبي الحبل يا صوفيا!"
+    }
+   ]
+  },
+  {
+   "id": "M42",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Splashdown",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "They hit the water half a mile out. Ricky's boat picks them up while the helicopter is still circling the roof.",
+   "objectives": [
+    "Cut loose from the parachute",
+    "Swim to Ricky's boat",
+    "Outrun the harbour patrol"
+   ],
+   "reward": 117100,
+   "requires": [
+    "M41"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 14,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "الهبوط بالبحر",
+   "contact": "RICKY",
+   "summary_ar": "يطيحون بالبحر على بعد نص ميل. قارب ريكي يلقطهم والهليكوبتر للحين تحوم فوق السطح.",
+   "objectives_ar": [
+    "فكّ نفسك من المظلة",
+    "اسبح لقارب ريكي",
+    "اسبق دورية الميناء"
+   ],
+   "scene": [
+    {
+     "who": "RICKY",
+     "en": "That's the stupidest thing I've ever seen. Get in!",
+     "ar": "هذا أغبى شي شفته بحياتي. اركبوا!"
+    },
+    {
+     "who": "SOFIA",
+     "en": "We did it. Ethan, we actually did it!",
+     "ar": "سويناها. إيثان، سويناها صدق!"
+    }
+   ]
+  },
+  {
+   "id": "M43",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Split",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Two million and change, split four ways in the hut. Everybody is laughing except Ethan, who heard what Kane said.",
+   "objectives": [
+    "Get back to the hut",
+    "Count the money",
+    "Split it four ways"
+   ],
+   "reward": 121200,
+   "requires": [
+    "M42"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 17,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "القسمة",
+   "contact": "RICKY",
+   "summary_ar": "مليونين وشوي، تنقسم على أربعة في الكوخ. الكل يضحك إلا إيثان، لأنه سمع وش قال كين.",
+   "objectives_ar": [
+    "ارجع للكوخ",
+    "عدّ الفلوس",
+    "اقسمها على أربعة"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Kane said somebody called it in before we arrived.",
+     "ar": "كين قال إن في أحد بلّغ قبل ما نوصل."
+    },
+    {
+     "who": "RICKY",
+     "en": "Cops say things. It's their job.",
+     "ar": "الشرطة يقولون أي كلام. هذا شغلهم."
+    },
+    {
+     "who": "NUWAIR",
+     "en": "Not that cop.",
+     "ar": "مو هذا الشرطي."
+    }
+   ]
+  },
+  {
+   "id": "M44",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "He Laughs",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "On the interceptor that night, Max's voice. He knows it was them. And he is laughing.",
+   "objectives": [
+    "Turn on the interceptor",
+    "Record Max's call",
+    "Tell the others"
+   ],
+   "reward": 125300,
+   "requires": [
+    "M43"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 20,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "يضحك",
+   "contact": "",
+   "summary_ar": "على جهاز التنصت ذيك الليلة، صوت ماكس. يعرف إنهم هم. ويضحك.",
+   "objectives_ar": [
+    "شغّل جهاز التنصت",
+    "سجّل مكالمة ماكس",
+    "علّم الباقين"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "Of course it was Cole. Let them spend a little. Rich men are easier to find.",
+     "ar": "أكيد إنه كول. خلهم يصرفون شوي. الأغنياء أسهل بالتدوير."
+    },
+    {
+     "who": "SOFIA",
+     "en": "He let us do it.",
+     "ar": "هو خلانا نسويها."
+    },
+    {
+     "who": "ETHAN",
+     "en": "He wanted us rich and comfortable. Then he takes everything.",
+     "ar": "يبينا أغنياء ومرتاحين. بعدين ياخذ كل شي."
+    }
+   ]
+  },
+  {
+   "id": "M45",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Ghost Photos",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Bank cameras caught their faces before Nuwair cut the feed. The footage sits on a server in a records building. Sofia goes in alone.",
+   "objectives": [
+    "Get into the records building",
+    "Wipe the footage",
+    "Get out before the guard round"
+   ],
+   "reward": 123400,
+   "requires": [
+    "M44"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "صور الأشباح",
+   "contact": "",
+   "summary_ar": "كاميرات البنك صوّرت وجيههم قبل ما نوير تقطع البث. والتسجيل على سيرفر بمبنى السجلات. صوفيا تدخل لحالها.",
+   "objectives_ar": [
+    "ادخل مبنى السجلات",
+    "امسح التسجيل",
+    "اطلع قبل جولة الحارس"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "Someone already copied the files. Yesterday. Signed out by M. Rourke.",
+     "ar": "في أحد نسخ الملفات قبل. أمس. موقّعة باسم م. رورك."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Get out of there. Now.",
+     "ar": "اطلعي من هناك. الحين."
+    }
+   ]
+  },
+  {
+   "id": "M46",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Raid",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Three in the morning. Headlights on the only road to the hut. Max came himself.",
+   "objectives": [
+    "Wake the crew",
+    "Fight your way out",
+    "Escape by boat"
+   ],
+   "reward": 127500,
+   "requires": [
+    "M45"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 11,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "المداهمة",
+   "contact": "",
+   "summary_ar": "الساعة ثلاث الفجر. أنوار على الطريق الوحيد للكوخ. ماكس جا بنفسه.",
+   "objectives_ar": [
+    "صحّ الفريق",
+    "قاتل لين تطلع",
+    "اهرب بالقارب"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "Ethan! I brought friends this time!",
+     "ar": "إيثان! هالمرة جبت معي ربع!"
+    },
+    {
+     "who": "RICKY",
+     "en": "Take the boat! I'll hold the road!",
+     "ar": "خذوا القارب! أنا بمسك الطريق!"
+    },
+    {
+     "who": "ETHAN",
+     "en": "Ricky, no!",
+     "ar": "ريكي، لا!"
+    }
+   ]
+  },
+  {
+   "id": "M47",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Ricky Taken",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Ricky covers the escape and is caught on the road. The radio says he was arrested for murder, not robbery.",
+   "objectives": [
+    "Watch from the water",
+    "Listen to the police band",
+    "Get to safety"
+   ],
+   "reward": 131600,
+   "requires": [
+    "M46"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 14,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "ريكي انمسك",
+   "contact": "RICKY",
+   "summary_ar": "ريكي يغطي على هروبهم وينمسك على الطريق. واللاسلكي يقول إنه انمسك بتهمة قتل، مو سرقة.",
+   "objectives_ar": [
+    "راقب من البحر",
+    "اسمع لاسلكي الشرطة",
+    "روح لمكان آمن"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Murder? Nobody died at that bank.",
+     "ar": "قتل؟ محد مات بالبنك."
+    },
+    {
+     "who": "NUWAIR",
+     "en": "Somebody did. After. The guard you disarmed was found in the canal this morning.",
+     "ar": "في أحد مات. بعدها. الحارس اللي أخذت سلاحه لقوه بالقناة الصبح."
+    }
+   ]
+  },
+  {
+   "id": "M48",
+   "type": "main",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "The Charge",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Sofia gets the court papers: first-degree murder, a dead guard, Ricky's prints on the gun. Max found the gun himself.",
+   "objectives": [
+    "Meet the court clerk",
+    "Copy the case file",
+    "Read who found the weapon"
+   ],
+   "reward": 135700,
+   "requires": [
+    "M47"
+   ],
+   "unlock": "Chapter 3 story progression",
+   "estimated_minutes": 17,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "التهمة",
+   "contact": "",
+   "summary_ar": "صوفيا تجيب أوراق المحكمة: قتل عمد، وحارس ميت، وبصمات ريكي على المسدس. وماكس هو اللي لقى المسدس بنفسه.",
+   "objectives_ar": [
+    "قابل كاتب المحكمة",
+    "صوّر ملف القضية",
+    "اقرأ مين لقى السلاح"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "Evidence recovered by Officer Max Rourke, on loan from Miami. He's framing Ricky.",
+     "ar": "الدليل لقاه الضابط ماكس رورك، المنتدب من ميامي. قاعد يلبّس ريكي."
+    },
+    {
+     "who": "ETHAN",
+     "en": "No. He's sending me a message.",
+     "ar": "لا. قاعد يرسل لي رسالة."
+    }
+   ]
+  },
+  {
+   "id": "M49",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Blood Money",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Ethan pays almost his whole share to the most expensive defence lawyer in Miami. The lawyer takes it and tells him it won't be enough.",
+   "objectives": [
+    "Meet the lawyer downtown",
+    "Hand over the money",
+    "Hear the odds"
+   ],
+   "reward": 133800,
+   "requires": [
+    "M48"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 20,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "فلوس الدم",
+   "contact": "",
+   "summary_ar": "إيثان يدفع تقريباً كل نصيبه لأغلى محامي دفاع في ميامي. المحامي ياخذها ويقوله إنها ما تكفي.",
+   "objectives_ar": [
+    "قابل المحامي بوسط البلد",
+    "سلّمه الفلوس",
+    "اسمع وش فرصته"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Whatever it costs. He took the road for us.",
+     "ar": "مهما كلّف. هو وقف على الطريق عشانا."
+    },
+    {
+     "who": "ETHAN",
+     "en": "If the money won't win, find me what will.",
+     "ar": "إذا الفلوس ما بتفوز، دوّر لي على اللي يفوز."
+    }
+   ]
+  },
+  {
+   "id": "M50",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Call Nuwair",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Nuwair stopped answering after the raid. Ethan calls from a payphone. She picks up and says only an address.",
+   "objectives": [
+    "Find a payphone",
+    "Call Nuwair",
+    "Drive to the address"
+   ],
+   "reward": 137900,
+   "requires": [
+    "M49"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "كلّم نوير",
+   "contact": "NUWAIR",
+   "summary_ar": "نوير وقفت ترد من بعد المداهمة. إيثان يتصل من تلفون عمومي. ترد وتقول عنوان وبس.",
+   "objectives_ar": [
+    "دوّر تلفون عمومي",
+    "اتصل على نوير",
+    "روح للعنوان"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "Come alone. If I see Sofia's car, I'm gone.",
+     "ar": "تعال لحالك. إذا شفت سيارة صوفيا، بختفي."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Why would Sofia scare you?",
+     "ar": "ليش صوفيا تخوفك؟"
+    }
+   ]
+  },
+  {
+   "id": "M51",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Welcome with a Gun",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Nuwair opens the door with a pistol pointed at Ethan's chest. Somebody told Max where the hut was, and she thinks it was him.",
+   "objectives": [
+    "Enter slowly",
+    "Talk her down",
+    "Agree to find the leak"
+   ],
+   "reward": 142000,
+   "requires": [
+    "M50"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "استقبال بالسلاح",
+   "contact": "NUWAIR",
+   "summary_ar": "نوير تفتح الباب والمسدس على صدر إيثان. أحد علّم ماكس وين الكوخ، وهي تحسبه هو.",
+   "objectives_ar": [
+    "ادخل بشويش",
+    "هدّها بالكلام",
+    "اتفقوا تدورون على اللي سرّب"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "Ten years ago you left Jim. Now Ricky. Who's next, Ethan?",
+     "ar": "قبل عشر سنين تركت جيم. والحين ريكي. مين الجاي يا إيثان؟"
+    },
+    {
+     "who": "ETHAN",
+     "en": "If I wanted to sell you, I wouldn't knock.",
+     "ar": "لو أبي أبيعك ما كان دقيت الباب."
+    },
+    {
+     "who": "NUWAIR",
+     "en": "That's exactly what a seller would say.",
+     "ar": "وهذا بالضبط اللي يقوله البايع."
+    }
+   ]
+  },
+  {
+   "id": "M52",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Ricky's Letter",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "A letter from county jail. Ricky thinks Ethan and Nuwair sold him to save themselves. Sofia goes to talk to him.",
+   "objectives": [
+    "Pick up the letter at the drop",
+    "Visit the county jail",
+    "Talk to Ricky through the glass"
+   ],
+   "reward": 146100,
+   "requires": [
+    "M51"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "رسالة ريكي",
+   "contact": "RICKY",
+   "summary_ar": "رسالة من سجن المقاطعة. ريكي يحسب إن إيثان ونوير باعوه عشان ينقذون نفسهم. صوفيا تروح تكلمه.",
+   "objectives_ar": [
+    "خذ الرسالة من مكان التسليم",
+    "زر سجن المقاطعة",
+    "كلّم ريكي من ورا الزجاج"
+   ],
+   "scene": [
+    {
+     "who": "RICKY",
+     "en": "Max told me everything. Ethan gave him the hut for a deal.",
+     "ar": "ماكس قال لي كل شي. إيثان عطاه مكان الكوخ مقابل صفقة."
+    },
+    {
+     "who": "SOFIA",
+     "en": "And you believed the man who planted the gun?",
+     "ar": "وصدّقت الرجّال اللي دسّ المسدس؟"
+    },
+    {
+     "who": "RICKY",
+     "en": "I believe I'm the one in here.",
+     "ar": "اللي أصدقه إني أنا اللي هنا."
+    }
+   ]
+  },
+  {
+   "id": "M53",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Sentence",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "The trial takes nine days. The jury takes two hours. Ricky Dade is sentenced to death.",
+   "objectives": [
+    "Watch from the back of the courtroom",
+    "Avoid Max in the hallway",
+    "Follow the transport van"
+   ],
+   "reward": 144200,
+   "requires": [
+    "M52"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "الحكم",
+   "contact": "",
+   "summary_ar": "المحاكمة تاخذ تسع أيام. والمحلفين ياخذون ساعتين. ريكي ديد ينحكم عليه بالإعدام.",
+   "objectives_ar": [
+    "تابع من آخر قاعة المحكمة",
+    "تجنب ماكس بالممر",
+    "الحق فان النقل"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "Death row, Ethan. You did that. Sleep well.",
+     "ar": "إعدام يا إيثان. إنت اللي سويته. نوم العوافي."
+    },
+    {
+     "who": "ETHAN",
+     "en": "I'll see you again, Rourke.",
+     "ar": "بنتقابل مرة ثانية يا رورك."
+    }
+   ]
+  },
+  {
+   "id": "M54",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Cell Block",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Sofia goes back to Miami Central, this time as a visitor, to get a phone to Ricky on death row.",
+   "objectives": [
+    "Get a visitor pass",
+    "Pass the phone through the guard you bribed",
+    "Walk out calmly"
+   ],
+   "reward": 148300,
+   "requires": [
+    "M53"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "عنبر الإعدام",
+   "contact": "",
+   "summary_ar": "صوفيا ترجع للسجن المركزي، هالمرة زايرة، عشان توصّل تلفون لريكي في عنبر الإعدام.",
+   "objectives_ar": [
+    "خذ تصريح زيارة",
+    "وصّل التلفون عن طريق الحارس اللي رشيته",
+    "اطلع بهدوء"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "I spent three weeks in here. I know which guard takes cash.",
+     "ar": "قعدت هنا ثلاث أسابيع. أعرف أي حارس ياخذ كاش."
+    },
+    {
+     "who": "RICKY",
+     "en": "If Ethan calls me, I'm hanging up.",
+     "ar": "إذا إيثان اتصل علي بسكّر بوجهه."
+    }
+   ]
+  },
+  {
+   "id": "M55",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Nuwair Taken",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Police pull Nuwair over on the interstate. Ethan hears it on the interceptor and races to beat the transport to the station.",
+   "objectives": [
+    "Hear the stop on the radio",
+    "Chase the transport car",
+    "Watch where they take her"
+   ],
+   "reward": 152400,
+   "requires": [
+    "M54"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "نوير انمسكت",
+   "contact": "NUWAIR",
+   "summary_ar": "الشرطة يوقفون نوير على الطريق السريع. إيثان يسمعها على الجهاز ويسابق سيارة النقل لين المخفر.",
+   "objectives_ar": [
+    "اسمع التوقيف على اللاسلكي",
+    "الحق سيارة النقل",
+    "شوف وين ياخذونها"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "They're not booking her. They're taking her to Max's office.",
+     "ar": "ما راح يسجلونها. ياخذونها لمكتب ماكس."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Why would he want her and not me?",
+     "ar": "ليش يبيها هي ومو أنا؟"
+    }
+   ]
+  },
+  {
+   "id": "M56",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Nuwair Walks",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Six hours later Nuwair walks out of the station free, no charges. That makes her the most suspicious person in Florida.",
+   "objectives": [
+    "Wait outside the station",
+    "Follow her home",
+    "Don't let her see you"
+   ],
+   "reward": 156500,
+   "requires": [
+    "M55"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "نوير تطلع",
+   "contact": "NUWAIR",
+   "summary_ar": "بعد ست ساعات نوير تطلع من المخفر حرّة، بدون أي تهمة. وهذا يخليها أكثر وحدة مشكوك فيها في فلوريدا.",
+   "objectives_ar": [
+    "انتظر برا المخفر",
+    "الحقها لين بيتها",
+    "لا تخليها تشوفك"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Six hours with Max and not a scratch.",
+     "ar": "ست ساعات مع ماكس وولا خدش."
+    },
+    {
+     "who": "SOFIA",
+     "en": "Ethan, what are you going to do?",
+     "ar": "إيثان، وش ناوي تسوي؟"
+    }
+   ]
+  },
+  {
+   "id": "M57",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Waiting in the Dark",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Ethan is sitting in Nuwair's kitchen with the lights off when she comes home. This time he is the one holding the gun.",
+   "objectives": [
+    "Get into Nuwair's house",
+    "Wait for her",
+    "Get the truth"
+   ],
+   "reward": 154600,
+   "requires": [
+    "M56"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "انتظار بالظلام",
+   "contact": "NUWAIR",
+   "summary_ar": "إيثان قاعد في مطبخ نوير والأنوار طافية لما ترجع البيت. هالمرة هو اللي ماسك المسدس.",
+   "objectives_ar": [
+    "ادخل بيت نوير",
+    "انتظرها",
+    "خذ منها الحقيقة"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "What did you tell him?",
+     "ar": "وش قلتي له؟"
+    },
+    {
+     "who": "NUWAIR",
+     "en": "Nothing. He asked about New York. He asked if I still had it.",
+     "ar": "ولا شي. سأل عن نيويورك. سأل إذا الشي للحين عندي."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Had what?",
+     "ar": "وش هو الشي؟"
+    }
+   ]
+  },
+  {
+   "id": "M58",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "What She Kept",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Under the floor of a storage unit: the thing Nuwair has kept for ten years, a ledger from Hudson Crown with the inside man's account numbers.",
+   "objectives": [
+    "Drive Nuwair to the storage unit",
+    "Pull up the floor",
+    "Read the ledger"
+   ],
+   "reward": 158700,
+   "requires": [
+    "M57"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "اللي خبّته",
+   "contact": "NUWAIR",
+   "summary_ar": "تحت أرضية مخزن: الشي اللي خبّته نوير عشر سنين، دفتر حسابات من هدسون كراون فيه أرقام حسابات الرجّال اللي من الداخل.",
+   "objectives_ar": [
+    "ودّ نوير للمخزن",
+    "شيل الأرضية",
+    "اقرأ الدفتر"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "Jim gave it to me the night before the job. He said if it went wrong, give it to you.",
+     "ar": "جيم عطاني إياه الليلة اللي قبل السرقة. قال إذا خربت عطيه إيثان."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Ten years. You kept this ten years?",
+     "ar": "عشر سنين؟ خبّيتيه عشر سنين؟"
+    },
+    {
+     "who": "NUWAIR",
+     "en": "I told you. One day you'd need it.",
+     "ar": "قلت لك. بيجي يوم وتحتاجه."
+    }
+   ]
+  },
+  {
+   "id": "M59",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Jim Is Alive",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "One account in the ledger is still active. Its address is a bait shop in Fort Lauderdale run by a man calling himself James Hale.",
+   "objectives": [
+    "Trace the account",
+    "Drive to the bait shop",
+    "Look through the window"
+   ],
+   "reward": 162800,
+   "requires": [
+    "M58"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "جيم عايش",
+   "contact": "",
+   "summary_ar": "حساب واحد بالدفتر للحين شغال. عنوانه محل طعم صيد في فورت لودرديل، صاحبه رجّال يسمي نفسه جيمس هيل.",
+   "objectives_ar": [
+    "تتبع الحساب",
+    "روح لمحل الطعم",
+    "طالع من الشباك"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Older, thinner. It's him. It's Jim.",
+     "ar": "أكبر وأنحف. بس هو. هذا جيم."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Ten years I thought he was rotting in a cell because of me.",
+     "ar": "عشر سنين وأنا أحسبه منتهي بزنزانة بسببي."
+    }
+   ]
+  },
+  {
+   "id": "M60",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Old Partner",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Jim Calloway does not run when Ethan walks into the shop. He laughs.",
+   "objectives": [
+    "Walk into the bait shop",
+    "Sit down with Jim",
+    "Listen"
+   ],
+   "reward": 166900,
+   "requires": [
+    "M59"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "الشريك القديم",
+   "contact": "",
+   "summary_ar": "جيم كالواي ما يهرب لما إيثان يدخل المحل. يضحك.",
+   "objectives_ar": [
+    "ادخل محل الطعم",
+    "اقعد مع جيم",
+    "اسمع"
+   ],
+   "scene": [
+    {
+     "who": "JIM",
+     "en": "Ethan Cole. You look like you've seen a ghost.",
+     "ar": "إيثان كول. شكلك شايف شبح."
+    },
+    {
+     "who": "ETHAN",
+     "en": "They caught you on the bridge. I saw it.",
+     "ar": "مسكوك على الجسر. أنا شفت."
+    },
+    {
+     "who": "JIM",
+     "en": "You saw what Max wanted you to see.",
+     "ar": "شفت اللي ماكس بغاك تشوفه."
+    }
+   ]
+  },
+  {
+   "id": "M61",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "The Inside Man",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Jim tells it: Max was the inside man on Hudson Crown. He tipped the police himself, kept the money, made himself a hero, and paid Jim to vanish.",
+   "objectives": [
+    "Walk the pier with Jim",
+    "Hear the whole story",
+    "Decide whether to trust him"
+   ],
+   "reward": 165000,
+   "requires": [
+    "M60"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "الرجّال اللي من الداخل",
+   "contact": "",
+   "summary_ar": "جيم يحكي: ماكس هو اللي كان من الداخل في هدسون كراون. هو اللي بلّغ الشرطة بنفسه، وأخذ الفلوس، وصار بطل، ودفع لجيم عشان يختفي.",
+   "objectives_ar": [
+    "امشِ على الرصيف مع جيم",
+    "اسمع القصة كاملة",
+    "قرر تثق فيه أو لا"
+   ],
+   "scene": [
+    {
+     "who": "JIM",
+     "en": "Forty million. Max kept thirty-six. Gave me four to disappear and called the rest 'lost evidence'.",
+     "ar": "أربعين مليون. ماكس أخذ ستة وثلاثين. عطاني أربعة عشان أختفي، والباقي سماه أدلة ضايعة."
+    },
+    {
+     "who": "ETHAN",
+     "en": "And me?",
+     "ar": "وأنا؟"
+    },
+    {
+     "who": "JIM",
+     "en": "You were supposed to die on that bridge. You were the story.",
+     "ar": "إنت كان المفروض تموت على ذاك الجسر. إنت كنت القصة."
+    }
+   ]
+  },
+  {
+   "id": "M62",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Truth on the Line",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Ethan calls Max from Jim's phone. He asks one question.",
+   "objectives": [
+    "Find a place with no cameras",
+    "Call Max",
+    "Ask him"
+   ],
+   "reward": 169100,
+   "requires": [
+    "M61"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "الحقيقة على الخط",
+   "contact": "",
+   "summary_ar": "إيثان يتصل على ماكس من تلفون جيم. ويسأله سؤال واحد.",
+   "objectives_ar": [
+    "دوّر مكان ما فيه كاميرات",
+    "اتصل على ماكس",
+    "اسأله"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Hudson Crown. The inside man. It was you.",
+     "ar": "هدسون كراون. الرجّال اللي من الداخل. كان إنت."
+    },
+    {
+     "who": "MAX",
+     "en": "Yes.",
+     "ar": "إيه."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Why didn't you tell me on the causeway?",
+     "ar": "ليش ما قلت لي على الجسر؟"
+    }
+   ]
+  },
+  {
+   "id": "M63",
+   "type": "main",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Why",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Max answers, and for the first time he is not laughing.",
+   "objectives": [
+    "Keep Max on the line",
+    "Let Nuwair trace the call",
+    "Hang up first"
+   ],
+   "reward": 173200,
+   "requires": [
+    "M62"
+   ],
+   "unlock": "Chapter 4 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "ليش",
+   "contact": "",
+   "summary_ar": "ماكس يجاوب، ولأول مرة ما يضحك.",
+   "objectives_ar": [
+    "خل ماكس على الخط",
+    "خل نوير تتبع المكالمة",
+    "سكّر قبله"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "Because I came for you on that bridge and you didn't die. Ten years I've waited to finish it.",
+     "ar": "لأني جيتك على ذاك الجسر وإنت ما متّ. عشر سنين وأنا أنتظر أخلّصها."
+    },
+    {
+     "who": "MAX",
+     "en": "Let's meet, Ethan. Like old friends.",
+     "ar": "خلنا نتقابل يا إيثان. مثل الأصدقاء القدام."
+    }
+   ]
+  },
+  {
+   "id": "M64",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Sofia Alone",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ethan hasn't told Sofia about Jim or the meeting. She does a job of her own to raise money for Ricky's appeal.",
+   "objectives": [
+    "Steal the jewellery courier's car",
+    "Sell the stones to the fence",
+    "Go back to the safe house"
+   ],
+   "reward": 172800,
+   "requires": [
+    "M63"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "صوفيا لحالها",
+   "contact": "",
+   "summary_ar": "إيثان ما قال لصوفيا عن جيم ولا عن اللقاء. وهي تسوي شغلة لحالها عشان تجمع فلوس لاستئناف ريكي.",
+   "objectives_ar": [
+    "اسرق سيارة مندوب المجوهرات",
+    "بع الأحجار عند التاجر",
+    "ارجع للبيت الآمن"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "Ethan's got secrets again. Fine. I've got a job.",
+     "ar": "إيثان رجع للأسرار. عادي، أنا عندي شغلة."
+    },
+    {
+     "who": "SOFIA",
+     "en": "Twenty grand toward the appeal. Hang on, Ricky.",
+     "ar": "عشرين ألف للاستئناف. اصبر يا ريكي."
+    }
+   ]
+  },
+  {
+   "id": "M65",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Let's Meet",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Max sets the place: an empty parking deck at the port, midnight. Ethan scouts it the day before.",
+   "objectives": [
+    "Scout the parking deck",
+    "Hide a car on the lower level",
+    "Leave a gun in the stairwell"
+   ],
+   "reward": 176900,
+   "requires": [
+    "M64"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "خلنا نتقابل",
+   "contact": "",
+   "summary_ar": "ماكس يحدد المكان: موقف فاضي بالميناء، الساعة ١٢ بالليل. إيثان يكشف المكان قبلها بيوم.",
+   "objectives_ar": [
+    "اكشف الموقف",
+    "خبِّ سيارة بالدور التحتي",
+    "خلّ مسدس بالدرج"
+   ],
+   "scene": [
+    {
+     "who": "JIM",
+     "en": "He'll bring cops. Max never goes anywhere without an audience.",
+     "ar": "بيجيب شرطة. ماكس ما يروح مكان بدون جمهور."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Then we give them a show.",
+     "ar": "أجل نعطيهم عرض."
+    }
+   ]
+  },
+  {
+   "id": "M66",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "The Meeting",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Max comes alone, or looks like it. He offers Ethan a deal: the ledger for Sofia's freedom and a ticket out of the country.",
+   "objectives": [
+    "Meet Max on the top deck",
+    "Hear his offer",
+    "Refuse"
+   ],
+   "reward": 181000,
+   "requires": [
+    "M65"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "اللقاء",
+   "contact": "",
+   "summary_ar": "ماكس يجي لحاله، أو هذا اللي يبين. يعرض على إيثان صفقة: الدفتر مقابل حرية صوفيا وتذكرة برا البلد.",
+   "objectives_ar": [
+    "قابل ماكس بالدور العلوي",
+    "اسمع عرضه",
+    "ارفض"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "Give me the book and you both walk. Mexico, Brazil, wherever. My word.",
+     "ar": "عطني الدفتر وتمشون ثنينكم. المكسيك، البرازيل، وين ما تبون. هذي كلمتي."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Your word built a bridge for me once.",
+     "ar": "كلمتك بنت لي جسر مرة."
+    },
+    {
+     "who": "MAX",
+     "en": "How many are you, Ethan? Because there are a lot of us.",
+     "ar": "كم واحد إنتم يا إيثان؟ لأننا كثير."
+    }
+   ]
+  },
+  {
+   "id": "M67",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Ambush",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Police lights come up on every ramp. Max laughs and steps behind his car. The shooting starts.",
+   "objectives": [
+    "Get to cover",
+    "Fight down to the lower level",
+    "Escape in the hidden car"
+   ],
+   "reward": 185100,
+   "requires": [
+    "M66"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "الكمين",
+   "contact": "",
+   "summary_ar": "أنوار الشرطة تطلع من كل منحدر. ماكس يضحك ويتخبى ورا سيارته. ويبدأ إطلاق النار.",
+   "objectives_ar": [
+    "تغطَّ",
+    "قاتل لين الدور التحتي",
+    "اهرب بالسيارة المخبّاة"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "Officers, that's the man who killed the guard at Coral Coast!",
+     "ar": "يا شباب، هذا اللي قتل حارس كورال كوست!"
+    },
+    {
+     "who": "ETHAN",
+     "en": "Jim, now! Kill the lights!",
+     "ar": "جيم الحين! طفِّ الأنوار!"
+    }
+   ]
+  },
+  {
+   "id": "M68",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Kane's Doubt",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Kane was told it was a planned arrest. Nobody told him Max had set it up off the books. Sofia finds him in the parking lot, furious.",
+   "objectives": [
+    "Follow Kane from the port",
+    "Approach him alone",
+    "Plant the doubt"
+   ],
+   "reward": 183200,
+   "requires": [
+    "M67"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "شك كين",
+   "contact": "",
+   "summary_ar": "كين قالوا له إنه قبض مخطط له. محد قاله إن ماكس رتّبه بدون علم أحد. صوفيا تلقاه بالموقف وهو معصب.",
+   "objectives_ar": [
+    "الحق كين من الميناء",
+    "روح له لحالك",
+    "ازرع الشك عنده"
+   ],
+   "scene": [
+    {
+     "who": "KANE",
+     "en": "No warrant, no report, and he brought a sniper. That's not police work.",
+     "ar": "ما في إذن، ولا تقرير، وجاب قناص. هذا مو شغل شرطة."
+    },
+    {
+     "who": "SOFIA",
+     "en": "Ask yourself who found the gun in Ricky's case.",
+     "ar": "اسأل نفسك مين لقى المسدس في قضية ريكي."
+    }
+   ]
+  },
+  {
+   "id": "M69",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Sofia's Signal",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ethan finally calls Sofia and tells her everything. She drives to meet him with the ledger copy from the safe house.",
+   "objectives": [
+    "Get the ledger copy",
+    "Drive to the meeting point",
+    "Watch your mirrors"
+   ],
+   "reward": 187300,
+   "requires": [
+    "M68"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "إشارة صوفيا",
+   "contact": "",
+   "summary_ar": "إيثان أخيراً يتصل على صوفيا ويقول لها كل شي. وهي تسوق تقابله ومعها نسخة الدفتر من البيت الآمن.",
+   "objectives_ar": [
+    "خذ نسخة الدفتر",
+    "سوق لمكان اللقاء",
+    "راقب المرايات"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "You met a dead man and a crooked cop without me?",
+     "ar": "قابلت رجّال ميت وشرطي فاسد بدوني؟"
+    },
+    {
+     "who": "ETHAN",
+     "en": "I was trying to keep you out of it.",
+     "ar": "كنت أحاول أبعدك عن الموضوع."
+    },
+    {
+     "who": "SOFIA",
+     "en": "I've been in it since the gas station.",
+     "ar": "أنا داخلة فيه من يوم محطة البنزين."
+    }
+   ]
+  },
+  {
+   "id": "M70",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Taken",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "A tow truck that isn't Ricky's blocks the road. Sofia fights, runs and almost makes it.",
+   "objectives": [
+    "Spot the trap",
+    "Run on foot",
+    "Reach the main road"
+   ],
+   "reward": 191400,
+   "requires": [
+    "M69"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "اخطفوها",
+   "contact": "",
+   "summary_ar": "سطحة مو حقت ريكي تسكر الطريق. صوفيا تقاوم، وتهرب، وتكاد توصل.",
+   "objectives_ar": [
+    "انتبه للفخ",
+    "اهرب على رجولك",
+    "وصل للشارع العام"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "Ethan, there's a truck. Ethan—",
+     "ar": "إيثان، في سطحة. إيثان—"
+    },
+    {
+     "who": "MAX",
+     "en": "Evening, Miss Reyes. Let's go for a drive.",
+     "ar": "مساء الخير يا آنسة رييس. خلينا نتمشى بالسيارة."
+    }
+   ]
+  },
+  {
+   "id": "M71",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Her Phone",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Sofia's number lights up on Ethan's phone. It isn't Sofia.",
+   "objectives": [
+    "Answer",
+    "Stay calm",
+    "Get Nuwair to trace it"
+   ],
+   "reward": 195500,
+   "requires": [
+    "M70"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "تلفونها",
+   "contact": "",
+   "summary_ar": "رقم صوفيا يطلع على شاشة تلفون إيثان. بس مو صوفيا.",
+   "objectives_ar": [
+    "رد",
+    "حافظ على هدوءك",
+    "خل نوير تتبع المكالمة"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "Ethan. Sofia is with me. You have something of mine, I have something of yours.",
+     "ar": "إيثان. صوفيا عندي. عندك شي يخصني، وعندي شي يخصك."
+    },
+    {
+     "who": "ETHAN",
+     "en": "If you hurt her—",
+     "ar": "إذا أذيتها—"
+    },
+    {
+     "who": "MAX",
+     "en": "Don't call this number. I'll call you.",
+     "ar": "لا تتصل على هالرقم. أنا بتصل عليك."
+    }
+   ]
+  },
+  {
+   "id": "M72",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Trace",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Nuwair pulls the cell-tower data. The call came from a warehouse district near the river.",
+   "objectives": [
+    "Get Nuwair to her equipment",
+    "Narrow down the tower",
+    "Drive to the warehouses"
+   ],
+   "reward": 193600,
+   "requires": [
+    "M71"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "التتبع",
+   "contact": "NUWAIR",
+   "summary_ar": "نوير تسحب بيانات الأبراج. المكالمة طلعت من منطقة مستودعات قريبة من النهر.",
+   "objectives_ar": [
+    "ودّ نوير لأجهزتها",
+    "حدد البرج",
+    "روح للمستودعات"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "Tower forty-one. Three warehouses in range. One has new locks.",
+     "ar": "البرج واحد وأربعين. في مداه ثلاث مستودعات، واحد منها أقفاله جديدة."
+    },
+    {
+     "who": "ETHAN",
+     "en": "That's the one.",
+     "ar": "هو هذا."
+    }
+   ]
+  },
+  {
+   "id": "M73",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Empty Warehouse",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "The warehouse is empty except for Sofia's phone on a chair and a camera watching the door. Then the gas cans catch.",
+   "objectives": [
+    "Get inside",
+    "Grab the phone",
+    "Escape the fire"
+   ],
+   "reward": 197700,
+   "requires": [
+    "M72"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "مستودع فاضي",
+   "contact": "",
+   "summary_ar": "المستودع فاضي إلا من تلفون صوفيا على كرسي وكاميرا تراقب الباب. وبعدين تولع جوالين البنزين.",
+   "objectives_ar": [
+    "ادخل",
+    "خذ التلفون",
+    "اهرب من النار"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "Too slow, Ethan. Always too slow.",
+     "ar": "بطيء يا إيثان. دايم بطيء."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Smoke! Nuwair, get the car!",
+     "ar": "دخان! نوير، جيبي السيارة!"
+    }
+   ]
+  },
+  {
+   "id": "M74",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "The Price",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Max calls with his terms: the original ledger and every copy, at a time and place of his choosing. And Ethan alone.",
+   "objectives": [
+    "Wait for the call",
+    "Hear the terms",
+    "Make a plan he can't see"
+   ],
+   "reward": 201800,
+   "requires": [
+    "M73"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "الثمن",
+   "contact": "",
+   "summary_ar": "ماكس يتصل بشروطه: الدفتر الأصلي وكل النسخ، بالوقت والمكان اللي يختاره. وإيثان يجي لحاله.",
+   "objectives_ar": [
+    "انتظر الاتصال",
+    "اسمع الشروط",
+    "سوّ خطة ما يشوفها"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "Saturday. I'll text you the place one hour before. Bring the book, bring nobody.",
+     "ar": "يوم السبت. بأرسل لك المكان قبلها بساعة. جيب الدفتر، ولا تجيب أحد."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Then I need Ricky.",
+     "ar": "أجل أحتاج ريكي."
+    }
+   ]
+  },
+  {
+   "id": "M75",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Crew Again",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ethan, Nuwair and Jim sit at the same table for the first time in ten years.",
+   "objectives": [
+    "Bring Jim to the safe house",
+    "Get Nuwair and Jim in one room",
+    "Plan the rescue"
+   ],
+   "reward": 205900,
+   "requires": [
+    "M74"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "الفريق من جديد",
+   "contact": "NUWAIR",
+   "summary_ar": "إيثان ونوير وجيم يقعدون على نفس الطاولة لأول مرة من عشر سنين.",
+   "objectives_ar": [
+    "جيب جيم للبيت الآمن",
+    "خلّ نوير وجيم بغرفة وحدة",
+    "خططوا للإنقاذ"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "You let me think you were dead for ten years.",
+     "ar": "خليتني أحسبك ميت عشر سنين."
+    },
+    {
+     "who": "JIM",
+     "en": "Max would have killed you. Being dead was the nicest thing I ever did for you.",
+     "ar": "ماكس كان بيذبحك. موتي كان ألطف شي سويته لك."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Later. Sofia first, then Ricky, then Max.",
+     "ar": "بعدين. صوفيا أول، بعدها ريكي، بعدها ماكس."
+    }
+   ]
+  },
+  {
+   "id": "M76",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Jim's Debt",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Jim still has a key card to Max's old New York evidence locker, now moved to Miami. Inside are the bank tapes Max said were destroyed.",
+   "objectives": [
+    "Drive Jim to the evidence warehouse",
+    "Get past the night guard",
+    "Take the tapes"
+   ],
+   "reward": 204000,
+   "requires": [
+    "M75"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "دين جيم",
+   "contact": "",
+   "summary_ar": "جيم للحين عنده بطاقة دخول لخزانة أدلة ماكس القديمة من نيويورك، اللي انتقلت لميامي. وداخلها أشرطة البنك اللي ماكس قال إنها انحرقت.",
+   "objectives_ar": [
+    "ودّ جيم لمستودع الأدلة",
+    "تجاوز الحارس الليلي",
+    "خذ الأشرطة"
+   ],
+   "scene": [
+    {
+     "who": "JIM",
+     "en": "I owe you a bridge, Ethan. Let me start paying.",
+     "ar": "أنا مدين لك بجسر يا إيثان. خلني أبدأ أسدد."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Max's face on tape, walking into the vault. That's the end of the hero.",
+     "ar": "وجه ماكس على الشريط وهو داخل الخزنة. هذي نهاية البطل."
+    }
+   ]
+  },
+  {
+   "id": "M77",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Prison Transfer",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ricky is being moved to the state death-row unit on Thursday. One armoured van, two escorts, forty miles of highway.",
+   "objectives": [
+    "Learn the transport route",
+    "Set up the roadblock",
+    "Stop the van"
+   ],
+   "reward": 208100,
+   "requires": [
+    "M76"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "نقل السجين",
+   "contact": "RICKY",
+   "summary_ar": "ريكي بينتقل لعنبر الإعدام بالولاية يوم الخميس. فان مصفّح وحده، وسيارتين حراسة، وأربعين ميل طريق سريع.",
+   "objectives_ar": [
+    "اعرف طريق النقل",
+    "جهّز الحاجز",
+    "وقّف الفان"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Nobody gets hurt. These guards didn't frame anybody.",
+     "ar": "محد يتأذى. هالحراس ما لبّسوا أحد."
+    },
+    {
+     "who": "NUWAIR",
+     "en": "Then we do it the slow way. Tow truck across both lanes.",
+     "ar": "أجل نسويها على البطيء. سطحة بالعرض على المسارين."
+    }
+   ]
+  },
+  {
+   "id": "M78",
+   "type": "main",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Free Ricky",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ricky walks out of a stopped transport van and sees Ethan holding the door. Now he has to decide who he believes.",
+   "objectives": [
+    "Get Ricky out of the van",
+    "Escape the highway patrol",
+    "Hide in the boat shed"
+   ],
+   "reward": 212200,
+   "requires": [
+    "M77"
+   ],
+   "unlock": "Chapter 5 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "حرروا ريكي",
+   "contact": "RICKY",
+   "summary_ar": "ريكي يطلع من فان النقل الموقف ويشوف إيثان ماسك الباب. والحين لازم يقرر مين يصدق.",
+   "objectives_ar": [
+    "طلّع ريكي من الفان",
+    "اهرب من دورية الطريق السريع",
+    "اختبِ بمخزن القوارب"
+   ],
+   "scene": [
+    {
+     "who": "RICKY",
+     "en": "You came back.",
+     "ar": "رجعت عشاني."
+    },
+    {
+     "who": "ETHAN",
+     "en": "I don't leave people on bridges anymore.",
+     "ar": "ما عاد أخلي أحد على جسر."
+    },
+    {
+     "who": "RICKY",
+     "en": "Then let's go get Sofia.",
+     "ar": "أجل يلا نجيب صوفيا."
+    }
+   ]
+  },
+  {
+   "id": "M79",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Kane Flips",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ethan meets Lieutenant Kane on a public beach in daylight and puts the bank tapes in his hand.",
+   "objectives": [
+    "Meet Kane on the beach",
+    "Give him the tapes",
+    "Leave before backup arrives"
+   ],
+   "reward": 211800,
+   "requires": [
+    "M78"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "كين يقلب",
+   "contact": "",
+   "summary_ar": "إيثان يقابل الملازم كين على شاطئ عام بعز النهار ويحط أشرطة البنك بيده.",
+   "objectives_ar": [
+    "قابل كين على الشاطئ",
+    "عطه الأشرطة",
+    "امشِ قبل ما يوصل الدعم"
+   ],
+   "scene": [
+    {
+     "who": "KANE",
+     "en": "If this is real, the hero of New York robbed his own city.",
+     "ar": "إذا هذا صدق، بطل نيويورك سرق مدينته بنفسه."
+    },
+    {
+     "who": "ETHAN",
+     "en": "And framed a man for a murder he committed himself.",
+     "ar": "ولبّس رجّال جريمة قتل هو اللي سواها."
+    },
+    {
+     "who": "KANE",
+     "en": "I can't help you rob anyone. But I can be late.",
+     "ar": "ما أقدر أساعدك تسرق أحد. بس أقدر أتأخر."
+    }
+   ]
+  },
+  {
+   "id": "M80",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "The Ledger",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "The original ledger is in a deposit box at a bank Max watches. Nuwair goes in for it in broad daylight.",
+   "objectives": [
+    "Drive Nuwair to the bank",
+    "Watch for Max's men",
+    "Get her out with the ledger"
+   ],
+   "reward": 215900,
+   "requires": [
+    "M79"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "الدفتر",
+   "contact": "NUWAIR",
+   "summary_ar": "الدفتر الأصلي في صندوق أمانات ببنك ماكس يراقبه. نوير تدخل تجيبه بعز النهار.",
+   "objectives_ar": [
+    "ودّ نوير للبنك",
+    "انتبه لرجال ماكس",
+    "طلّعها ومعها الدفتر"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "Two men in a grey sedan. Max's.",
+     "ar": "رجّالين بسيدان رمادية. حق ماكس."
+    },
+    {
+     "who": "ETHAN",
+     "en": "I'll give them something else to look at.",
+     "ar": "بعطيهم شي ثاني يطالعونه."
+    }
+   ]
+  },
+  {
+   "id": "M81",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Vale",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "The thirty-six million had to be washed. The ledger points to Augustin Vale, a banker who owns half the waterfront.",
+   "objectives": [
+    "Follow the money to Vale's tower",
+    "Get into his party",
+    "Find his office"
+   ],
+   "reward": 220000,
+   "requires": [
+    "M80"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "فيل",
+   "contact": "",
+   "summary_ar": "الستة وثلاثين مليون لازم تنغسل. والدفتر يأشر على أوغستين فيل، مصرفي يملك نص الواجهة البحرية.",
+   "objectives_ar": [
+    "تتبع الفلوس لبرج فيل",
+    "ادخل حفلته",
+    "دوّر مكتبه"
+   ],
+   "scene": [
+    {
+     "who": "VALE",
+     "en": "Ethan Cole, at my party. Max will be so annoyed.",
+     "ar": "إيثان كول في حفلتي؟ ماكس بيتنرفز مرة."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Max is going to be a lot more than annoyed.",
+     "ar": "ماكس بيصير أكثر من متنرفز."
+    }
+   ]
+  },
+  {
+   "id": "M82",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Squeeze Vale",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Vale only respects leverage. Ethan finds it: a second set of books, showing Vale has been skimming from Max for years.",
+   "objectives": [
+    "Crack Vale's office safe",
+    "Copy the second books",
+    "Make the offer"
+   ],
+   "reward": 224100,
+   "requires": [
+    "M81"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "الضغط على فيل",
+   "contact": "",
+   "summary_ar": "فيل ما يحترم إلا الضغط. وإيثان يلقاه: دفاتر ثانية تبين إن فيل يقص من فلوس ماكس من سنين.",
+   "objectives_ar": [
+    "افتح خزنة مكتب فيل",
+    "صوّر الدفاتر الثانية",
+    "قدّم العرض"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "Max finds out you've been stealing from him, how long do you live?",
+     "ar": "إذا ماكس درى إنك تسرق منه، كم بتعيش؟"
+    },
+    {
+     "who": "VALE",
+     "en": "What do you want?",
+     "ar": "وش تبي؟"
+    },
+    {
+     "who": "ETHAN",
+     "en": "Where is Sofia?",
+     "ar": "وين صوفيا؟"
+    }
+   ]
+  },
+  {
+   "id": "M83",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Where She Is",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Vale gives it up: Sofia is on Max's yacht, the Coral Crown, anchored outside the harbour, waiting for the storm to cover his exit.",
+   "objectives": [
+    "Drive to the harbour lookout",
+    "Spot the yacht",
+    "Count the guards"
+   ],
+   "reward": 222200,
+   "requires": [
+    "M82"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "وين هي",
+   "contact": "",
+   "summary_ar": "فيل يعترف: صوفيا على يخت ماكس، كورال كراون، راسي برا الميناء، ينتظر العاصفة عشان تغطي هروبه.",
+   "objectives_ar": [
+    "روح لمطل الميناء",
+    "حدد اليخت",
+    "عدّ الحراس"
+   ],
+   "scene": [
+    {
+     "who": "RICKY",
+     "en": "Six on deck, maybe more below. And a helicopter pad.",
+     "ar": "ستة على السطح، ويمكن أكثر تحت. وفي مهبط هليكوبتر."
+    },
+    {
+     "who": "ETHAN",
+     "en": "He's not giving her back. He's leaving with her.",
+     "ar": "ما بيرجعها. بيشرد وهي معه."
+    }
+   ]
+  },
+  {
+   "id": "M84",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Before the Storm",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Hurricane warnings across South Florida. The crew gets ready: boats, weapons, and one last look at each other.",
+   "objectives": [
+    "Buy a fast boat",
+    "Gear up",
+    "Say what needs saying"
+   ],
+   "reward": 226300,
+   "requires": [
+    "M83"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "قبل العاصفة",
+   "contact": "",
+   "summary_ar": "إنذارات إعصار على كل جنوب فلوريدا. الفريق يتجهز: قوارب، وسلاح، ونظرة أخيرة لبعض.",
+   "objectives_ar": [
+    "اشترِ قارب سريع",
+    "تجهز بالعدة",
+    "قول اللي لازم ينقال"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "If we don't come back—",
+     "ar": "إذا ما رجعنا—"
+    },
+    {
+     "who": "ETHAN",
+     "en": "We come back. All of us. That's the rule now.",
+     "ar": "بنرجع. كلنا. هذي القاعدة الحين."
+    }
+   ]
+  },
+  {
+   "id": "M85",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Storm Night",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Rain like nails, waves over the breakwater. The only boat leaving harbour tonight is theirs.",
+   "objectives": [
+    "Get to the harbour in the storm",
+    "Launch the boat",
+    "Reach the yacht without lights"
+   ],
+   "reward": 230400,
+   "requires": [
+    "M84"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "ليلة العاصفة",
+   "contact": "",
+   "summary_ar": "مطر مثل المسامير، وموج فوق كاسر الأمواج. القارب الوحيد اللي طالع من الميناء الليلة هو قاربهم.",
+   "objectives_ar": [
+    "وصل الميناء بالعاصفة",
+    "نزّل القارب",
+    "وصل لليخت بدون أنوار"
+   ],
+   "scene": [
+    {
+     "who": "RICKY",
+     "en": "This is crazier than the parachutes.",
+     "ar": "هذا أجنّ من المظلات."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Then it's a good plan.",
+     "ar": "أجل الخطة زينة."
+    }
+   ]
+  },
+  {
+   "id": "M86",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Boarding",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Up the anchor chain in the dark. Nuwair cuts the yacht's power and the deck goes black.",
+   "objectives": [
+    "Climb aboard",
+    "Cut the power",
+    "Take out the deck guards quietly"
+   ],
+   "reward": 234500,
+   "requires": [
+    "M85"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "الصعود",
+   "contact": "NUWAIR",
+   "summary_ar": "طلوع على سلسلة المرساة بالظلام. نوير تقطع كهربا اليخت والسطح يصير أسود.",
+   "objectives_ar": [
+    "اطلع لليخت",
+    "اقطع الكهربا",
+    "خلّص على حراس السطح بهدوء"
+   ],
+   "scene": [
+    {
+     "who": "NUWAIR",
+     "en": "Lights out. You've got four minutes before the backup generator.",
+     "ar": "طفت الأنوار. عندك أربع دقايق قبل ما يشتغل المولد الاحتياطي."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Four minutes. Like old times.",
+     "ar": "أربع دقايق. مثل الأيام القديمة."
+    }
+   ]
+  },
+  {
+   "id": "M87",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Sofia Breaks Out",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "When the lights die, Sofia doesn't wait to be rescued.",
+   "objectives": [
+    "Break the cuffs",
+    "Take a guard's weapon",
+    "Find Ethan"
+   ],
+   "reward": 232600,
+   "requires": [
+    "M86"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "صوفيا تكسر القيد",
+   "contact": "",
+   "summary_ar": "لما تطفي الأنوار، صوفيا ما تنتظر أحد ينقذها.",
+   "objectives_ar": [
+    "اكسر الكلبشات",
+    "خذ سلاح أحد الحراس",
+    "دوّر إيثان"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "Fifty thousand dollars bail. I'm not dying on a boat.",
+     "ar": "خمسين ألف كفالة. ما راح أموت على قارب."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Sofia!",
+     "ar": "صوفيا!"
+    },
+    {
+     "who": "SOFIA",
+     "en": "You're late. Again.",
+     "ar": "تأخرت. مرة ثانية."
+    }
+   ]
+  },
+  {
+   "id": "M88",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "The Hero Falls",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Max is on the helicopter pad with a gun and nowhere to fly in the storm. Ten years end here.",
+   "objectives": [
+    "Reach the helicopter pad",
+    "Face Max",
+    "Bring him down"
+   ],
+   "reward": 236700,
+   "requires": [
+    "M87"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "سقوط البطل",
+   "contact": "",
+   "summary_ar": "ماكس على مهبط الهليكوبتر ومعه مسدس، وما يقدر يطير بهالعاصفة. عشر سنين تنتهي هنا.",
+   "objectives_ar": [
+    "وصل لمهبط الهليكوبتر",
+    "واجه ماكس",
+    "طيّحه"
+   ],
+   "scene": [
+    {
+     "who": "MAX",
+     "en": "You think the world wants the truth? It wants a hero. I gave it one.",
+     "ar": "تحسب الدنيا تبي الحقيقة؟ تبي بطل. وأنا عطيتها واحد."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Then let's give it the truth for once.",
+     "ar": "أجل خلنا نعطيها الحقيقة ولو مرة."
+    }
+   ]
+  },
+  {
+   "id": "M89",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Jim's Choice",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Max's last bullet is meant for Ethan. Jim steps into it.",
+   "objectives": [
+    "Get Jim below deck",
+    "Stop the bleeding",
+    "Listen to him"
+   ],
+   "reward": 240800,
+   "requires": [
+    "M88"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "اختيار جيم",
+   "contact": "",
+   "summary_ar": "آخر رصاصة عند ماكس كانت لإيثان. وجيم يوقف قدامها.",
+   "objectives_ar": [
+    "نزّل جيم تحت",
+    "وقّف النزيف",
+    "اسمع وش يقول"
+   ],
+   "scene": [
+    {
+     "who": "JIM",
+     "en": "Told you. I owed you a bridge.",
+     "ar": "قلت لك. كنت مدين لك بجسر."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Stay with me, Jim. Stay with me.",
+     "ar": "خلك معي يا جيم. خلك معي."
+    }
+   ]
+  },
+  {
+   "id": "M90",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Kane's Line",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Coast guard lights in the rain. Kane is on the first boat, with a warrant for Max Rourke and nothing for anyone else. Yet.",
+   "objectives": [
+    "Hand Max to Kane",
+    "Keep the crew out of sight",
+    "Decide what to do with the ledger"
+   ],
+   "reward": 244900,
+   "requires": [
+    "M89"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "خط كين",
+   "contact": "",
+   "summary_ar": "أنوار خفر السواحل بالمطر. كين على أول قارب، ومعه أمر قبض على ماكس رورك ولا شي لغيره. للحين.",
+   "objectives_ar": [
+    "سلّم ماكس لكين",
+    "خبِّ الفريق عن الأنظار",
+    "قرر وش تسوي بالدفتر"
+   ],
+   "scene": [
+    {
+     "who": "KANE",
+     "en": "I'm here for Rourke. You have ten minutes before I notice anybody else.",
+     "ar": "أنا جاي لرورك. عندكم عشر دقايق قبل ما أنتبه لأي أحد ثاني."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Ricky's case. The gun.",
+     "ar": "قضية ريكي. المسدس."
+    },
+    {
+     "who": "KANE",
+     "en": "Give me the tapes and the ledger, and Ricky's case falls apart.",
+     "ar": "عطني الأشرطة والدفتر، وقضية ريكي تنهار."
+    }
+   ]
+  },
+  {
+   "id": "M91",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "The Crossroads",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Thirty-six million in Vale's accounts, a ledger that can clear Ricky, and a crew that can finally choose. Every choice costs something.",
+   "objectives": [
+    "Meet the crew at the boat shed",
+    "Hear every side",
+    "Choose"
+   ],
+   "reward": 243000,
+   "requires": [
+    "M90"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "مفترق الطرق",
+   "contact": "",
+   "summary_ar": "ستة وثلاثين مليون بحسابات فيل، ودفتر يقدر يبرّي ريكي، وفريق أخيراً يقدر يختار. وكل اختيار له ثمن.",
+   "objectives_ar": [
+    "قابل الفريق بمخزن القوارب",
+    "اسمع كل الآراء",
+    "اختار"
+   ],
+   "scene": [
+    {
+     "who": "RICKY",
+     "en": "Take the money. We earned it.",
+     "ar": "خذ الفلوس. تعبنا عليها."
+    },
+    {
+     "who": "NUWAIR",
+     "en": "Give Kane everything. Clear Ricky's name for real.",
+     "ar": "عط كين كل شي. خل اسم ريكي يبرأ صدق."
+    },
+    {
+     "who": "SOFIA",
+     "en": "Whatever we choose, we choose it together.",
+     "ar": "أي شي نختاره، نختاره مع بعض."
+    }
+   ]
+  },
+  {
+   "id": "M92",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Last Run",
+   "protagonist": "ETHAN / SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Whatever was chosen, Vale's men want the money back and the city is still on fire. One more drive through both cities.",
+   "objectives": [
+    "Get the crew to the cars",
+    "Escape Vale's men",
+    "Reach the coast road"
+   ],
+   "reward": 247100,
+   "requires": [
+    "M91"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "المشوار الأخير",
+   "contact": "",
+   "summary_ar": "مهما كان الاختيار، رجال فيل يبون الفلوس ترجع، والمدينة للحين مولعة. مشوار أخير بين المدينتين.",
+   "objectives_ar": [
+    "وصّل الفريق للسيارات",
+    "اهرب من رجال فيل",
+    "وصل طريق الساحل"
+   ],
+   "scene": [
+    {
+     "who": "SOFIA",
+     "en": "You drive like you're running from something.",
+     "ar": "تسوق كأنك هارب من شي."
+    },
+    {
+     "who": "ETHAN",
+     "en": "Not anymore. Now I'm driving toward something.",
+     "ar": "مو بعد الحين. الحين أسوق لشي."
+    }
+   ]
+  },
+  {
+   "id": "M93",
+   "type": "main",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "The Final Word",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ten years after Hudson Crown, the story of what happened on that bridge is finally Ethan's to tell.",
+   "objectives": [
+    "Visit Jim's pier",
+    "Settle the last account",
+    "Walk away"
+   ],
+   "reward": 251200,
+   "requires": [
+    "M92"
+   ],
+   "unlock": "Chapter 6 story progression",
+   "estimated_minutes": 8,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "الكلمة الأخيرة",
+   "contact": "",
+   "summary_ar": "بعد عشر سنين من هدسون كراون، قصة اللي صار على ذاك الجسر صارت أخيراً لإيثان يحكيها.",
+   "objectives_ar": [
+    "زر رصيف جيم",
+    "صفّ آخر حساب",
+    "امشِ"
+   ],
+   "scene": [
+    {
+     "who": "ETHAN",
+     "en": "New York made him a hero and me a ghost. Miami made us both men.",
+     "ar": "نيويورك خلته بطل وخلتني شبح. وميامي خلتنا ثنينا رجال."
+    },
+    {
+     "who": "SOFIA",
+     "en": "So what now?",
+     "ar": "وش الحين؟"
+    },
+    {
+     "who": "ETHAN",
+     "en": "Now nobody gets left behind.",
+     "ar": "الحين محد ينترك ورا."
+    }
+   ]
+  },
+  {
+   "id": "S01",
+   "type": "side",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Streetlight Run 01",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Win an underground city sprint race.",
+   "activity_type": "street_race",
+   "objectives": [
+    "Find the race organiser",
+    "Win the race",
+    "Collect your winnings"
+   ],
+   "reward": 3500,
+   "requires": [
+    "M01"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "سباق شوارع 01",
+   "summary_ar": "فز بسباق تحت الأرض في المدينة.",
+   "objectives_ar": [
+    "لاقي منظم السباق",
+    "فز بالسباق",
+    "استلم الفلوس"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S02",
+   "type": "side",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "A Small Favor 02",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Ricky has a new problem, as usual.",
+   "activity_type": "character_story",
+   "objectives": [
+    "Meet Ricky",
+    "Sort out his problem",
+    "Collect what he owes you"
+   ],
+   "reward": 4750,
+   "requires": [
+    "M01"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "قصة جانبية 02",
+   "summary_ar": "ريكي عنده مشكلة جديدة، كالعادة.",
+   "objectives_ar": [
+    "قابل ريكي",
+    "حل مشكلته",
+    "خذ اللي عليه لك"
+   ],
+   "contact": "RICKY"
+  },
+  {
+   "id": "S03",
+   "type": "side",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Parts Unknown 03",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Find rare parts for a custom vehicle build.",
+   "activity_type": "vehicle",
+   "objectives": [
+    "Find the car on the list",
+    "Take it without damage",
+    "Deliver it to the garage"
+   ],
+   "reward": 6000,
+   "requires": [
+    "M01"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "مهمة سيارات 03",
+   "summary_ar": "اسرق السيارة المطلوبة وسلّمها بدون خدش.",
+   "objectives_ar": [
+    "لاقي السيارة اللي في القائمة",
+    "خذها بدون ضرر",
+    "سلّمها للكراج"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S04",
+   "type": "side",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "After Hours 04",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Complete a late-night delivery route against the clock.",
+   "activity_type": "driving",
+   "objectives": [
+    "Pick up the client",
+    "Drive them across town in time",
+    "Drop them off"
+   ],
+   "reward": 7250,
+   "requires": [
+    "M01"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "مشوار 04",
+   "summary_ar": "وصّل الراكب في الوقت.",
+   "objectives_ar": [
+    "خذ الزبون",
+    "وصّله في الوقت",
+    "نزّله"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S05",
+   "type": "side",
+   "chapter": 1,
+   "chapter_title": "CHAPTER 01 — SOUTHBOUND",
+   "title": "Coastline Call 05",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Respond to a coastal emergency and bring everyone to safety.",
+   "activity_type": "rescue",
+   "objectives": [
+    "Answer the call",
+    "Reach the person in trouble",
+    "Get them to safety"
+   ],
+   "reward": 8500,
+   "requires": [
+    "M01"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 01 — الهروب جنوباً",
+   "title_ar": "إنقاذ 05",
+   "summary_ar": "أحد يحتاج مساعدة قبل ما يفوت الأوان.",
+   "objectives_ar": [
+    "رد على الاتصال",
+    "وصّل للي في مشكلة",
+    "ودّه مكان آمن"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S06",
+   "type": "side",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Photo Finish 06",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Capture a set of landmark photographs before the deadline.",
+   "activity_type": "photography",
+   "objectives": [
+    "Meet the reporter",
+    "Get the photo",
+    "Deliver it"
+   ],
+   "reward": 9750,
+   "requires": [
+    "M17"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "تصوير 06",
+   "summary_ar": "صوّر اللي ما يبون أحد يصوره.",
+   "objectives_ar": [
+    "قابل الصحفي",
+    "التقط الصورة",
+    "سلّمها"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S07",
+   "type": "side",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Harbor Trial 07",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Complete a boat handling challenge through marked buoys.",
+   "activity_type": "boat",
+   "objectives": [
+    "Get to the boat",
+    "Complete the run on the water",
+    "Bring the boat back"
+   ],
+   "reward": 11000,
+   "requires": [
+    "M17"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "قوارب 07",
+   "summary_ar": "مشوار على الماء قبل ما تجي دوريات خفر السواحل.",
+   "objectives_ar": [
+    "روح للقارب",
+    "خلّص المشوار على الماء",
+    "رجّع القارب"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S08",
+   "type": "side",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Rooftop Route 08",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Reach a sequence of rooftop viewpoints.",
+   "activity_type": "exploration",
+   "objectives": [
+    "Follow the tip",
+    "Find the place",
+    "Bring back proof"
+   ],
+   "reward": 12250,
+   "requires": [
+    "M17"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "استكشاف 08",
+   "summary_ar": "دوّر على مكان ما يعرفه إلا أهل المدينة.",
+   "objectives_ar": [
+    "اتبع المعلومة",
+    "لاقي المكان",
+    "رجّع الدليل"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S09",
+   "type": "side",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Courier Pressure 09",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Deliver a sensitive package while protecting its condition.",
+   "activity_type": "delivery",
+   "objectives": [
+    "Collect the package",
+    "Deliver it across the city",
+    "Get paid"
+   ],
+   "reward": 13500,
+   "requires": [
+    "M17"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "توصيل 09",
+   "summary_ar": "طرد لازم يوصل بدون أسئلة.",
+   "objectives_ar": [
+    "خذ الطرد",
+    "وصّله للطرف الثاني من المدينة",
+    "استلم فلوسك"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S10",
+   "type": "side",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Old Friends 10",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Ricky has a new problem, as usual.",
+   "activity_type": "character_story",
+   "objectives": [
+    "Meet Ricky",
+    "Sort out his problem",
+    "Collect what he owes you"
+   ],
+   "reward": 14750,
+   "requires": [
+    "M17"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "قصة جانبية 10",
+   "summary_ar": "ريكي عنده مشكلة جديدة، كالعادة.",
+   "objectives_ar": [
+    "قابل ريكي",
+    "حل مشكلته",
+    "خذ اللي عليه لك"
+   ],
+   "contact": "RICKY"
+  },
+  {
+   "id": "S11",
+   "type": "side",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Streetlight Run 11",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Win an underground city sprint race.",
+   "activity_type": "street_race",
+   "objectives": [
+    "Find the race organiser",
+    "Win the race",
+    "Collect your winnings"
+   ],
+   "reward": 3500,
+   "requires": [
+    "M17"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "سباق شوارع 11",
+   "summary_ar": "فز بسباق تحت الأرض في المدينة.",
+   "objectives_ar": [
+    "لاقي منظم السباق",
+    "فز بالسباق",
+    "استلم الفلوس"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S12",
+   "type": "side",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "A Small Favor 12",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Ricky has a new problem, as usual.",
+   "activity_type": "character_story",
+   "objectives": [
+    "Meet Ricky",
+    "Sort out his problem",
+    "Collect what he owes you"
+   ],
+   "reward": 4750,
+   "requires": [
+    "M17"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "قصة جانبية 12",
+   "summary_ar": "ريكي عنده مشكلة جديدة، كالعادة.",
+   "objectives_ar": [
+    "قابل ريكي",
+    "حل مشكلته",
+    "خذ اللي عليه لك"
+   ],
+   "contact": "RICKY"
+  },
+  {
+   "id": "S13",
+   "type": "side",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Parts Unknown 13",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Find rare parts for a custom vehicle build.",
+   "activity_type": "vehicle",
+   "objectives": [
+    "Find the car on the list",
+    "Take it without damage",
+    "Deliver it to the garage"
+   ],
+   "reward": 6000,
+   "requires": [
+    "M17"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "مهمة سيارات 13",
+   "summary_ar": "اسرق السيارة المطلوبة وسلّمها بدون خدش.",
+   "objectives_ar": [
+    "لاقي السيارة اللي في القائمة",
+    "خذها بدون ضرر",
+    "سلّمها للكراج"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S14",
+   "type": "side",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "After Hours 14",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Complete a late-night delivery route against the clock.",
+   "activity_type": "driving",
+   "objectives": [
+    "Pick up the client",
+    "Drive them across town in time",
+    "Drop them off"
+   ],
+   "reward": 7250,
+   "requires": [
+    "M17"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "مشوار 14",
+   "summary_ar": "وصّل الراكب في الوقت.",
+   "objectives_ar": [
+    "خذ الزبون",
+    "وصّله في الوقت",
+    "نزّله"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S15",
+   "type": "side",
+   "chapter": 2,
+   "chapter_title": "CHAPTER 02 — THE HERO OF NEW YORK",
+   "title": "Coastline Call 15",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Respond to a coastal emergency and bring everyone to safety.",
+   "activity_type": "rescue",
+   "objectives": [
+    "Answer the call",
+    "Reach the person in trouble",
+    "Get them to safety"
+   ],
+   "reward": 8500,
+   "requires": [
+    "M17"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 02 — بطل نيويورك",
+   "title_ar": "إنقاذ 15",
+   "summary_ar": "أحد يحتاج مساعدة قبل ما يفوت الأوان.",
+   "objectives_ar": [
+    "رد على الاتصال",
+    "وصّل للي في مشكلة",
+    "ودّه مكان آمن"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S16",
+   "type": "side",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Photo Finish 16",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Capture a set of landmark photographs before the deadline.",
+   "activity_type": "photography",
+   "objectives": [
+    "Meet the reporter",
+    "Get the photo",
+    "Deliver it"
+   ],
+   "reward": 9750,
+   "requires": [
+    "M33"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "تصوير 16",
+   "summary_ar": "صوّر اللي ما يبون أحد يصوره.",
+   "objectives_ar": [
+    "قابل الصحفي",
+    "التقط الصورة",
+    "سلّمها"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S17",
+   "type": "side",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Harbor Trial 17",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Complete a boat handling challenge through marked buoys.",
+   "activity_type": "boat",
+   "objectives": [
+    "Get to the boat",
+    "Complete the run on the water",
+    "Bring the boat back"
+   ],
+   "reward": 11000,
+   "requires": [
+    "M33"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "قوارب 17",
+   "summary_ar": "مشوار على الماء قبل ما تجي دوريات خفر السواحل.",
+   "objectives_ar": [
+    "روح للقارب",
+    "خلّص المشوار على الماء",
+    "رجّع القارب"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S18",
+   "type": "side",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Rooftop Route 18",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Reach a sequence of rooftop viewpoints.",
+   "activity_type": "exploration",
+   "objectives": [
+    "Follow the tip",
+    "Find the place",
+    "Bring back proof"
+   ],
+   "reward": 12250,
+   "requires": [
+    "M33"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "استكشاف 18",
+   "summary_ar": "دوّر على مكان ما يعرفه إلا أهل المدينة.",
+   "objectives_ar": [
+    "اتبع المعلومة",
+    "لاقي المكان",
+    "رجّع الدليل"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S19",
+   "type": "side",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Courier Pressure 19",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Deliver a sensitive package while protecting its condition.",
+   "activity_type": "delivery",
+   "objectives": [
+    "Collect the package",
+    "Deliver it across the city",
+    "Get paid"
+   ],
+   "reward": 13500,
+   "requires": [
+    "M33"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "توصيل 19",
+   "summary_ar": "طرد لازم يوصل بدون أسئلة.",
+   "objectives_ar": [
+    "خذ الطرد",
+    "وصّله للطرف الثاني من المدينة",
+    "استلم فلوسك"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S20",
+   "type": "side",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Old Friends 20",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Ricky has a new problem, as usual.",
+   "activity_type": "character_story",
+   "objectives": [
+    "Meet Ricky",
+    "Sort out his problem",
+    "Collect what he owes you"
+   ],
+   "reward": 14750,
+   "requires": [
+    "M33"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "قصة جانبية 20",
+   "summary_ar": "ريكي عنده مشكلة جديدة، كالعادة.",
+   "objectives_ar": [
+    "قابل ريكي",
+    "حل مشكلته",
+    "خذ اللي عليه لك"
+   ],
+   "contact": "RICKY"
+  },
+  {
+   "id": "S21",
+   "type": "side",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Streetlight Run 21",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Win an underground city sprint race.",
+   "activity_type": "street_race",
+   "objectives": [
+    "Find the race organiser",
+    "Win the race",
+    "Collect your winnings"
+   ],
+   "reward": 3500,
+   "requires": [
+    "M33"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "سباق شوارع 21",
+   "summary_ar": "فز بسباق تحت الأرض في المدينة.",
+   "objectives_ar": [
+    "لاقي منظم السباق",
+    "فز بالسباق",
+    "استلم الفلوس"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S22",
+   "type": "side",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "A Small Favor 22",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Ricky has a new problem, as usual.",
+   "activity_type": "character_story",
+   "objectives": [
+    "Meet Ricky",
+    "Sort out his problem",
+    "Collect what he owes you"
+   ],
+   "reward": 4750,
+   "requires": [
+    "M33"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "قصة جانبية 22",
+   "summary_ar": "ريكي عنده مشكلة جديدة، كالعادة.",
+   "objectives_ar": [
+    "قابل ريكي",
+    "حل مشكلته",
+    "خذ اللي عليه لك"
+   ],
+   "contact": "RICKY"
+  },
+  {
+   "id": "S23",
+   "type": "side",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Parts Unknown 23",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Find rare parts for a custom vehicle build.",
+   "activity_type": "vehicle",
+   "objectives": [
+    "Find the car on the list",
+    "Take it without damage",
+    "Deliver it to the garage"
+   ],
+   "reward": 6000,
+   "requires": [
+    "M33"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "مهمة سيارات 23",
+   "summary_ar": "اسرق السيارة المطلوبة وسلّمها بدون خدش.",
+   "objectives_ar": [
+    "لاقي السيارة اللي في القائمة",
+    "خذها بدون ضرر",
+    "سلّمها للكراج"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S24",
+   "type": "side",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "After Hours 24",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Complete a late-night delivery route against the clock.",
+   "activity_type": "driving",
+   "objectives": [
+    "Pick up the client",
+    "Drive them across town in time",
+    "Drop them off"
+   ],
+   "reward": 7250,
+   "requires": [
+    "M33"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "مشوار 24",
+   "summary_ar": "وصّل الراكب في الوقت.",
+   "objectives_ar": [
+    "خذ الزبون",
+    "وصّله في الوقت",
+    "نزّله"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S25",
+   "type": "side",
+   "chapter": 3,
+   "chapter_title": "CHAPTER 03 — CORAL COAST",
+   "title": "Coastline Call 25",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Respond to a coastal emergency and bring everyone to safety.",
+   "activity_type": "rescue",
+   "objectives": [
+    "Answer the call",
+    "Reach the person in trouble",
+    "Get them to safety"
+   ],
+   "reward": 8500,
+   "requires": [
+    "M33"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 03 — ساحل المرجان",
+   "title_ar": "إنقاذ 25",
+   "summary_ar": "أحد يحتاج مساعدة قبل ما يفوت الأوان.",
+   "objectives_ar": [
+    "رد على الاتصال",
+    "وصّل للي في مشكلة",
+    "ودّه مكان آمن"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S26",
+   "type": "side",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Photo Finish 26",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Capture a set of landmark photographs before the deadline.",
+   "activity_type": "photography",
+   "objectives": [
+    "Meet the reporter",
+    "Get the photo",
+    "Deliver it"
+   ],
+   "reward": 9750,
+   "requires": [
+    "M49"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "تصوير 26",
+   "summary_ar": "صوّر اللي ما يبون أحد يصوره.",
+   "objectives_ar": [
+    "قابل الصحفي",
+    "التقط الصورة",
+    "سلّمها"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S27",
+   "type": "side",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Harbor Trial 27",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Complete a boat handling challenge through marked buoys.",
+   "activity_type": "boat",
+   "objectives": [
+    "Get to the boat",
+    "Complete the run on the water",
+    "Bring the boat back"
+   ],
+   "reward": 11000,
+   "requires": [
+    "M49"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "قوارب 27",
+   "summary_ar": "مشوار على الماء قبل ما تجي دوريات خفر السواحل.",
+   "objectives_ar": [
+    "روح للقارب",
+    "خلّص المشوار على الماء",
+    "رجّع القارب"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S28",
+   "type": "side",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Rooftop Route 28",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Reach a sequence of rooftop viewpoints.",
+   "activity_type": "exploration",
+   "objectives": [
+    "Follow the tip",
+    "Find the place",
+    "Bring back proof"
+   ],
+   "reward": 12250,
+   "requires": [
+    "M49"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "استكشاف 28",
+   "summary_ar": "دوّر على مكان ما يعرفه إلا أهل المدينة.",
+   "objectives_ar": [
+    "اتبع المعلومة",
+    "لاقي المكان",
+    "رجّع الدليل"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S29",
+   "type": "side",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Courier Pressure 29",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Deliver a sensitive package while protecting its condition.",
+   "activity_type": "delivery",
+   "objectives": [
+    "Collect the package",
+    "Deliver it across the city",
+    "Get paid"
+   ],
+   "reward": 13500,
+   "requires": [
+    "M49"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "توصيل 29",
+   "summary_ar": "طرد لازم يوصل بدون أسئلة.",
+   "objectives_ar": [
+    "خذ الطرد",
+    "وصّله للطرف الثاني من المدينة",
+    "استلم فلوسك"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S30",
+   "type": "side",
+   "chapter": 4,
+   "chapter_title": "CHAPTER 04 — BURN NOTICE",
+   "title": "Old Friends 30",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Ricky has a new problem, as usual.",
+   "activity_type": "character_story",
+   "objectives": [
+    "Meet Ricky",
+    "Sort out his problem",
+    "Collect what he owes you"
+   ],
+   "reward": 14750,
+   "requires": [
+    "M49"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 04 — الحرق",
+   "title_ar": "قصة جانبية 30",
+   "summary_ar": "ريكي عنده مشكلة جديدة، كالعادة.",
+   "objectives_ar": [
+    "قابل ريكي",
+    "حل مشكلته",
+    "خذ اللي عليه لك"
+   ],
+   "contact": "RICKY"
+  },
+  {
+   "id": "S31",
+   "type": "side",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Streetlight Run 31",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Win an underground city sprint race.",
+   "activity_type": "street_race",
+   "objectives": [
+    "Find the race organiser",
+    "Win the race",
+    "Collect your winnings"
+   ],
+   "reward": 3500,
+   "requires": [
+    "M64"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "سباق شوارع 31",
+   "summary_ar": "فز بسباق تحت الأرض في المدينة.",
+   "objectives_ar": [
+    "لاقي منظم السباق",
+    "فز بالسباق",
+    "استلم الفلوس"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S32",
+   "type": "side",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "A Small Favor 32",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ricky has a new problem, as usual.",
+   "activity_type": "character_story",
+   "objectives": [
+    "Meet Ricky",
+    "Sort out his problem",
+    "Collect what he owes you"
+   ],
+   "reward": 4750,
+   "requires": [
+    "M64"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "قصة جانبية 32",
+   "summary_ar": "ريكي عنده مشكلة جديدة، كالعادة.",
+   "objectives_ar": [
+    "قابل ريكي",
+    "حل مشكلته",
+    "خذ اللي عليه لك"
+   ],
+   "contact": "RICKY"
+  },
+  {
+   "id": "S33",
+   "type": "side",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Parts Unknown 33",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Find rare parts for a custom vehicle build.",
+   "activity_type": "vehicle",
+   "objectives": [
+    "Find the car on the list",
+    "Take it without damage",
+    "Deliver it to the garage"
+   ],
+   "reward": 6000,
+   "requires": [
+    "M64"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "مهمة سيارات 33",
+   "summary_ar": "اسرق السيارة المطلوبة وسلّمها بدون خدش.",
+   "objectives_ar": [
+    "لاقي السيارة اللي في القائمة",
+    "خذها بدون ضرر",
+    "سلّمها للكراج"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S34",
+   "type": "side",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "After Hours 34",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Complete a late-night delivery route against the clock.",
+   "activity_type": "driving",
+   "objectives": [
+    "Pick up the client",
+    "Drive them across town in time",
+    "Drop them off"
+   ],
+   "reward": 7250,
+   "requires": [
+    "M64"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "مشوار 34",
+   "summary_ar": "وصّل الراكب في الوقت.",
+   "objectives_ar": [
+    "خذ الزبون",
+    "وصّله في الوقت",
+    "نزّله"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S35",
+   "type": "side",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Coastline Call 35",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Respond to a coastal emergency and bring everyone to safety.",
+   "activity_type": "rescue",
+   "objectives": [
+    "Answer the call",
+    "Reach the person in trouble",
+    "Get them to safety"
+   ],
+   "reward": 8500,
+   "requires": [
+    "M64"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "إنقاذ 35",
+   "summary_ar": "أحد يحتاج مساعدة قبل ما يفوت الأوان.",
+   "objectives_ar": [
+    "رد على الاتصال",
+    "وصّل للي في مشكلة",
+    "ودّه مكان آمن"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S36",
+   "type": "side",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Photo Finish 36",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Capture a set of landmark photographs before the deadline.",
+   "activity_type": "photography",
+   "objectives": [
+    "Meet the reporter",
+    "Get the photo",
+    "Deliver it"
+   ],
+   "reward": 9750,
+   "requires": [
+    "M64"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "تصوير 36",
+   "summary_ar": "صوّر اللي ما يبون أحد يصوره.",
+   "objectives_ar": [
+    "قابل الصحفي",
+    "التقط الصورة",
+    "سلّمها"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S37",
+   "type": "side",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Harbor Trial 37",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Complete a boat handling challenge through marked buoys.",
+   "activity_type": "boat",
+   "objectives": [
+    "Get to the boat",
+    "Complete the run on the water",
+    "Bring the boat back"
+   ],
+   "reward": 11000,
+   "requires": [
+    "M64"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "قوارب 37",
+   "summary_ar": "مشوار على الماء قبل ما تجي دوريات خفر السواحل.",
+   "objectives_ar": [
+    "روح للقارب",
+    "خلّص المشوار على الماء",
+    "رجّع القارب"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S38",
+   "type": "side",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Rooftop Route 38",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Reach a sequence of rooftop viewpoints.",
+   "activity_type": "exploration",
+   "objectives": [
+    "Follow the tip",
+    "Find the place",
+    "Bring back proof"
+   ],
+   "reward": 12250,
+   "requires": [
+    "M64"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "استكشاف 38",
+   "summary_ar": "دوّر على مكان ما يعرفه إلا أهل المدينة.",
+   "objectives_ar": [
+    "اتبع المعلومة",
+    "لاقي المكان",
+    "رجّع الدليل"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S39",
+   "type": "side",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Courier Pressure 39",
+   "protagonist": "ETHAN",
+   "city": "فورت لودرديل",
+   "summary": "Deliver a sensitive package while protecting its condition.",
+   "activity_type": "delivery",
+   "objectives": [
+    "Collect the package",
+    "Deliver it across the city",
+    "Get paid"
+   ],
+   "reward": 13500,
+   "requires": [
+    "M64"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "توصيل 39",
+   "summary_ar": "طرد لازم يوصل بدون أسئلة.",
+   "objectives_ar": [
+    "خذ الطرد",
+    "وصّله للطرف الثاني من المدينة",
+    "استلم فلوسك"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S40",
+   "type": "side",
+   "chapter": 5,
+   "chapter_title": "CHAPTER 05 — NO CLEAN EXIT",
+   "title": "Old Friends 40",
+   "protagonist": "SOFIA",
+   "city": "فورت لودرديل",
+   "summary": "Ricky has a new problem, as usual.",
+   "activity_type": "character_story",
+   "objectives": [
+    "Meet Ricky",
+    "Sort out his problem",
+    "Collect what he owes you"
+   ],
+   "reward": 14750,
+   "requires": [
+    "M64"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 05 — ما في مخرج نظيف",
+   "title_ar": "قصة جانبية 40",
+   "summary_ar": "ريكي عنده مشكلة جديدة، كالعادة.",
+   "objectives_ar": [
+    "قابل ريكي",
+    "حل مشكلته",
+    "خذ اللي عليه لك"
+   ],
+   "contact": "RICKY"
+  },
+  {
+   "id": "S41",
+   "type": "side",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Streetlight Run 41",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Win an underground city sprint race.",
+   "activity_type": "street_race",
+   "objectives": [
+    "Find the race organiser",
+    "Win the race",
+    "Collect your winnings"
+   ],
+   "reward": 3500,
+   "requires": [
+    "M79"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "سباق شوارع 41",
+   "summary_ar": "فز بسباق تحت الأرض في المدينة.",
+   "objectives_ar": [
+    "لاقي منظم السباق",
+    "فز بالسباق",
+    "استلم الفلوس"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S42",
+   "type": "side",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "A Small Favor 42",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Ricky has a new problem, as usual.",
+   "activity_type": "character_story",
+   "objectives": [
+    "Meet Ricky",
+    "Sort out his problem",
+    "Collect what he owes you"
+   ],
+   "reward": 4750,
+   "requires": [
+    "M79"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "قصة جانبية 42",
+   "summary_ar": "ريكي عنده مشكلة جديدة، كالعادة.",
+   "objectives_ar": [
+    "قابل ريكي",
+    "حل مشكلته",
+    "خذ اللي عليه لك"
+   ],
+   "contact": "RICKY"
+  },
+  {
+   "id": "S43",
+   "type": "side",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Parts Unknown 43",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Find rare parts for a custom vehicle build.",
+   "activity_type": "vehicle",
+   "objectives": [
+    "Find the car on the list",
+    "Take it without damage",
+    "Deliver it to the garage"
+   ],
+   "reward": 6000,
+   "requires": [
+    "M79"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "مهمة سيارات 43",
+   "summary_ar": "اسرق السيارة المطلوبة وسلّمها بدون خدش.",
+   "objectives_ar": [
+    "لاقي السيارة اللي في القائمة",
+    "خذها بدون ضرر",
+    "سلّمها للكراج"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S44",
+   "type": "side",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "After Hours 44",
+   "protagonist": "SOFIA",
+   "city": "ميامي",
+   "summary": "Complete a late-night delivery route against the clock.",
+   "activity_type": "driving",
+   "objectives": [
+    "Pick up the client",
+    "Drive them across town in time",
+    "Drop them off"
+   ],
+   "reward": 7250,
+   "requires": [
+    "M79"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "مشوار 44",
+   "summary_ar": "وصّل الراكب في الوقت.",
+   "objectives_ar": [
+    "خذ الزبون",
+    "وصّله في الوقت",
+    "نزّله"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S45",
+   "type": "side",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Coastline Call 45",
+   "protagonist": "ETHAN",
+   "city": "ميامي",
+   "summary": "Respond to a coastal emergency and bring everyone to safety.",
+   "activity_type": "rescue",
+   "objectives": [
+    "Answer the call",
+    "Reach the person in trouble",
+    "Get them to safety"
+   ],
+   "reward": 8500,
+   "requires": [
+    "M79"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "إنقاذ 45",
+   "summary_ar": "أحد يحتاج مساعدة قبل ما يفوت الأوان.",
+   "objectives_ar": [
+    "رد على الاتصال",
+    "وصّل للي في مشكلة",
+    "ودّه مكان آمن"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S46",
+   "type": "side",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Photo Finish 46",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Capture a set of landmark photographs before the deadline.",
+   "activity_type": "photography",
+   "objectives": [
+    "Meet the reporter",
+    "Get the photo",
+    "Deliver it"
+   ],
+   "reward": 9750,
+   "requires": [
+    "M79"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "تصوير 46",
+   "summary_ar": "صوّر اللي ما يبون أحد يصوره.",
+   "objectives_ar": [
+    "قابل الصحفي",
+    "التقط الصورة",
+    "سلّمها"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S47",
+   "type": "side",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Harbor Trial 47",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Complete a boat handling challenge through marked buoys.",
+   "activity_type": "boat",
+   "objectives": [
+    "Get to the boat",
+    "Complete the run on the water",
+    "Bring the boat back"
+   ],
+   "reward": 11000,
+   "requires": [
+    "M79"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "قوارب 47",
+   "summary_ar": "مشوار على الماء قبل ما تجي دوريات خفر السواحل.",
+   "objectives_ar": [
+    "روح للقارب",
+    "خلّص المشوار على الماء",
+    "رجّع القارب"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S48",
+   "type": "side",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Rooftop Route 48",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Reach a sequence of rooftop viewpoints.",
+   "activity_type": "exploration",
+   "objectives": [
+    "Follow the tip",
+    "Find the place",
+    "Bring back proof"
+   ],
+   "reward": 12250,
+   "requires": [
+    "M79"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "استكشاف 48",
+   "summary_ar": "دوّر على مكان ما يعرفه إلا أهل المدينة.",
+   "objectives_ar": [
+    "اتبع المعلومة",
+    "لاقي المكان",
+    "رجّع الدليل"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S49",
+   "type": "side",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Courier Pressure 49",
+   "protagonist": "ETHAN",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Deliver a sensitive package while protecting its condition.",
+   "activity_type": "delivery",
+   "objectives": [
+    "Collect the package",
+    "Deliver it across the city",
+    "Get paid"
+   ],
+   "reward": 13500,
+   "requires": [
+    "M79"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "توصيل 49",
+   "summary_ar": "طرد لازم يوصل بدون أسئلة.",
+   "objectives_ar": [
+    "خذ الطرد",
+    "وصّله للطرف الثاني من المدينة",
+    "استلم فلوسك"
+   ],
+   "contact": ""
+  },
+  {
+   "id": "S50",
+   "type": "side",
+   "chapter": 6,
+   "chapter_title": "CHAPTER 06 — NEON LEGACY",
+   "title": "Old Friends 50",
+   "protagonist": "SOFIA",
+   "city": "ميامي / فورت لودرديل",
+   "summary": "Ricky has a new problem, as usual.",
+   "activity_type": "character_story",
+   "objectives": [
+    "Meet Ricky",
+    "Sort out his problem",
+    "Collect what he owes you"
+   ],
+   "reward": 14750,
+   "requires": [
+    "M79"
+   ],
+   "unlock": "Optional activity and bonus rewards",
+   "repeatable": false,
+   "chapter_title_ar": "الفصل 06 — إرث النيون",
+   "title_ar": "قصة جانبية 50",
+   "summary_ar": "ريكي عنده مشكلة جديدة، كالعادة.",
+   "objectives_ar": [
+    "قابل ريكي",
+    "حل مشكلته",
+    "خذ اللي عليه لك"
+   ],
+   "contact": "RICKY"
+  }
+ ],
+ "ending_system": {
+  "ending_count": 4,
+  "selection": "Player decisions and hidden route flags determine the finale.",
+  "endings": [
+   {
+    "id": "E01",
+    "title": "THE CITY'S CROWN",
+    "title_ar": "تاج المدينة",
+    "route": "POWER",
+    "description": "The crew takes Vale's accounts and Max's network and becomes the power on the waterfront.",
+    "description_ar": "الفريق ياخذ حسابات فيل وشبكة ماكس ويصير هو القوة على الواجهة البحرية.",
+    "requirements": [
+     "Choose the money at the crossroads"
+    ],
+    "epilogue": "Every district in Miami knows their names now, and every one of them is watching."
+   },
+   {
+    "id": "E02",
+    "title": "CLEAN BREAK",
+    "title_ar": "بداية نظيفة",
+    "route": "REDEMPTION",
+    "description": "Kane gets the tapes and the ledger. Max is convicted, Ricky is cleared, and the crew walks away.",
+    "description_ar": "كين ياخذ الأشرطة والدفتر. ماكس ينحكم، وريكي يبرأ، والفريق يمشي.",
+    "requirements": [
+     "Give Kane the evidence"
+    ],
+    "epilogue": "Ethan and Sofia start over in a town with no skyline and no bridges."
+   },
+   {
+    "id": "E03",
+    "title": "NO ONE LEFT BEHIND",
+    "title_ar": "محد ينترك ورا",
+    "route": "LOYALTY",
+    "description": "The crew disappears together with just enough money, leaving Max's story half told.",
+    "description_ar": "الفريق يختفي مع بعض ومعهم فلوس تكفي بس، ويخلون قصة ماكس ناقصة.",
+    "requirements": [
+     "Keep the whole crew alive and together"
+    ],
+    "epilogue": "Four people on a boat heading south, and nobody looking back."
+   },
+   {
+    "id": "E04",
+    "title": "NEON ASHES",
+    "title_ar": "رماد النيون",
+    "route": "SACRIFICE",
+    "description": "Ethan takes the blame for Coral Coast so the others go free.",
+    "description_ar": "إيثان يشيل ذنب كورال كوست كله عشان الباقين يطلعون أحرار.",
+    "requirements": [
+     "Choose to give yourself up"
+    ],
+    "epilogue": "Sofia visits every Sunday. She always brings coffee and the news from the hut."
+   }
+  ]
+ },
+ "characters": {
+  "ETHAN": {
+   "name": "Ethan Cole",
+   "name_ar": "إيثان كول"
+  },
+  "SOFIA": {
+   "name": "Sofia Reyes",
+   "name_ar": "صوفيا رييس"
+  },
+  "RICKY": {
+   "name": "Ricky Dade",
+   "name_ar": "ريكي ديد",
+   "model": "characters/ricky.glb"
+  },
+  "NUWAIR": {
+   "name": "Nuwair Haddad",
+   "name_ar": "نوير حداد",
+   "model": "characters/nuwair.glb"
+  },
+  "KANE": {
+   "name": "Lt. Marlon Kane",
+   "name_ar": "الملازم مارلون كين"
+  },
+  "VALE": {
+   "name": "Augustin Vale",
+   "name_ar": "أوغستين فيل"
+  },
+  "MAX": {
+   "name": "Officer Max Rourke",
+   "name_ar": "الضابط ماكس رورك"
+  },
+  "JIM": {
+   "name": "Jim Calloway",
+   "name_ar": "جيم كالواي"
+  }
+ }
+}

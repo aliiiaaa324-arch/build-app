@@ -1,0 +1,38 @@
+name: Build web-edition IPA (unsigned)
+
+on:
+  push:
+    branches: [ 'claude/**', 'main' ]
+    paths: [ 'web/**', 'ios-web/**', 'project-web.yml', '.github/workflows/web-ipa.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-ipa
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          set -o pipefail
+          brew install xcodegen
+          xcodegen generate --spec project-web.yml
+          xcodebuild -project NeonLegacyWeb.xcodeproj -scheme NeonLegacy -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | grep -E "error:|BUILD" || true
+          test -d dd/Build/Products/Release-iphoneos/NeonLegacy.app
+          mkdir -p Payload out && cp -R dd/Build/Products/Release-iphoneos/NeonLegacy.app Payload/
+          zip -qry out/NeonLegacy-web.ipa Payload && ls -lh out/NeonLegacy-web.ipa
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "web-${{ github.run_number }}" out/NeonLegacy-web.ipa --title "NEON LEGACY web edition ${{ github.run_number }}" \
+            --notes "Unsigned IPA of the Three.js edition (WKWebView shell). TestFlight builds are uploaded by the TestFlight workflow." --target "${{ github.sha }}"

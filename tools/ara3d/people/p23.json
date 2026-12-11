@@ -1,0 +1,36 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p23",
+  "seed": 70174589,
+  "gender": 1.0,
+  "ageYears": 19,
+  "weight": 0.49,
+  "muscle": 0.35,
+  "height": 0.44,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.22,
+  "asian": 0.15,
+  "caucasian": 0.65,
+  "eyes": "bluegreen",
+  "hair": "short02",
+  "facialHair": "stubble",
+  "outfit": "none",
+  "top": "singlet",
+  "bottom": "resort_shorts",
+  "shoes": "sandals",
+  "carry": "phone",
+  "accessories": [
+   "watch",
+   "aviators"
+  ],
+  "hairTint": "#8a6a48",
+  "hairColor": "#8a6a48",
+  "beardColor": "#8a6a48"
+ }
+}

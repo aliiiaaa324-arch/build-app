@@ -1,0 +1,628 @@
+#include <functional>
+#include "rigged.h"
+#include "../../third_party/json.hpp"
+#include <algorithm>
+#include <cctype>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <map>
+#include <set>
+
+namespace nl {
+using json = nlohmann::json;
+
+static std::string lower(std::string s) { for (auto& c : s) c = char(std::tolower((unsigned char)c)); return s; }
+
+/// facial hair cards: the exported 64 px strand texture reads as a solid felt blob up close. This one has hundreds of
+/// fine strands (roots along the bottom edge, tips toward the top as in the original), each tapering to a soft point,
+/// of mixed length and shade, with gaps between them so skin shows through as in a real moustache or beard
+static Texture* facialHairTexture() {
+    static Texture* t = nullptr;
+    if (t) return t;
+    const int N = 256;
+    std::vector<float> cov(size_t(N) * N, 0.0f), shade(size_t(N) * N, 0.0f);
+    uint32_t st = 0x9e3779b9u;
+    auto rnd = [&]() { st ^= st << 13; st ^= st >> 17; st ^= st << 5; return float(st & 0xffffff) / float(0x1000000); };
+    for (int k = 0; k < 300; k++) {
+        float x0 = rnd() * N, len = N * (0.3f + 0.7f * rnd()), w = 0.6f + 0.6f * rnd();
+        float lean = (rnd() - 0.5f) * 0.35f, curl = (rnd() - 0.5f) * 0.0009f;
+        float tone = 0.72f + 0.28f * rnd() + (rnd() < 0.1f ? 0.3f : 0.0f);   // the hair's own brown, the odd lighter hair
+        for (int y = N - 1; y > N - 1 - int(len); y--) {
+            float s = float(N - 1 - y) / len;                       // 0 root .. 1 tip
+            float cx = x0 + lean * (N - 1 - y) + curl * float((N - 1 - y) * (N - 1 - y));
+            float hw = w * (1.0f - 0.85f * s * s);                  // tapers to a point
+            float a = 0.9f - 0.6f * s * s;                     // tips thin out
+            for (int x = int(std::floor(cx - hw - 1)); x <= int(std::ceil(cx + hw + 1)); x++) {
+                int xx = ((x % N) + N) % N;
+                float d = std::fabs(float(x) + 0.5f - cx);
+                float c = std::clamp(hw + 0.5f - d, 0.0f, 1.0f) * a;
+                size_t i = size_t(y) * N + xx;
+                if (c > cov[i]) { cov[i] = c; shade[i] = tone * (0.85f + 0.15f * (1.0f - s)); }
+            }
+        }
+    }
+    std::vector<uint8_t> px(size_t(N) * N * 4);
+    for (size_t i = 0; i < cov.size(); i++) {
+        uint8_t g = uint8_t(std::clamp(shade[i], 0.0f, 1.0f) * 255.0f);
+        px[i * 4] = px[i * 4 + 1] = px[i * 4 + 2] = cov[i] > 0 ? g : 160;
+        px[i * 4 + 3] = uint8_t(std::clamp(cov[i], 0.0f, 1.0f) * 255.0f);
+    }
+    t = TextureCache::fromPixels("#facial_hair_strands", N, N, px.data(), true);
+    return t;
+}
+/// pulls facial hair card vertices toward the nearest skin vertex (within 3 cm) to ~15% of their height and gives
+/// them the skin's normal, so a moustache lies on the lip and shades with the face instead of standing off like felt
+static int layHair(std::vector<Vertex>& verts, const std::vector<uint32_t>& hairV, const std::vector<vec3>& skinP,
+                   const std::vector<vec3>& skinN) {
+    vec3 lo(1e9f), hi(-1e9f);
+    for (uint32_t h : hairV) { lo = min(lo, verts[h].p); hi = max(hi, verts[h].p); }
+    lo = lo - vec3(0.04f); hi = hi + vec3(0.04f);
+    std::vector<uint32_t> near;
+    for (uint32_t k = 0; k < skinP.size(); k++) {
+        vec3 q = skinP[k];
+        if (q.x > lo.x && q.y > lo.y && q.z > lo.z && q.x < hi.x && q.y < hi.y && q.z < hi.z) near.push_back(k);
+    }
+    int moved = 0;
+    for (uint32_t h : hairV) {
+        float best = 1e9f; uint32_t bk = 0;
+        for (uint32_t k : near) { vec3 d = skinP[k] - verts[h].p; float dd = dot(d, d); if (dd < best) { best = dd; bk = k; } }
+        if (best > 0.03f * 0.03f || near.empty()) continue;
+        vec3 sn = skinN[bk];
+        float out = dot(verts[h].p - skinP[bk], sn);
+        if (out > 0.0f) verts[h].p = verts[h].p - sn * (out * 0.85f);
+        verts[h].n = sn;
+        moved++;
+    }
+    return moved;
+}
+
+void RigModel::layFacialHairOn(const RigModel& body) {
+    if (laidOn == &body || hairVerts.empty() || body.skinP.empty()) return;
+    laidOn = &body;
+    std::vector<Vertex> v = hairVerts;
+    int moved = layHair(v, facialV, body.skinP, body.skinN);
+    if (moved) { mesh.upload(v, hairIdx); std::fprintf(stderr, "grafted facial hair laid on the skin (%d vertices)\n", moved); }
+}
+
+static std::string boneName(std::string s) {
+    size_t c = s.rfind(':');
+    return c == std::string::npos ? s : s.substr(c + 1);   // "mixamorig:Hips" -> "Hips"
+}
+
+// rotation part of a matrix (columns may carry scale) as a quaternion
+static quat matToQuat(const mat4& m, vec3 sc) {
+    float r[3][3];
+    for (int c = 0; c < 3; c++) {
+        float s = c == 0 ? sc.x : (c == 1 ? sc.y : sc.z);
+        for (int rr = 0; rr < 3; rr++) r[rr][c] = m(rr, c) / (s > 1e-8f ? s : 1.0f);
+    }
+    quat q;
+    float tr = r[0][0] + r[1][1] + r[2][2];
+    if (tr > 0) {
+        float s = std::sqrt(tr + 1.0f) * 2.0f;
+        q.w = 0.25f * s; q.x = (r[2][1] - r[1][2]) / s; q.y = (r[0][2] - r[2][0]) / s; q.z = (r[1][0] - r[0][1]) / s;
+    } else if (r[0][0] > r[1][1] && r[0][0] > r[2][2]) {
+        float s = std::sqrt(1.0f + r[0][0] - r[1][1] - r[2][2]) * 2.0f;
+        q.w = (r[2][1] - r[1][2]) / s; q.x = 0.25f * s; q.y = (r[0][1] + r[1][0]) / s; q.z = (r[0][2] + r[2][0]) / s;
+    } else if (r[1][1] > r[2][2]) {
+        float s = std::sqrt(1.0f + r[1][1] - r[0][0] - r[2][2]) * 2.0f;
+        q.w = (r[0][2] - r[2][0]) / s; q.x = (r[0][1] + r[1][0]) / s; q.y = 0.25f * s; q.z = (r[1][2] + r[2][1]) / s;
+    } else {
+        float s = std::sqrt(1.0f + r[2][2] - r[0][0] - r[1][1]) * 2.0f;
+        q.w = (r[1][0] - r[0][1]) / s; q.x = (r[0][2] + r[2][0]) / s; q.y = (r[1][2] + r[2][1]) / s; q.z = 0.25f * s;
+    }
+    float l = std::sqrt(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w);
+    q.x /= l; q.y /= l; q.z /= l; q.w /= l;
+    return q;
+}
+
+static quat qnorm(quat q) {
+    float l = std::sqrt(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w);
+    if (l < 1e-12f) return quat();
+    q.x /= l; q.y /= l; q.z /= l; q.w /= l;
+    return q;
+}
+
+RigModel* RigModel::get(const std::string& rel) {
+    static std::map<std::string, std::unique_ptr<RigModel>> cache;
+    auto it = cache.find(rel);
+    if (it != cache.end()) return it->second && it->second->ok ? it->second.get() : nullptr;
+    auto m = std::make_unique<RigModel>();
+    bool ok = m->load(rel);
+    if (ok && m->clips.empty()) {
+        // borrow the clips of a model with the same rig (bones matched by name)
+        if (RigModel* src = get("characters/police_officer.glb")) {
+            m->clips = src->clips;
+            m->resolveClips();
+            std::fprintf(stderr, "rig %s: borrowed %zu clips\n", rel.c_str(), m->clips.size());
+        }
+    }
+    RigModel* p = ok ? m.get() : nullptr;
+    cache[rel] = std::move(m);
+    return p;
+}
+
+int RigModel::clip(const char* name) const {
+    for (size_t i = 0; i < clips.size(); i++) if (lower(clips[i].name) == lower(name)) return int(i);
+    return -1;
+}
+
+void RigModel::resolveClips() {
+    channelNode.assign(clips.size(), {});
+    std::map<std::string, int> byName;
+    for (size_t i = 0; i < nodes.size(); i++) byName[boneName(nodes[i].name)] = int(i);
+    for (size_t c = 0; c < clips.size(); c++)
+        for (auto& ch : clips[c].channels) {
+            auto it = byName.find(boneName(ch.node));
+            channelNode[c].push_back(it == byName.end() ? -1 : it->second);
+        }
+}
+
+bool RigModel::load(const std::string& rel) {
+    std::vector<uint8_t> f;
+    if (!Assets::read(rel, f) || f.size() < 20 || std::memcmp(f.data(), "glTF", 4) != 0) {
+        std::fprintf(stderr, "rig: missing or invalid %s\n", rel.c_str());
+        return false;
+    }
+    uint32_t jlen; std::memcpy(&jlen, &f[12], 4);
+    json J = json::parse(f.begin() + 20, f.begin() + 20 + jlen, nullptr, false);
+    if (J.is_discarded()) return false;
+    size_t binOff = 20 + jlen + 8;
+    if (binOff > f.size()) return false;
+    const uint8_t* bin = f.data() + binOff;
+    size_t binLen = f.size() - binOff;
+    auto accessor = [&](int ai, int& count, int& comps, int& ctype, int& stride, bool& norm) -> const uint8_t* {
+        const json& a = J["accessors"][ai];
+        count = a["count"]; ctype = a["componentType"]; norm = a.value("normalized", false);
+        std::string t = a["type"];
+        comps = t == "SCALAR" ? 1 : t == "VEC2" ? 2 : t == "VEC3" ? 3 : t == "VEC4" ? 4 : 16;
+        const json& v = J["bufferViews"][int(a["bufferView"])];
+        int csz = (ctype == 5126 || ctype == 5125) ? 4 : (ctype == 5123 || ctype == 5122) ? 2 : 1;
+        stride = v.value("byteStride", 0); if (!stride) stride = csz * comps;
+        size_t off = size_t(v.value("byteOffset", 0)) + size_t(a.value("byteOffset", 0));
+        if (off + size_t(stride) * size_t(std::max(count - 1, 0)) + size_t(csz * comps) > binLen) { count = 0; return bin; }
+        return bin + off;
+    };
+    auto readF = [](const uint8_t* p, int ctype, bool norm, int i) -> float {
+        switch (ctype) {
+            case 5126: { float v; std::memcpy(&v, p + i * 4, 4); return v; }
+            case 5125: { uint32_t v; std::memcpy(&v, p + i * 4, 4); return float(v); }
+            case 5123: { uint16_t v; std::memcpy(&v, p + i * 2, 2); return norm ? v / 65535.0f : v; }
+            case 5121: return norm ? p[i] / 255.0f : p[i];
+            case 5122: { int16_t v; std::memcpy(&v, p + i * 2, 2); return norm ? std::max(-1.0f, v / 32767.0f) : v; }
+            case 5120: return norm ? std::max(-1.0f, int8_t(p[i]) / 127.0f) : int8_t(p[i]);
+        }
+        return 0;
+    };
+    auto readU = [](const uint8_t* p, int ctype, int i) -> uint32_t {
+        switch (ctype) {
+            case 5125: { uint32_t v; std::memcpy(&v, p + i * 4, 4); return v; }
+            case 5123: { uint16_t v; std::memcpy(&v, p + i * 2, 2); return v; }
+            case 5121: return p[i];
+        }
+        return 0;
+    };
+    // ---- nodes
+    const json& JN = J["nodes"];
+    nodes.resize(JN.size());
+    for (size_t i = 0; i < JN.size(); i++) {
+        const json& n = JN[i];
+        RigNode& r = nodes[i];
+        r.name = n.value("name", "");
+        if (n.contains("matrix")) {
+            mat4 m;
+            for (int k = 0; k < 16; k++) m.m[k] = n["matrix"][k].get<float>();
+            r.t = vec3(m(0, 3), m(1, 3), m(2, 3));
+            r.s = vec3(length(vec3(m(0, 0), m(1, 0), m(2, 0))), length(vec3(m(0, 1), m(1, 1), m(2, 1))), length(vec3(m(0, 2), m(1, 2), m(2, 2))));
+            r.r = matToQuat(m, r.s);
+        } else {
+            if (n.contains("translation")) r.t = vec3(n["translation"][0], n["translation"][1], n["translation"][2]);
+            if (n.contains("rotation")) { r.r.x = n["rotation"][0]; r.r.y = n["rotation"][1]; r.r.z = n["rotation"][2]; r.r.w = n["rotation"][3]; }
+            if (n.contains("scale")) r.s = vec3(n["scale"][0], n["scale"][1], n["scale"][2]);
+        }
+        if (n.contains("children")) for (int c : n["children"]) if (c >= 0 && size_t(c) < JN.size()) nodes[size_t(c)].parent = int(i);
+        if (boneName(r.name) == "Hips" && hips < 0) hips = int(i);
+    }
+    // parents before children
+    {
+        std::vector<int> depth(nodes.size(), 0);
+        for (size_t i = 0; i < nodes.size(); i++) { int d = 0; for (int p = nodes[i].parent; p >= 0 && d < 256; p = nodes[size_t(p)].parent) d++; depth[i] = d; }
+        order.resize(nodes.size());
+        for (size_t i = 0; i < nodes.size(); i++) order[i] = int(i);
+        std::stable_sort(order.begin(), order.end(), [&](int a, int b) { return depth[size_t(a)] < depth[size_t(b)]; });
+    }
+    // ---- the skinned mesh node
+    int meshNode = -1;
+    for (size_t i = 0; i < JN.size(); i++) if (JN[i].contains("mesh") && JN[i].contains("skin")) { meshNode = int(i); break; }
+    if (meshNode < 0) { std::fprintf(stderr, "rig %s: no skinned mesh\n", rel.c_str()); return false; }
+    const json& skinJ = J["skins"][int(JN[size_t(meshNode)]["skin"])];
+    std::vector<int> skinJoints;
+    for (int j : skinJ["joints"]) skinJoints.push_back(j);
+    std::vector<mat4> ibm(skinJoints.size());
+    if (skinJ.contains("inverseBindMatrices")) {
+        int cnt, comps, ct, st; bool no;
+        const uint8_t* P = accessor(skinJ["inverseBindMatrices"], cnt, comps, ct, st, no);
+        for (int i = 0; i < cnt && size_t(i) < ibm.size(); i++)
+            for (int k = 0; k < 16; k++) ibm[size_t(i)].m[k] = readF(P + size_t(i) * st, ct, no, k);
+    }
+    // body bones kept; every other joint folds into its nearest kept ancestor
+    static const std::set<std::string> keep = {"Hips", "Spine", "Spine1", "Spine2", "Neck", "Head", "Jaw", "LeftEye", "RightEye",
+        "LeftShoulder", "LeftArm", "LeftForeArm", "LeftHand", "RightShoulder", "RightArm", "RightForeArm", "RightHand",
+        "LeftUpLeg", "LeftLeg", "LeftFoot", "RightUpLeg", "RightLeg", "RightFoot",
+        // a grip: the four fingers share the middle finger's knuckle and middle joints, the thumb has two
+        "LeftHandMiddle1", "LeftHandMiddle2", "LeftHandThumb1", "LeftHandThumb2",
+        "RightHandMiddle1", "RightHandMiddle2", "RightHandThumb1", "RightHandThumb2"};
+    // fingers fold onto the kept finger joints at the same depth (index/ring/pinky ride the middle finger)
+    auto fingerAlias = [](const std::string& n) -> std::string {
+        for (const char* side : {"LeftHand", "RightHand"}) {
+            std::string s = side;
+            if (n.compare(0, s.size(), s) != 0) continue;
+            std::string rest = n.substr(s.size());
+            for (const char* f : {"Index", "Middle", "Ring", "Pinky"})
+                if (rest.compare(0, std::strlen(f), f) == 0 && rest.size() > std::strlen(f)) {
+                    int k = rest[std::strlen(f)] - '0';
+                    return s + "Middle" + std::to_string(std::min(std::max(k, 1), 2));
+                }
+            if (rest.compare(0, 5, "Thumb") == 0 && rest.size() > 5) return s + "Thumb" + std::to_string(std::min(std::max(rest[5] - '0', 1), 2));
+        }
+        return "";
+    };
+    std::map<int, int> keptOfNode;   // node -> kept index
+    for (size_t j = 0; j < skinJoints.size() && joints.size() < 32; j++)
+        if (keep.count(boneName(nodes[size_t(skinJoints[j])].name))) {
+            keptOfNode[skinJoints[j]] = int(joints.size());
+            joints.push_back(skinJoints[j]);
+            invBind.push_back(ibm[j]);
+        }
+    if (joints.empty()) { std::fprintf(stderr, "rig %s: no body bones\n", rel.c_str()); return false; }
+    std::vector<int> jointMap(skinJoints.size(), 0);
+    for (size_t j = 0; j < skinJoints.size(); j++) {
+        int n = skinJoints[j];
+        std::string al = fingerAlias(boneName(nodes[size_t(n)].name));
+        if (!al.empty() && !keptOfNode.count(n)) {
+            int found = -1;
+            for (auto& [kn, ki] : keptOfNode) if (boneName(nodes[size_t(kn)].name) == al) { found = ki; break; }
+            if (found >= 0) { jointMap[j] = found; continue; }
+        }
+        while (n >= 0 && !keptOfNode.count(n)) n = nodes[size_t(n)].parent;
+        jointMap[j] = n >= 0 ? keptOfNode[n] : 0;
+    }
+    // ---- materials
+    auto tex = [&](int ti, bool srgb, int channel) -> Texture* {
+        if (ti < 0 || !J.contains("textures")) return nullptr;
+        int img = J["textures"][ti].value("source", -1);
+        if (img < 0) return nullptr;
+        const json& im = J["images"][img];
+        if (!im.contains("bufferView")) return nullptr;
+        const json& v = J["bufferViews"][int(im["bufferView"])];
+        size_t off = v.value("byteOffset", 0), len = v.value("byteLength", 0);
+        if (off + len > binLen) return nullptr;
+        char key[64]; std::snprintf(key, sizeof(key), "#%d%c%d", img, srgb ? 's' : 'l', channel);
+        return TextureCache::fromMemory(rel + key, bin + off, len, srgb, channel);
+    };
+    std::vector<bool> skipMat;
+    if (J.contains("materials"))
+        for (const json& m : J["materials"]) {
+            Material mt;
+            std::string nm = lower(m.value("name", ""));
+            const json pbr = m.value("pbrMetallicRoughness", json::object());
+            vec4 base(1, 1, 1, 1);
+            if (pbr.contains("baseColorFactor")) base = vec4(pbr["baseColorFactor"][0], pbr["baseColorFactor"][1], pbr["baseColorFactor"][2], pbr["baseColorFactor"][3]);
+            mt.tint = vec3(base.x, base.y, base.z);
+            if (pbr.contains("baseColorTexture")) mt.albedo = tex(pbr["baseColorTexture"]["index"], true, -1);
+            mt.roughness = pbr.value("roughnessFactor", 1.0f);
+            mt.metallic = pbr.value("metallicFactor", 0.0f);
+            if (pbr.contains("metallicRoughnessTexture")) mt.rough = tex(pbr["metallicRoughnessTexture"]["index"], false, 1);
+            if (m.contains("normalTexture")) mt.normal = tex(m["normalTexture"]["index"], false, -1);
+            std::string am = m.value("alphaMode", "OPAQUE");
+            mt.twoSided = m.value("doubleSided", false);
+            bool hairy = nm.find("eyebrow") != std::string::npos || nm.find("eyelash") != std::string::npos || nm.find("hair") != std::string::npos ||
+                         nm.find("beard") != std::string::npos || nm.find("buzz") != std::string::npos || nm.find("stubble") != std::string::npos;
+            bool skip = false;
+            // Ethan's skin texture already carries a painted moustache (fine hairs, soft edges); the exported
+            // moustache cards on top read as a dark felt block, so they are left out
+            if (nm == "beard" && rel == "characters/ethan_suit.glb") skip = true;
+            if (nm == "skin" || nm.rfind("skin", 0) == 0 && nm.find("detail") == std::string::npos) {
+                mt.shading = Shading::Skin; mt.specular = 0.36f; mt.roughness = std::clamp(mt.roughness, 0.47f, 0.58f);   // dry skin: soft sheen, no wet gloss
+            } else if (nm.find("detail") != std::string::npos) {
+                skip = true;    // soft blended skin overlay (freckles / make-up decal): needs blending we don't have for opaque meshes
+            } else if (nm.find("eyes") != std::string::npos) {
+                mt.roughness = 0.08f; mt.specular = 0.6f; mt.castShadow = false;
+            } else if (hairy) {
+                if (nm.find("beard") != std::string::npos || nm.find("moustache") != std::string::npos || nm.find("mustache") != std::string::npos)
+                {
+                    mt.albedo = facialHairTexture(); mt.roughness = 0.6f;
+                    // the exported factor was tuned for a light felt texture: lift it to the brown of real hair in sun
+                    float mx = std::max(mt.tint.x, std::max(mt.tint.y, mt.tint.z));
+                    if (mx > 1e-4f) mt.tint = mt.tint * (0.21f / mx);
+                }
+                mt.alphaTest = true; mt.softEdge = true; mt.twoSided = true; mt.roughness = std::min(mt.roughness, 0.55f); mt.specular = 0.4f;
+                if (nm.find("eyebrow") != std::string::npos || nm.find("eyelash") != std::string::npos) mt.castShadow = false;
+            } else if (nm.find("lens") != std::string::npos || (am == "BLEND" && !mt.albedo)) {
+                mt.opacity = std::clamp(base.w, 0.25f, 0.9f); mt.roughness = 0.05f; mt.specular = 1.0f; mt.twoSided = true;
+            } else if (am == "MASK" || am == "BLEND") {
+                mt.alphaTest = true; mt.twoSided = true;
+            } else if (nm.find("teeth") != std::string::npos || nm.find("tongue") != std::string::npos || nm.find("mouth") != std::string::npos) {
+                mt.castShadow = false; mt.specular = 0.4f;
+            } else if (mt.metallic < 0.5f) {
+                mt.shading = Shading::Cloth; mt.specular = 0.35f;
+            }
+            mats.push_back(mt);
+            matNames.push_back(nm);
+            skipMat.push_back(skip);
+        }
+    if (mats.empty()) { mats.push_back(Material()); matNames.push_back(""); skipMat.push_back(false); }
+    // ---- geometry (primitives may share one vertex buffer)
+    std::vector<Vertex> verts;
+    std::vector<vec4> vb, vw;
+    std::vector<uint32_t> idx;
+    std::map<int, uint32_t> baseOf;   // POSITION accessor -> first vertex
+    {
+        const json& me = J["meshes"][int(JN[size_t(meshNode)]["mesh"])];
+        if (me.contains("extras") && me["extras"].contains("targetNames"))
+            for (const json& tn : me["extras"]["targetNames"]) morphNames.push_back(tn.get<std::string>());
+        // only the story's people talk on screen: crowd files skip their blend shapes (megabytes each on a phone)
+        if (rel.rfind("characters/ara/", 0) == 0) morphNames.clear();
+        morphs.resize(morphNames.size());
+    }
+    // a morph target's positions: dense (bufferView) or sparse (indices + values), visited as (vertex, delta)
+    auto readTarget = [&](int ai, const std::function<void(uint32_t, vec3)>& put) {
+        const json& a = J["accessors"][ai];
+        if (a.value("type", "") != "VEC3" || a.value("componentType", 0) != 5126) return;
+        int count = a.value("count", 0);
+        auto viewAt = [&](const json& bv, size_t extra, size_t need) -> const uint8_t* {
+            const json& v = J["bufferViews"][int(bv)];
+            size_t off = size_t(v.value("byteOffset", 0)) + extra;
+            return off + need <= binLen ? bin + off : nullptr;
+        };
+        if (a.contains("bufferView")) {
+            const uint8_t* P = viewAt(a["bufferView"], a.value("byteOffset", 0), size_t(count) * 12);
+            if (!P) return;
+            for (int i = 0; i < count; i++) { vec3 d; std::memcpy(&d, P + size_t(i) * 12, 12); if (dot(d, d) > 1e-12f) put(uint32_t(i), d); }
+        }
+        if (a.contains("sparse")) {
+            const json& sp = a["sparse"];
+            int n = sp.value("count", 0), ict = sp["indices"].value("componentType", 5125);
+            int isz = ict == 5125 ? 4 : ict == 5123 ? 2 : 1;
+            const uint8_t* I = viewAt(sp["indices"]["bufferView"], sp["indices"].value("byteOffset", 0), size_t(n) * isz);
+            const uint8_t* V = viewAt(sp["values"]["bufferView"], sp["values"].value("byteOffset", 0), size_t(n) * 12);
+            if (!I || !V) return;
+            for (int i = 0; i < n; i++) {
+                uint32_t vi = readU(I, ict, i);
+                if (int(vi) >= count) continue;
+                vec3 d; std::memcpy(&d, V + size_t(i) * 12, 12);
+                if (dot(d, d) > 1e-12f) put(vi, d);
+            }
+        }
+    };
+    for (const json& pr : J["meshes"][int(JN[size_t(meshNode)]["mesh"])]["primitives"]) {
+        if (pr.value("mode", 4) != 4) continue;
+        int mat = pr.value("material", 0);
+        if (mat < 0 || size_t(mat) >= mats.size()) mat = 0;
+        if (skipMat[size_t(mat)]) continue;
+        const json& at = pr["attributes"];
+        if (!at.contains("POSITION") || !at.contains("JOINTS_0") || !at.contains("WEIGHTS_0")) continue;
+        int pa = at["POSITION"];
+        uint32_t base;
+        auto bit = baseOf.find(pa);
+        if (bit != baseOf.end()) base = bit->second;
+        else {
+            base = uint32_t(verts.size());
+            baseOf[pa] = base;
+            int cnt, comps, ct, st; bool no;
+            const uint8_t* P = accessor(pa, cnt, comps, ct, st, no);
+            verts.resize(base + size_t(cnt));
+            vb.resize(verts.size()); vw.resize(verts.size());
+            for (int i = 0; i < cnt; i++) {
+                const uint8_t* q = P + size_t(i) * st;
+                vec3 p(readF(q, ct, no, 0), readF(q, ct, no, 1), readF(q, ct, no, 2));
+                verts[base + i].p = p;
+                bmin = min(bmin, p); bmax = max(bmax, p);
+            }
+            if (at.contains("NORMAL")) {
+                int nc; const uint8_t* N = accessor(at["NORMAL"], nc, comps, ct, st, no);
+                for (int i = 0; i < nc && i < cnt; i++) { const uint8_t* q = N + size_t(i) * st; verts[base + i].n = normalize(vec3(readF(q, ct, no, 0), readF(q, ct, no, 1), readF(q, ct, no, 2)) + vec3(0, 1e-9f, 0)); }
+            }
+            if (at.contains("TEXCOORD_0")) {
+                int tc; const uint8_t* T = accessor(at["TEXCOORD_0"], tc, comps, ct, st, no);
+                for (int i = 0; i < tc && i < cnt; i++) { const uint8_t* q = T + size_t(i) * st; verts[base + i].uv = vec2(readF(q, ct, no, 0), readF(q, ct, no, 1)); }
+            }
+            int jc, wc, jct, wct, jst, wst; bool jno, wno;
+            const uint8_t* JB = accessor(at["JOINTS_0"], jc, comps, jct, jst, jno);
+            const uint8_t* WB = accessor(at["WEIGHTS_0"], wc, comps, wct, wst, wno);
+            for (int i = 0; i < cnt && i < jc && i < wc; i++) {
+                // fold the four influences onto kept joints, merge duplicates, renormalise
+                int kb[4]; float kw[4]; int n = 0;
+                for (int k = 0; k < 4; k++) {
+                    uint32_t sj = readU(JB + size_t(i) * jst, jct, k);
+                    float w = readF(WB + size_t(i) * wst, wct, wno, k);
+                    if (w <= 0 || sj >= jointMap.size()) continue;
+                    int kj = jointMap[sj];
+                    int e = -1;
+                    for (int m2 = 0; m2 < n; m2++) if (kb[m2] == kj) e = m2;
+                    if (e >= 0) kw[e] += w; else { kb[n] = kj; kw[n] = w; n++; }
+                }
+                float sum = 0; for (int k = 0; k < n; k++) sum += kw[k];
+                vec4 B(0, 0, 0, 0), W(1, 0, 0, 0);
+                if (n > 0 && sum > 0) {
+                    float bb[4] = {0, 0, 0, 0}, ww[4] = {0, 0, 0, 0};
+                    for (int k = 0; k < n; k++) { bb[k] = float(kb[k]); ww[k] = kw[k] / sum; }
+                    B = vec4(bb[0], bb[1], bb[2], bb[3]); W = vec4(ww[0], ww[1], ww[2], ww[3]);
+                }
+                vb[base + i] = B; vw[base + i] = W;
+            }
+            if (pr.contains("targets"))
+                for (size_t k = 0; k < pr["targets"].size() && k < morphs.size(); k++) {
+                    const json& tg = pr["targets"][k];
+                    if (!tg.contains("POSITION")) continue;
+                    Morph& mo = morphs[k];
+                    readTarget(tg["POSITION"], [&](uint32_t vi, vec3 d) { if (int(vi) < cnt) { mo.v.push_back(base + vi); mo.d.push_back(d); } });
+                }
+        }
+        SubMesh sm;
+        sm.first = uint32_t(idx.size());
+        sm.material = mat;
+        if (pr.contains("indices")) {
+            int ic, comps, ct, st; bool no;
+            const uint8_t* I = accessor(pr["indices"], ic, comps, ct, st, no);
+            for (int i = 0; i < ic; i++) idx.push_back(base + readU(I, ct, i));
+        }
+        sm.count = uint32_t(idx.size()) - sm.first;
+        if (sm.count) subs.push_back(sm);
+    }
+    if (idx.empty()) { std::fprintf(stderr, "rig %s: no triangles\n", rel.c_str()); return false; }
+    for (auto& i : idx) if (i >= verts.size()) i = 0;
+    {
+        // facial hair cards stand off the face like a felt block: pull them in toward the skin under them (to ~40% of
+        // the height) and light them with the skin's normal, so the moustache lies on the lip and shades with the face
+        auto isFacial = [&](int m) {
+            const std::string& n = matNames[size_t(m)];
+            return n.find("beard") != std::string::npos || n.find("moustache") != std::string::npos || n.find("mustache") != std::string::npos;
+        };
+        std::set<uint32_t> hairV, skinV;
+        for (const SubMesh& sm : subs) {
+            bool hair = isFacial(sm.material), skin = matNames[size_t(sm.material)].rfind("skin", 0) == 0 && mats[size_t(sm.material)].shading == Shading::Skin;
+            if (!hair && !skin) continue;
+            for (uint32_t k = sm.first; k < sm.first + sm.count; k++) (hair ? hairV : skinV).insert(idx[k]);
+        }
+        for (uint32_t h : hairV) skinV.erase(h);
+        for (uint32_t k : skinV) { skinP.push_back(verts[k].p); skinN.push_back(verts[k].n); }
+        facialV.assign(hairV.begin(), hairV.end());
+        if (!hairV.empty() && !skinV.empty()) {
+            int moved = layHair(verts, facialV, skinP, skinN);
+            if (moved) std::fprintf(stderr, "rig %s: facial hair laid on the skin (%d vertices)\n", rel.c_str(), moved);
+        } else if (!hairV.empty()) { hairVerts = verts; hairIdx = idx; }   // a grafted beard: laid on the body when worn
+    }
+    mesh.upload(verts, idx);
+    mesh.setSkin(vb, vw);
+    {
+        size_t nd = 0;
+        for (auto& mo : morphs) nd += mo.v.size();
+        if (nd) {
+            restVerts = verts; restIdx = idx; restBones = vb; restWeights = vw;
+            std::fprintf(stderr, "rig %s: %zu blend shapes (%zu deltas)\n", rel.c_str(), morphs.size(), nd);
+        } else { morphs.clear(); morphNames.clear(); }
+    }
+    // ---- clips
+    if (J.contains("animations"))
+        for (const json& a : J["animations"]) {
+            RigClip c;
+            c.name = a.value("name", "clip");
+            c.hipsRestY = hips >= 0 ? nodes[size_t(hips)].t.y : 1.0f;
+            for (const json& ch : a["channels"]) {
+                const json& tg = ch["target"];
+                if (!tg.contains("node")) continue;
+                std::string path = tg.value("path", "");
+                int pth = path == "translation" ? 0 : path == "rotation" ? 1 : path == "scale" ? 2 : -1;
+                if (pth < 0) continue;
+                const json& smp = a["samplers"][int(ch["sampler"])];
+                RigClip::Channel C;
+                C.node = nodes[size_t(int(tg["node"]))].name;
+                C.path = pth;
+                std::string ip = smp.value("interpolation", "LINEAR");
+                C.step = ip == "STEP";
+                int tc, comps, ct, st; bool no;
+                const uint8_t* T = accessor(smp["input"], tc, comps, ct, st, no);
+                for (int i = 0; i < tc; i++) C.times.push_back(readF(T + size_t(i) * st, ct, no, 0));
+                int vc; const uint8_t* V = accessor(smp["output"], vc, comps, ct, st, no);
+                bool cubic = ip == "CUBICSPLINE";
+                for (int i = 0; i < tc; i++) {
+                    int vi = cubic ? i * 3 + 1 : i;
+                    if (vi >= vc) break;
+                    const uint8_t* q = V + size_t(vi) * st;
+                    vec4 v(readF(q, ct, no, 0), readF(q, ct, no, 1), readF(q, ct, no, 2), comps > 3 ? readF(q, ct, no, 3) : 0.0f);
+                    C.values.push_back(v);
+                }
+                if (C.values.size() != C.times.size() || C.times.empty()) continue;
+                c.duration = std::max(c.duration, C.times.back());
+                c.channels.push_back(std::move(C));
+            }
+            if (!c.channels.empty() && c.duration > 0) clips.push_back(std::move(c));
+        }
+    resolveClips();
+    ok = true;
+    std::fprintf(stderr, "rig %s: %zu verts, %zu tris, %zu bones kept of %zu, %zu materials, %zu clips, height %.2f\n", rel.c_str(),
+                 verts.size(), idx.size() / 3, joints.size(), skinJoints.size(), mats.size(), clips.size(), bmax.y - bmin.y);
+    return true;
+}
+
+int RigModel::node(const char* name) const {
+    std::string want = boneName(name);
+    for (size_t i = 0; i < nodes.size(); i++) if (boneName(nodes[i].name) == want) return int(i);
+    return -1;
+}
+
+void RigModel::evaluate(const int* clipIdx, const float* times, const float* weights, int n, std::vector<mat4>& global,
+                        const std::vector<std::pair<int, quat>>* extra) const {
+    size_t N = nodes.size();
+    std::vector<vec3> T(N), S(N);
+    std::vector<quat> Q(N);
+    std::vector<float> wsum(N, 0);
+    std::vector<vec3> t1(N), s1(N);
+    std::vector<quat> q1(N);
+    float totalW = 0;
+    for (int k = 0; k < n; k++) {
+        int ci = clipIdx[k];
+        float w = weights[k];
+        if (ci < 0 || size_t(ci) >= clips.size() || w <= 1e-4f) continue;
+        const RigClip& c = clips[size_t(ci)];
+        float t = std::fmod(std::max(times[k], 0.0f), c.duration);
+        for (size_t i = 0; i < N; i++) { t1[i] = nodes[i].t; q1[i] = nodes[i].r; s1[i] = nodes[i].s; }
+        float unit = hips >= 0 && std::fabs(c.hipsRestY) > 1e-6f ? nodes[size_t(hips)].t.y / c.hipsRestY : 1.0f;
+        for (size_t h = 0; h < c.channels.size(); h++) {
+            int nd = h < channelNode[size_t(ci)].size() ? channelNode[size_t(ci)][h] : -1;
+            if (nd < 0) continue;
+            const auto& ch = c.channels[h];
+            // the translation of bones other than the hips is the bone length: keep this model's own
+            if (ch.path == 0 && nd != hips) continue;
+            size_t a = 0;
+            while (a + 1 < ch.times.size() && ch.times[a + 1] <= t) a++;
+            size_t b = std::min(a + 1, ch.times.size() - 1);
+            float f = (b == a || ch.step) ? 0.0f : clampf((t - ch.times[a]) / std::max(ch.times[b] - ch.times[a], 1e-6f), 0.0f, 1.0f);
+            vec4 va = ch.values[a], vb = ch.values[b];
+            if (ch.path == 1) {
+                quat qa{va.x, va.y, va.z, va.w}, qb{vb.x, vb.y, vb.z, vb.w};
+                q1[size_t(nd)] = quat::nlerp(qa, qb, f);
+            } else {
+                vec3 v = lerp(vec3(va.x, va.y, va.z), vec3(vb.x, vb.y, vb.z), f);
+                if (ch.path == 0) {
+                    // hips: scale between units, and remove forward drift (play in place)
+                    vec3 s0(ch.values.front().x, ch.values.front().y, ch.values.front().z), s1v(ch.values.back().x, ch.values.back().y, ch.values.back().z);
+                    vec3 drift = (s1v - s0) * (t / c.duration);
+                    v = v - vec3(drift.x, 0, drift.z);
+                    v = v * unit;
+                    v.x = v.x - s0.x * unit + nodes[size_t(nd)].t.x;
+                    v.z = v.z - s0.z * unit + nodes[size_t(nd)].t.z;
+                    t1[size_t(nd)] = v;
+                } else s1[size_t(nd)] = v;
+            }
+        }
+        for (size_t i = 0; i < N; i++) {
+            T[i] = T[i] + t1[i] * w;
+            S[i] = S[i] + s1[i] * w;
+            quat q = q1[i];
+            if (wsum[i] > 0 && (Q[i].x * q.x + Q[i].y * q.y + Q[i].z * q.z + Q[i].w * q.w) < 0) { q.x = -q.x; q.y = -q.y; q.z = -q.z; q.w = -q.w; }
+            if (wsum[i] == 0) { Q[i] = quat{q.x * w, q.y * w, q.z * w, q.w * w}; }
+            else { Q[i].x += q.x * w; Q[i].y += q.y * w; Q[i].z += q.z * w; Q[i].w += q.w * w; }
+            wsum[i] += w;
+        }
+        totalW += w;
+    }
+    global.resize(N);
+    for (int i : order) {
+        vec3 t = nodes[size_t(i)].t, s = nodes[size_t(i)].s;
+        quat q = nodes[size_t(i)].r;
+        if (totalW > 0) { t = T[size_t(i)] / totalW; s = S[size_t(i)] / totalW; q = qnorm(Q[size_t(i)]); }
+        if (extra) for (const auto& e : *extra) if (e.first == i) q = qnorm(q * e.second);
+        mat4 local = mat4::trs(t, q, s);
+        int p = nodes[size_t(i)].parent;
+        global[size_t(i)] = p >= 0 ? global[size_t(p)] * local : local;
+    }
+}
+
+void RigModel::skin(const std::vector<mat4>& global, mat4* out) const {
+    for (size_t k = 0; k < joints.size(); k++) out[k] = global[size_t(joints[k])] * invBind[k];
+}
+
+}  // namespace nl

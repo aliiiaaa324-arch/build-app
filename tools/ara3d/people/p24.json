@@ -1,0 +1,39 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p24",
+  "seed": 53133499,
+  "gender": 0.0,
+  "ageYears": 40,
+  "weight": 0.45,
+  "muscle": 0.46,
+  "height": 0.52,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.76,
+  "asian": 0.06,
+  "caucasian": 0.24,
+  "eyes": "brownlight",
+  "hair": "toigo_blunt_bob",
+  "makeup": 0.25,
+  "lipstick": "pink",
+  "eyeMakeup": "soft",
+  "earrings": "big_hoops",
+  "earringMetal": "silver",
+  "outfit": "none",
+  "shoes": "sandals",
+  "top": "bikini_top",
+  "bottom": "bikini_bottom",
+  "accessories": [
+   "watch",
+   "bangles"
+  ],
+  "hairTint": "#2a1d15",
+  "hairColor": "#2a1d15",
+  "beardColor": "#2a1d15"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p15",
+  "seed": 5714369,
+  "gender": 1.0,
+  "ageYears": 58,
+  "weight": 0.42,
+  "muscle": 0.46,
+  "height": 0.42,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.18,
+  "asian": 0.12,
+  "caucasian": 0.84,
+  "eyes": "blackbrown",
+  "hair": "short02",
+  "facialHair": "stubble",
+  "outfit": "toigo_male_double-breasted_suit",
+  "shoes": "shoes02",
+  "carry": "briefcase",
+  "hairTint": "#5a4030",
+  "hairColor": "#5a4030",
+  "beardColor": "#5a4030",
+  "outfitTint": "#ffffff",
+  "accessories": [
+   "watch"
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Vehicle preview</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 640), H = +(q.get('h') || 400);
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+const env = new THREE.TextureLoader().load('../assets/tex/ph_ibl_day.jpg', t => {
+  t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
+  const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromEquirectangular(t).texture; scene.background = new THREE.Color(0xb9c6d2);
+});
+const sun = new THREE.DirectionalLight(0xfff1dd, 2.4); sun.position.set(8, 14, 6); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -25, right: 25, top: 25, bottom: -25, far: 80 });
+scene.add(sun, new THREE.HemisphereLight(0xcfe0ff, 0x6b6050, 0.5));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x5c5f63, roughness: 0.85 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 500);
+new GLTFLoader().load('../assets/vehicles/' + q.get('id') + '.glb', g => {
+  const o = g.scene; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  scene.add(o);
+  const box = new THREE.Box3().setFromObject(o), size = box.getSize(new THREE.Vector3());
+  const d = Math.max(size.z, size.x * 1.2, size.y * 1.6) * 1.55;
+  const a = q.get('view') === 'side' ? Math.PI / 2 : 0.75;
+  cam.position.set(Math.sin(a) * d, size.y * 0.55 + d * 0.22, Math.cos(a) * d);
+  cam.lookAt(0, size.y * 0.42, 0);
+  setTimeout(() => { r.render(scene, cam); document.title = 'ready'; }, 400);
+});
+</script></body></html>

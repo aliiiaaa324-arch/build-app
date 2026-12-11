@@ -1,0 +1,4 @@
+{"kind": "ara-character", "version": 1, "preset": "The Miami Dealer",
+ "params": {"name": "ethan", "outfit": "set_suit_tie",
+            "garmentStyles": {"suit_jacket": {"pattern": "solid", "color": "#1b1c22"}, "suit_trousers": {"pattern": "solid", "color": "#1b1c22"}},
+            "shoes": "oxfords"}}

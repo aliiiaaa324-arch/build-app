@@ -1,0 +1,10 @@
+*.xcodeproj/
+dd/
+ddsim/
+out/
+Payload/
+.DS_Store
+__pycache__/
+out/
+cpp/build-win/
+cpp/build-android/

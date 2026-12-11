@@ -1,0 +1,93 @@
+{
+  "contacts": [
+    {"id": "SOFIA", "name": {"en": "Sofia", "ar": "صوفيا"}, "role": {"en": "Partner", "ar": "شريكة"}},
+    {"id": "ETHAN", "name": {"en": "Ethan", "ar": "إيثان"}, "role": {"en": "Partner", "ar": "شريك"}},
+    {"id": "MARCO", "name": {"en": "Marco", "ar": "ماركو"}, "role": {"en": "Mechanic - buys parts", "ar": "ميكانيكي - يشتري القطع"}},
+    {"id": "REYES", "name": {"en": "Detective Reyes", "ar": "المحققة رييس"}, "role": {"en": "Miami PD", "ar": "شرطة ميامي"}},
+    {"id": "LINA", "name": {"en": "Lina", "ar": "لينا"}, "role": {"en": "Diner owner", "ar": "صاحبة المطعم"}},
+    {"id": "DANI", "name": {"en": "Dani", "ar": "داني"}, "role": {"en": "Old friend", "ar": "صديق قديم"}},
+    {"id": "SAM", "name": {"en": "Coach Sam", "ar": "الكابتن سام"}, "role": {"en": "Gym coach", "ar": "مدرب النادي"}},
+    {"id": "NOOR", "name": {"en": "Noor", "ar": "نور"}, "role": {"en": "Journalist", "ar": "صحفية"}}
+  ],
+  "talks": [
+    {"contact": "SOFIA", "title": {"en": "The crew", "ar": "الطاقم"}, "min": 0, "nodes": [
+      {"line": {"en": "Heard you've been working alone lately. Are we a team or not?", "ar": "سمعت إنك تشتغل لحالك هالأيام. نحن فريق ولا لا؟"},
+       "altLine": {"en": "The cops are looking for you... and I'm covering for you again. Are we a team or not?", "ar": "الشرطة تدور عليك... وأنا أغطي عليك مرة ثانية. نحن فريق ولا لا؟"}, "cond": "stars>0",
+       "choices": [
+        {"text": {"en": "A team. I don't move without you.", "ar": "فريق. ما أتحرك بدونك."}, "friendship": 10, "route": "LOYALTY", "next": 1},
+        {"text": {"en": "Everyone looks after themselves.", "ar": "كل واحد يدبر نفسه."}, "friendship": -12, "route": "BETRAYAL", "next": 2},
+        {"text": {"en": "Whatever team makes more money.", "ar": "الفريق اللي يجيب فلوس أكثر."}, "friendship": -3, "route": "POWER", "next": 2}
+      ]},
+      {"line": {"en": "Good. I've got your back, you've got mine.", "ar": "زين. أنا أشيل همك وانت تشيل همي."}, "choices": [
+        {"text": {"en": "Deal.", "ar": "اتفقنا."}, "friendship": 4, "next": -1}
+      ]},
+      {"line": {"en": "...Okay. Just don't call me when it falls apart.", "ar": "...اوكي. بس لا تتصل فيني إذا طاحت عليك."}, "choices": [
+        {"text": {"en": "We'll see.", "ar": "نشوف."}, "next": -1}
+      ]}
+    ]},
+    {"contact": "ETHAN", "title": {"en": "The crew", "ar": "الطاقم"}, "min": 0, "nodes": [
+      {"line": {"en": "Sofia, I've got a big job, but it needs total trust.", "ar": "صوفيا، عندي شغلة كبيرة بس تحتاج ثقة كاملة."},
+       "choices": [
+        {"text": {"en": "I'm with you to the end.", "ar": "أنا معك للنهاية."}, "friendship": 10, "route": "LOYALTY", "next": 1},
+        {"text": {"en": "Tell me the cut first.", "ar": "قل لي الحصة أول."}, "friendship": -2, "route": "POWER", "next": 1},
+        {"text": {"en": "I'm tired of this life, Ethan.", "ar": "تعبت من هالحياة يا إيثان."}, "friendship": 3, "route": "REDEMPTION", "next": 1}
+      ]},
+      {"line": {"en": "Got it. We'll talk at the garage.", "ar": "فهمت. نتكلم لما نوصل الكراج."}, "choices": [{"text": {"en": "Alright.", "ar": "تمام."}, "next": -1}]}
+    ]},
+    {"contact": "MARCO", "title": {"en": "Spare parts", "ar": "قطع غيار"}, "min": 0, "nodes": [
+      {"line": {"en": "Got a car with no papers? Bring it to the garage. I strip it, nobody knows.", "ar": "إذا عندك سيارة ما لها أوراق، جيبها الكراج. أنا أفككها وما أحد يدري."},
+       "altLine": {"en": "Your name carries weight on the street now. I'll pay you better than the rest.", "ar": "اسمك صاير له وزن بالشارع. أعطيك سعر أحسن من غيرك."}, "cond": "rep>50",
+       "choices": [
+        {"text": {"en": "I'll have one tonight.", "ar": "عندي وحدة الليلة."}, "friendship": 8, "reputation": 2, "next": 1},
+        {"text": {"en": "I don't work like that.", "ar": "أنا ما أشتغل كذا."}, "friendship": -4, "route": "REDEMPTION", "next": -1}
+      ]},
+      {"line": {"en": "Kill the tracker before you bring it. The expensive ones all have one.", "ar": "شيل التراكر قبل لا تجيبها. السيارات الغالية فيها تتبع."}, "choices": [{"text": {"en": "Got it.", "ar": "معلوم."}, "next": -1}]}
+    ]},
+    {"contact": "REYES", "title": {"en": "Strange call", "ar": "مكالمة غريبة"}, "min": 0, "nodes": [
+      {"line": {"en": "I know you're not the big fish here. Help me and I'll help you.", "ar": "أعرف إنك ما انت الشخص الكبير بالقصة. ساعدني وأساعدك."},
+       "altLine": {"en": "The cameras got you. I have your description and your car. Last chance to cooperate.", "ar": "الكاميرات صورتك. عندي وصفك وسيارتك. هذي آخر فرصة تتعاون."}, "cond": "stars>0",
+       "choices": [
+        {"text": {"en": "I have evidence on the network.", "ar": "عندي أدلة على الشبكة."}, "friendship": 12, "route": "REDEMPTION", "next": 1},
+        {"text": {"en": "Don't call me again.", "ar": "لا تتصلين مرة ثانية."}, "friendship": -10, "reputation": 4, "route": "POWER", "next": -1},
+        {"text": {"en": "If I cooperate, will you protect Sofia?", "ar": "إذا تعاونت تحمين صوفيا؟"}, "friendship": 6, "route": "SACRIFICE", "next": 1}
+      ]},
+      {"line": {"en": "Send me what you have. And you never saw me.", "ar": "أرسل لي اللي عندك. وما شفتني."}, "choices": [{"text": {"en": "Alright.", "ar": "تمام."}, "next": -1}]}
+    ]},
+    {"contact": "LINA", "title": {"en": "The diner", "ar": "المطعم"}, "min": 0, "nodes": [
+      {"line": {"en": "Haven't seen you in a while. Lunch is on me today?", "ar": "صار لك فترة ما مريت. الأكل اليوم على حسابي؟"},
+       "altLine": {"en": "You're a regular now. You eat free at my place.", "ar": "انت من زباين البيت الحين. الأكل عندي ببلاش."}, "cond": "friend>60",
+       "choices": [
+        {"text": {"en": "Thanks Lina, I'll stop by.", "ar": "شكراً لينا، أمر عليك."}, "friendship": 8, "next": -1},
+        {"text": {"en": "Busy.", "ar": "مشغول."}, "friendship": -3, "next": -1}
+      ]}
+    ]},
+    {"contact": "DANI", "title": {"en": "An offer", "ar": "عرض"}, "min": 0, "nodes": [
+      {"line": {"en": "Some people would pay a lot to know where the crew keeps its stash. Split it?", "ar": "في ناس يدفعون كثير لو عرفوا وين مخزن الطاقم. نتقاسم؟"},
+       "choices": [
+        {"text": {"en": "Sell out the crew? Forget it.", "ar": "أبيع الطاقم؟ انسى."}, "friendship": -8, "route": "LOYALTY", "next": -1},
+        {"text": {"en": "How much?", "ar": "كم المبلغ؟"}, "friendship": 6, "route": "BETRAYAL", "next": 1}
+      ]},
+      {"line": {"en": "Life-changing money. Think about it.", "ar": "مبلغ يغير حياتك. فكر فيها."}, "choices": [{"text": {"en": "I'll think about it.", "ar": "بفكر."}, "route": "BETRAYAL", "next": -1}]}
+    ]},
+    {"contact": "SAM", "title": {"en": "The gym", "ar": "النادي"}, "min": 0, "nodes": [
+      {"line": {"en": "Your body needs work. Train at home every day and eat right.", "ar": "جسمك يحتاج شغل. تمارين البيت كل يوم وكل زين."},
+       "altLine": {"en": "Wow, look at you! Keep it up.", "ar": "واو، جسمك تغير! استمر."}, "cond": "muscle>60",
+       "choices": [{"text": {"en": "I'll push harder.", "ar": "بشد حيلي."}, "friendship": 6, "next": -1}]}
+    ]},
+    {"contact": "NOOR", "title": {"en": "Investigation", "ar": "تحقيق صحفي"}, "min": 0, "nodes": [
+      {"line": {"en": "I'm writing about the network that runs the port. Your name came up twice.", "ar": "أكتب عن الشبكة اللي تسيطر على الميناء. اسمك طلع مرتين."},
+       "altLine": {"en": "People on the street are scared of you. Is that what you want?", "ar": "الناس بالشارع خايفين منك. هذا اللي تبيه؟"}, "cond": "rep>60",
+       "choices": [
+        {"text": {"en": "Write the truth. I'll help you.", "ar": "اكتبي الحقيقة، أنا أساعدك."}, "friendship": 10, "route": "REDEMPTION", "next": -1},
+        {"text": {"en": "Take my name out, or else...", "ar": "شيلي اسمي وإلا..."}, "friendship": -12, "reputation": 5, "route": "POWER", "next": -1}
+      ]}
+    ]},
+    {"contact": "SOFIA", "title": {"en": "If something happens", "ar": "لو صار شي"}, "min": 60, "nodes": [
+      {"line": {"en": "If something goes wrong tonight... promise me you'll get out alive.", "ar": "لو صار شي الليلة... وعدني إنك تطلع حي."},
+       "choices": [
+        {"text": {"en": "If someone has to pay, it's me.", "ar": "إذا لازم واحد يضحي، أنا."}, "friendship": 10, "route": "SACRIFICE", "next": -1},
+        {"text": {"en": "We both get out. Promise.", "ar": "نطلع اثنينا، وعد."}, "friendship": 8, "route": "LOYALTY", "next": -1}
+      ]}
+    ]}
+  ]
+}

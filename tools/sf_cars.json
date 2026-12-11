@@ -1,0 +1,154 @@
+{
+ "sf_goblin": {
+  "src": "014.glb",
+  "length": 4.6,
+  "front": "auto",
+  "kind": "car",
+  "class": "sports"
+ },
+ "sf_sedan36": {
+  "src": "024.glb",
+  "length": 5.0,
+  "front": "auto",
+  "kind": "car",
+  "class": "classic",
+  "paint": "paint_whitee",
+  "skip": true
+ },
+ "sf_gourami": {
+  "src": "027.glb",
+  "length": 5.1,
+  "front": "auto",
+  "kind": "car",
+  "class": "lux",
+  "paint": "^paint$",
+  "roles": {
+   "lightglass": "head",
+   "rearled|rearlightinner": "tail",
+   "indicatorled": "tail"
+  }
+ },
+ "sf_sedan55": {
+  "src": "028.glb",
+  "length": 5.3,
+  "front": "auto",
+  "kind": "car",
+  "class": "classic",
+  "paint": "^body$",
+  "skip": true
+ },
+ "sf_smallsuv": {
+  "src": "032.glb",
+  "length": 4.4,
+  "front": "auto",
+  "kind": "car",
+  "class": "suv",
+  "paint": "^body$",
+  "roles": {
+   "glass-headlight-cover|headligth-lines": "head",
+   "glass_-_red": "tail"
+  }
+ },
+ "sf_hatch": {
+  "src": "040.glb",
+  "length": 4.1,
+  "front": "auto",
+  "kind": "car",
+  "class": "sedan",
+  "paint": "carpaint",
+  "roles": {
+   "^lightw$|^lightglass$": "head",
+   "^lightr$|^lighto$": "tail"
+  }
+ },
+ "sf_hatch2": {
+  "src": "053.glb",
+  "length": 4.3,
+  "front": "auto",
+  "kind": "car",
+  "class": "sedan",
+  "paint": "bodycolor",
+  "roles": {
+   "hc01_lights_emissive": "head"
+  }
+ },
+ "sf_coupe": {
+  "src": "059.glb",
+  "length": 4.6,
+  "front": "auto",
+  "kind": "car",
+  "class": "sports",
+  "paint": "car-body",
+  "roles": {
+   "glass_-_clear_-_ridged": "head",
+   "glass_-_clear_-_bumps": "head",
+   "glass_-_red": "tail"
+  }
+ },
+ "sf_naran": {
+  "src": "060.glb",
+  "length": 4.7,
+  "front": "auto",
+  "kind": "car",
+  "class": "sports"
+ },
+ "sf_coupe50": {
+  "src": "065.glb",
+  "length": 5.3,
+  "front": "auto",
+  "kind": "car",
+  "class": "classic",
+  "paint": "^body$",
+  "skip": true
+ },
+ "sf_sedan50": {
+  "src": "067.glb",
+  "length": 5.2,
+  "front": "auto",
+  "kind": "car",
+  "class": "classic",
+  "paint": "green_metallic",
+  "skip": true
+ },
+ "sf_ck72": {
+  "src": "077.glb",
+  "length": 5.3,
+  "front": "auto",
+  "kind": "car",
+  "class": "pickup",
+  "paint": "white",
+  "skip": true
+ },
+ "sf_ontario": {
+  "src": "079.glb",
+  "length": 4.9,
+  "front": "auto",
+  "kind": "car",
+  "class": "suv",
+  "paint": "roch_main",
+  "roles": {
+   "^fglass$": "head"
+  }
+ },
+ "sf_pickup": {
+  "src": "085.glb",
+  "length": 5.3,
+  "front": "auto",
+  "kind": "car",
+  "class": "pickup",
+  "paint": "paint_matte_red",
+  "roles": {
+   "emissive_cool": "head",
+   "glass_solid_red": "tail",
+   "glass_solid_orange": "tail"
+  }
+ },
+ "sf_van": {
+  "src": "090.glb",
+  "length": 5.0,
+  "front": "auto",
+  "kind": "car",
+  "class": "van",
+  "skip": true
+ }
+}

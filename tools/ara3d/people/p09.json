@@ -1,0 +1,32 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p09",
+  "seed": 49327633,
+  "gender": 1.0,
+  "ageYears": 27,
+  "weight": 0.56,
+  "muscle": 0.37,
+  "height": 0.61,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.9,
+  "asian": 0.06,
+  "caucasian": 0.09,
+  "eyes": "brownlight",
+  "hair": "cornrows",
+  "facialHair": "mustache_stubble",
+  "outfit": "set_street_tee_jeans",
+  "shoes": "loafers",
+  "hairTint": "#2a1d15",
+  "hairColor": "#2a1d15",
+  "beardColor": "#2a1d15",
+  "accessories": [
+   "sunglasses"
+  ]
+ }
+}

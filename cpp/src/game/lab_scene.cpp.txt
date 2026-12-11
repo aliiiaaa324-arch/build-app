@@ -1,0 +1,179 @@
+// Neon Legacy game: world, player, crowd, camera.
+#include "../platform/app.h"
+#include "../render/renderer.h"
+#include "../physics/physics.h"
+#include "human.h"
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <memory>
+
+namespace nl {
+
+static Mesh makePlane(float half) {
+    Mesh m;
+    std::vector<Vertex> v(4);
+    v[0].p = {-half, 0, -half};
+    v[1].p = {-half, 0, half};
+    v[2].p = {half, 0, half};
+    v[3].p = {half, 0, -half};
+    for (auto& x : v) { x.n = {0, 1, 0}; x.uv = {x.p.x, x.p.z}; }
+    m.upload(v, {0, 1, 2, 0, 2, 3});
+    m.subs.push_back({0, 6, 0});
+    return m;
+}
+
+/// unit cube (-0.5..0.5) with world-ish uvs per face
+static Mesh makeCube() {
+    Mesh m;
+    std::vector<Vertex> v;
+    std::vector<uint32_t> idx;
+    const vec3 n[6] = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+    for (auto f : n) {
+        vec3 u = std::fabs(f.y) > 0.5f ? vec3(1, 0, 0) : vec3(0, 1, 0);
+        vec3 t = cross(u, f);
+        uint32_t b = uint32_t(v.size());
+        for (int k = 0; k < 4; k++) {
+            float a = (k == 1 || k == 2) ? 1.f : -1.f, c = (k >= 2) ? 1.f : -1.f;
+            Vertex x;
+            x.p = (f + t * a + u * c) * 0.5f;
+            x.n = f;
+            x.uv = {a * 0.5f + 0.5f, c * 0.5f + 0.5f};
+            v.push_back(x);
+        }
+        // CCW seen from outside
+        vec3 c0 = cross(v[b + 1].p - v[b].p, v[b + 2].p - v[b].p);
+        if (dot(c0, f) > 0) idx.insert(idx.end(), {b, b + 1, b + 2, b, b + 2, b + 3});
+        else idx.insert(idx.end(), {b, b + 2, b + 1, b, b + 3, b + 2});
+    }
+    m.upload(v, idx);
+    m.subs.push_back({0, uint32_t(idx.size()), 0});
+    return m;
+}
+
+struct Block { mat4 xf; Material* mat; };
+
+class Game : public App {
+public:
+    Renderer R;
+    Camera cam;
+    Environment env;
+    PhysicsWorld phys;
+    Mesh ground, cube;
+    Material groundMat, stoneMat;
+    std::vector<Block> blocks;
+    std::vector<std::unique_ptr<Human>> people;
+    Human* walker = nullptr;
+    Human* victim = nullptr;
+    float t = 0;
+    std::string shot;
+
+    void addBlock(vec3 c, vec3 size, float rotZ = 0) {
+        quat q = quat::axisAngle({0, 0, 1}, rotZ);
+        phys.addStaticBox(c, size * 0.5f, q);
+        blocks.push_back({mat4::translate(c) * mat4::rotate(q) * mat4::scale(size), &stoneMat});
+    }
+
+    bool init(int w, int h) override {
+        if (!R.init(w, h)) return false;
+        env.sky = TextureCache::load("sky/sky_golden.jpg", true, false);
+        env.sunDir = normalize(vec3(0.55f, 0.5f, 0.65f));
+        ground = makePlane(400);
+        cube = makeCube();
+        groundMat.albedo = TextureCache::load("textures/ph_plaza_diff.jpg", true);
+        groundMat.normal = TextureCache::load("textures/ph_plaza_nrm.jpg", false);
+        groundMat.rough = TextureCache::load("textures/ph_plaza_rough.jpg", false);
+        groundMat.uvMode = 1;
+        groundMat.uvScale = {0.25f, 0.25f};
+        groundMat.tintB = {0.9f, 0.88f, 0.84f};
+        stoneMat = groundMat;
+        stoneMat.tint = {0.85f, 0.83f, 0.8f};
+        phys.addGroundPlane(0);
+        // test terrain: staircase and a ramp for foot IK
+        for (int i = 0; i < 5; i++) addBlock(vec3(4.0f, 0.09f + i * 0.09f, -1.2f - i * 0.32f), vec3(2.0f, 0.18f + i * 0.18f, 0.32f));
+        addBlock(vec3(-4.5f, 0.0f, -2.0f), vec3(5.0f, 0.5f, 2.2f), 0.2f);
+
+        auto ground = [this](float x, float z, vec3* n) { return phys.groundHeight(x, z, 5.0f, n); };
+        Rng rng(11);
+        // body-shape line-up: thin, average, heavy, muscular (blend shapes on one mesh)
+        struct S { bool f; float heavy, thin, muscle; Outfit o; };
+        S line[] = {{false, 0, 0.9f, 0, Outfit::Swim}, {false, 0, 0, 0, Outfit::Swim}, {false, 0.9f, 0, 0, Outfit::Swim},
+                    {false, 0, 0, 1.0f, Outfit::Swim}, {true, 0, 0.8f, 0, Outfit::Swim}, {true, 0, 0, 0, Outfit::Street},
+                    {true, 0.9f, 0, 0, Outfit::Swim}};
+        for (int i = 0; i < 7; i++) {
+            auto p = std::make_unique<Human>();
+            Look l = Look::random(rng, line[i].f, line[i].o);
+            l.heavy = line[i].heavy; l.thin = line[i].thin; l.muscle = line[i].muscle;
+            p->setLook(l, false);
+            p->pos = vec3(-3.0f + i * 1.0f, 0, 0);
+            p->attachPhysics(&phys, ground);
+            people.push_back(std::move(p));
+        }
+        // a walker climbing the stairs (foot IK), and a man who will be hit (active ragdoll)
+        {
+            auto p = std::make_unique<Human>();
+            p->setLook(Look::random(rng, true, Outfit::Street), false);
+            p->pos = vec3(4.0f, 0, 0.5f);
+            p->yaw = PI;
+            p->attachPhysics(&phys, ground);
+            walker = p.get();
+            people.push_back(std::move(p));
+            auto v = std::make_unique<Human>();
+            v->setLook(Look::random(rng, false, Outfit::Street), false);
+            v->pos = vec3(0, 0, 3.0f);
+            v->attachPhysics(&phys, ground);
+            victim = v.get();
+            people.push_back(std::move(v));
+        }
+        cam.pos = {0, 1.6f, 5.5f};
+        cam.target = {0, 1.0f, 0};
+        cam.fov = 0.75f;
+        return true;
+    }
+    void resize(int w, int h) override { R.resize(w, h); }
+
+    bool setShot(const char* name) override {
+        shot = name;
+        if (shot == "bodies") { cam.pos = {0, 1.35f, 6.4f}; cam.target = {0, 0.95f, 0}; cam.fov = 0.72f; return true; }
+        if (shot == "stairs") { cam.pos = {7.5f, 1.4f, 1.2f}; cam.target = {4.0f, 0.7f, -1.0f}; cam.fov = 0.7f; walker->speed = 1.2f; return true; }
+        if (shot == "ragdoll") {
+            cam.pos = {2.6f, 1.3f, 5.6f}; cam.target = {0, 0.6f, 3.0f}; cam.fov = 0.7f;
+            victim->hit(victim->pos + vec3(0, 1.35f, 0), vec3(0, 40.0f, -260.0f), true);
+            return true;
+        }
+        if (shot == "face") { cam.pos = {1.0f, 1.55f, 0.75f}; cam.target = {0.0f, 1.45f, 0}; cam.fov = 0.5f; return true; }
+        return false;
+    }
+
+    void frame(float dt, const Input& in, unsigned fbo) override {
+        (void)in;
+        t += dt;
+        if (walker && walker->speed > 0) {
+            float h = phys.groundHeight(walker->pos.x, walker->pos.z, 5.0f);
+            walker->pos = walker->pos + vec3(std::sin(walker->yaw), 0, std::cos(walker->yaw)) * (walker->speed * dt);
+            walker->pos.y += (h - walker->pos.y) * damp(10.0f, dt);
+        }
+        phys.step(dt);
+        for (auto& p : people) p->update(dt);
+        R.begin();
+        DrawItem g;
+        g.mesh = &ground;
+        g.sub = ground.subs[0];
+        g.mat = &groundMat;
+        R.submit(g);
+        for (auto& b : blocks) {
+            DrawItem d;
+            d.mesh = &cube;
+            d.sub = cube.subs[0];
+            d.mat = b.mat;
+            d.model = b.xf;
+            R.submit(d);
+        }
+        for (auto& p : people) p->submit(R);
+        R.render(cam, env, t, fbo);
+    }
+};
+
+App* createApp() { return new Game(); }
+
+}  // namespace nl

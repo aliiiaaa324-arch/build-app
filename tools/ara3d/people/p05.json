@@ -1,0 +1,31 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p05",
+  "seed": 11598581,
+  "gender": 1.0,
+  "ageYears": 41,
+  "weight": 0.49,
+  "muscle": 0.53,
+  "height": 0.41,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.23,
+  "asian": 0.13,
+  "caucasian": 0.73,
+  "eyes": "green",
+  "hair": "short04",
+  "facialHair": "stubble",
+  "outfit": "none",
+  "top": "camp_shirt",
+  "bottom": "cargo_shorts",
+  "shoes": "sneakers",
+  "hairTint": "#1a1410",
+  "hairColor": "#1a1410",
+  "beardColor": "#1a1410"
+ }
+}

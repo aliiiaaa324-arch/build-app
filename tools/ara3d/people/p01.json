@@ -1,0 +1,30 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p01",
+  "seed": 14540233,
+  "gender": 1.0,
+  "ageYears": 40,
+  "weight": 0.33,
+  "muscle": 0.46,
+  "height": 0.44,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.82,
+  "asian": 0.06,
+  "caucasian": 0.16,
+  "eyes": "blackbrown",
+  "hair": "cornrows",
+  "facialHair": "none",
+  "outfit": "male_casualsuit06",
+  "shoes": "shoes05",
+  "hairTint": "#1a1410",
+  "hairColor": "#1a1410",
+  "beardColor": "#1a1410",
+  "outfitTint": "#ffffff"
+ }
+}

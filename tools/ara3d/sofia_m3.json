@@ -1,0 +1,49 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "sofia_m3",
+  "seed": 4242,
+  "gender": 0.0,
+  "ageYears": 28,
+  "weight": 0.38,
+  "muscle": 0.52,
+  "height": 0.62,
+  "proportions": 0.6,
+  "attractiveness": 0.62,
+  "african": 0.15,
+  "asian": 0.08,
+  "caucasian": 0.77,
+  "eyes": "brownlight",
+  "hair": "long01",
+  "hairTint": "#2a1d15",
+  "eyebrows": "eyebrow010",
+  "outfit": "none",
+  "top": "tank_top",
+  "bottom": "trousers",
+  "shoes": "sneakers",
+  "garmentStyles": {
+   "tank_top": {
+    "pattern": "solid",
+    "color": "#8c1a22"
+   },
+   "trousers": {
+    "pattern": "solid",
+    "color": "#16161c"
+   }
+  },
+  "earrings": "small_hoops",
+  "earringMetal": "gold",
+  "accessories": [
+   "fine_pendant",
+   "watch_gold"
+  ],
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "makeup": 0.65,
+  "lipstick": "berry",
+  "eyeMakeup": "smoky"
+ }
+}

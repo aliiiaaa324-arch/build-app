@@ -1,0 +1,328 @@
+{
+ "version": 1,
+ "missions": [
+  {
+   "title": [
+    "1. The Last Ride",
+    "١. الرحلة الأخيرة"
+   ],
+   "intro": [
+    "Seven years later... Sofia Reyes needs a driver she can trust.",
+    "بعد سبع سنوات... Sofia Reyes تحتاج سائقاً تثق به."
+   ],
+   "outro": [
+    "\"Same old Ethan. Drives like the city owes him money.\"",
+    "«نفس Ethan القديم. يسوق كأن المدينة مديونة له.»"
+   ],
+   "reward": 1500,
+   "objectives": [
+    {
+     "type": "goTo",
+     "en": "Meet Sofia at the studio on Euclid Avenue",
+     "ar": "قابل Sofia عند الاستوديو في شارع إقليدس",
+     "city": "Miami",
+     "x": -470,
+     "y": -329,
+     "radius": 7,
+     "time": 0,
+     "wanted": 0,
+     "duration": 0
+    },
+    {
+     "type": "enterVehicle",
+     "en": "Get a car",
+     "ar": "اركب سيارة",
+     "city": "Miami",
+     "x": 0,
+     "y": 0,
+     "radius": 7,
+     "time": 0,
+     "wanted": 0,
+     "duration": 0
+    },
+    {
+     "type": "driveTo",
+     "en": "Drive Sofia to the Collins garage",
+     "ar": "وصّل Sofia إلى كراج كولينز",
+     "city": "Miami",
+     "x": -140,
+     "y": -927,
+     "radius": 10,
+     "time": 150,
+     "wanted": 0,
+     "duration": 0
+    }
+   ]
+  },
+  {
+   "title": [
+    "2. The Missing Picture",
+    "٢. الصورة المفقودة"
+   ],
+   "intro": [
+    "Sofia's old photos point to three places in South Beach.",
+    "صور Sofia القديمة تقود إلى ثلاثة أماكن في ساوث بيتش."
+   ],
+   "outro": [
+    "The same man is in all three photos: Victor Kane.",
+    "نفس الرجل في الصور الثلاث: Victor Kane."
+   ],
+   "reward": 2000,
+   "objectives": [
+    {
+     "type": "photo",
+     "en": "Photograph the mansion gate on Ocean Drive",
+     "ar": "صوّر بوابة القصر في أوشن درايف",
+     "city": "Miami",
+     "x": -12,
+     "y": -648.9,
+     "radius": 7,
+     "time": 0,
+     "wanted": 0,
+     "duration": 0
+    },
+    {
+     "type": "photo",
+     "en": "Photograph the Lincoln Road passage",
+     "ar": "صوّر ممر لينكولن رود",
+     "city": "Miami",
+     "x": -600,
+     "y": -1184.5,
+     "radius": 7,
+     "time": 0,
+     "wanted": 0,
+     "duration": 0
+    },
+    {
+     "type": "photo",
+     "en": "Photograph the bench in Flamingo Park",
+     "ar": "صوّر المقعد في حديقة فلامنغو",
+     "city": "Miami",
+     "x": -695,
+     "y": -824,
+     "radius": 7,
+     "time": 0,
+     "wanted": 0,
+     "duration": 0
+    }
+   ]
+  },
+  {
+   "title": [
+    "3. Marina Meeting",
+    "٣. لقاء المرسى"
+   ],
+   "intro": [
+    "Someone wants to sell the missing file... it smells like a trap.",
+    "شخص يريد بيع الملف المفقود... رائحة فخ."
+   ],
+   "outro": [
+    "Kane owns half the police here. Time to head north.",
+    "Kane يملك نصف الشرطة هنا. حان وقت الشمال."
+   ],
+   "reward": 3000,
+   "objectives": [
+    {
+     "type": "goTo",
+     "en": "Meet the broker at 5th Street and Washington",
+     "ar": "قابل الوسيط عند تقاطع الشارع الخامس وواشنطن",
+     "city": "Miami",
+     "x": -262,
+     "y": -14,
+     "radius": 7,
+     "time": 0,
+     "wanted": 0,
+     "duration": 0
+    },
+    {
+     "type": "loseWanted",
+     "en": "It's a trap! Escape the police",
+     "ar": "إنه فخ! اهرب من الشرطة",
+     "city": "Miami",
+     "x": 0,
+     "y": 0,
+     "radius": 7,
+     "time": 0,
+     "wanted": 2,
+     "duration": 0
+    }
+   ]
+  },
+  {
+   "title": [
+    "4. Ticket North",
+    "٤. تذكرة إلى الشمال"
+   ],
+   "intro": [
+    "Emily Carter is waiting in New York.",
+    "Emily Carter بانتظارك في نيويورك."
+   ],
+   "outro": [
+    "",
+    ""
+   ],
+   "reward": 500,
+   "objectives": [
+    {
+     "type": "travel",
+     "en": "Go to the travel point (pink marker)",
+     "ar": "اذهب إلى نقطة السفر (العلامة الوردية)",
+     "city": "NewYork",
+     "x": 0,
+     "y": 0,
+     "radius": 7,
+     "time": 0,
+     "wanted": 0,
+     "duration": 0
+    }
+   ]
+  },
+  {
+   "title": [
+    "5. Under the Lights",
+    "٥. تحت الأضواء"
+   ],
+   "intro": [
+    "Kane's accountant is in Times Square tonight.",
+    "محاسب Kane في تايمز سكوير الليلة."
+   ],
+   "outro": [
+    "He led you straight to the Kane Industries garage.",
+    "قادك مباشرة إلى كراج Kane Industries."
+   ],
+   "reward": 4000,
+   "objectives": [
+    {
+     "type": "goTo",
+     "en": "Go to Times Square",
+     "ar": "اذهب إلى تايمز سكوير",
+     "city": "NewYork",
+     "x": -258,
+     "y": -805.0,
+     "radius": 7,
+     "time": 0,
+     "wanted": 0,
+     "duration": 0
+    },
+    {
+     "type": "enterVehicle",
+     "en": "He's leaving! Get a car",
+     "ar": "إنه يغادر! اركب سيارة",
+     "city": "NewYork",
+     "x": 0,
+     "y": 0,
+     "radius": 7,
+     "time": 0,
+     "wanted": 0,
+     "duration": 0
+    },
+    {
+     "type": "follow",
+     "en": "Tail the accountant's car without being seen",
+     "ar": "لاحق سيارة المحاسب دون أن يلاحظك",
+     "city": "NewYork",
+     "x": 0,
+     "y": 0,
+     "radius": 7,
+     "time": 0,
+     "wanted": 0,
+     "duration": 70
+    }
+   ]
+  },
+  {
+   "title": [
+    "6. Broken Trust",
+    "٦. ثقة مكسورة"
+   ],
+   "intro": [
+    "Emily has a drive with the ledgers. Someone tipped off the police.",
+    "Emily معها ذاكرة فيها الدفاتر. أحدهم أبلغ الشرطة."
+   ],
+   "outro": [
+    "The story is out. Kane is coming for you.",
+    "القصة نُشرت. Kane قادم إليك."
+   ],
+   "reward": 5000,
+   "objectives": [
+    {
+     "type": "goTo",
+     "en": "Pick up the drive from Emily in Bryant Park",
+     "ar": "استلم الذاكرة من Emily في براينت بارك",
+     "city": "NewYork",
+     "x": 20,
+     "y": -563.5,
+     "radius": 7,
+     "time": 0,
+     "wanted": 0,
+     "duration": 0
+    },
+    {
+     "type": "driveTo",
+     "en": "Get her to Metro News 24 before the police stop you",
+     "ar": "وصّلها إلى Metro News 24 قبل أن توقفك الشرطة",
+     "city": "NewYork",
+     "x": 690,
+     "y": -1288.0,
+     "radius": 12,
+     "time": 160,
+     "wanted": 1,
+     "duration": 0
+    }
+   ]
+  },
+  {
+   "title": [
+    "7. The Final Truth",
+    "٧. الحقيقة الأخيرة"
+   ],
+   "intro": [
+    "Face Victor Kane at his tower on 42nd Street.",
+    "واجه Victor Kane عند برجه في الشارع ٤٢."
+   ],
+   "outro": [
+    "NEON LEGACY — The city never forgets. Free roam unlocked.",
+    "NEON LEGACY — المدينة لا تنسى. اللعب الحر مفتوح."
+   ],
+   "reward": 25000,
+   "objectives": [
+    {
+     "type": "goTo",
+     "en": "Go to Kane Tower at Madison and 42nd",
+     "ar": "اذهب إلى برج Kane عند ماديسون والشارع ٤٢",
+     "city": "NewYork",
+     "x": 410,
+     "y": -692.3,
+     "radius": 9,
+     "time": 0,
+     "wanted": 0,
+     "duration": 0
+    },
+    {
+     "type": "survive",
+     "en": "Kane called in all his men — hold out!",
+     "ar": "Kane استدعى كل رجاله — اصمد!",
+     "city": "NewYork",
+     "x": 0,
+     "y": 0,
+     "radius": 7,
+     "time": 0,
+     "wanted": 4,
+     "duration": 90
+    },
+    {
+     "type": "loseWanted",
+     "en": "Escape the police and disappear into the city",
+     "ar": "اهرب من الشرطة واختفِ في المدينة",
+     "city": "NewYork",
+     "x": 0,
+     "y": 0,
+     "radius": 7,
+     "time": 0,
+     "wanted": 0,
+     "duration": 0
+    }
+   ]
+  }
+ ]
+}

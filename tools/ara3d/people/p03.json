@@ -1,0 +1,34 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p03",
+  "seed": 45226590,
+  "gender": 1.0,
+  "ageYears": 26,
+  "weight": 0.47,
+  "muscle": 0.5,
+  "height": 0.63,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.26,
+  "asian": 0.11,
+  "caucasian": 0.66,
+  "eyes": "darkbrown",
+  "hair": "buzz",
+  "facialHair": "none",
+  "outfit": "none",
+  "top": "oversized_tee",
+  "bottom": "resort_shorts",
+  "shoes": "slides",
+  "hairTint": "#3b2a1e",
+  "hairColor": "#3b2a1e",
+  "beardColor": "#3b2a1e",
+  "accessories": [
+   "watch_gold"
+  ]
+ }
+}

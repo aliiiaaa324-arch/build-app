@@ -1,0 +1,34 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p13",
+  "seed": 89002795,
+  "gender": 1.0,
+  "ageYears": 55,
+  "weight": 0.72,
+  "muscle": 0.31,
+  "height": 0.5,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.14,
+  "asian": 0.05,
+  "caucasian": 0.6,
+  "eyes": "brown",
+  "hair": "buzz",
+  "facialHair": "mustache_stubble",
+  "outfit": "none",
+  "top": "oversized_tee",
+  "bottom": "cargo_pants",
+  "shoes": "sneakers",
+  "hairTint": "#3b2a1e",
+  "hairColor": "#3b2a1e",
+  "beardColor": "#3b2a1e",
+  "accessories": [
+   "belt"
+  ]
+ }
+}

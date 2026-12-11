@@ -1,0 +1,37 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p08",
+  "seed": 25633795,
+  "gender": 0.0,
+  "ageYears": 23,
+  "weight": 0.59,
+  "muscle": 0.46,
+  "height": 0.49,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.79,
+  "asian": 0.07,
+  "caucasian": 0.17,
+  "eyes": "brown",
+  "hair": "afro01",
+  "makeup": 0,
+  "lipstick": "nude",
+  "eyeMakeup": "soft",
+  "earrings": "pearl_drops",
+  "earringMetal": "gold",
+  "outfit": "toigo_halter_dress_midi",
+  "shoes": "shoes03",
+  "hairTint": "#1a1410",
+  "hairColor": "#1a1410",
+  "beardColor": "#1a1410",
+  "outfitTint": "#ffffff",
+  "accessories": [
+   "bangles"
+  ]
+ }
+}

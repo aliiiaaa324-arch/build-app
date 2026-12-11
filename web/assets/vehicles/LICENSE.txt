@@ -1,0 +1,3 @@
+Vehicle and boat models: mint.gg free 3D models, dedicated to the public domain under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/). Source page of each model: manifest.json.
+Processed by tools/process_vehicles.py (scale, wheel split, texture size).

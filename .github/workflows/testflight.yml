@@ -1,0 +1,95 @@
+name: Upload to TestFlight (C++ engine)
+
+# Needs an Apple Developer Program account. Add these in GitHub:
+#   Settings > Secrets and variables > Actions > New repository secret
+#     ASC_KEY_ID       App Store Connect API key ID          (Users and Access > Integrations > App Store Connect API, role: Admin)
+#     ASC_ISSUER_ID    Issuer ID shown on the same page
+#     ASC_KEY_P8       Full text of the downloaded AuthKey_XXXX.p8 file
+#     APPLE_TEAM_ID    10-character Team ID (developer.apple.com > Account > Membership)
+#     BUNDLE_ID        (optional) bundle id of the app record you created in App Store Connect; default com.neonlegacy.game
+# Signing certificates and profiles are created automatically by Xcode with the API key (cloud signing).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ 'claude/ios-game', 'main' ]
+    paths-ignore: [ 'README.md' ]
+
+concurrency:
+  group: testflight
+  cancel-in-progress: true
+
+jobs:
+  testflight:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      BUNDLE_ID: ${{ secrets.BUNDLE_ID }}
+    steps:
+      - name: Check secrets
+        id: check
+        run: |
+          if [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$ASC_KEY_P8" ] || [ -z "$APPLE_TEAM_ID" ]; then
+            echo "TestFlight secrets are not set yet; skipping upload."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ok == 'true'
+        with:
+          submodules: recursive
+
+      - name: Cache MetalANGLE (GL ES on Metal)
+        if: steps.check.outputs.ok == 'true'
+        uses: actions/cache@v4
+        with:
+          path: metalangle-out
+          key: metalangle-ios-${{ hashFiles('tools/build_metalangle.sh') }}
+
+      - name: Build MetalANGLE.framework
+        if: steps.check.outputs.ok == 'true'
+        run: tools/build_metalangle.sh "$GITHUB_WORKSPACE/metalangle-out"
+
+      - name: Build, sign and upload
+        if: steps.check.outputs.ok == 'true'
+        run: |
+          set -eo pipefail
+          cmake -S cpp -B ios-build -G Xcode -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 -DCMAKE_OSX_ARCHITECTURES=arm64 -DNL_METALANGLE_DIR="$GITHUB_WORKSPACE/metalangle-out"
+          BID="${BUNDLE_ID:-com.neonlegacy.game}"
+          BUILD=$(( ${{ github.run_number }} + 1000 ))
+          KEYDIR="$RUNNER_TEMP/keys"; mkdir -p "$KEYDIR"
+          KEY="$KEYDIR/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$KEY"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+
+          xcodebuild archive -project ios-build/NeonLegacy.xcodeproj -scheme NeonLegacy -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/NL.xcarchive" \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Development" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" PRODUCT_BUNDLE_IDENTIFIER="$BID" CURRENT_PROJECT_VERSION="$BUILD" \
+            "${AUTH[@]}" | tail -40
+
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          sed -i '' 's/^          //' "$RUNNER_TEMP/export.plist"
+
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/NL.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" \
+            "${AUTH[@]}" | tail -40
+          echo "Uploaded build $BUILD of $BID to App Store Connect. It appears in TestFlight after Apple finishes processing (usually 5-30 min)."
+          rm -f "$KEY"

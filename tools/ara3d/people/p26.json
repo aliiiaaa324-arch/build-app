@@ -1,0 +1,39 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p26",
+  "seed": 72697105,
+  "gender": 0.0,
+  "ageYears": 31,
+  "weight": 0.45,
+  "muscle": 0.44,
+  "height": 0.44,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.86,
+  "asian": 0.05,
+  "caucasian": 0.0,
+  "eyes": "darkbrown",
+  "hair": "toigo_blunt_bob",
+  "makeup": 0.4,
+  "lipstick": "berry",
+  "eyeMakeup": "soft",
+  "earrings": "pearl_drops",
+  "earringMetal": "silver",
+  "outfit": "none",
+  "shoes": "slides",
+  "top": "tank_top",
+  "bottom": "resort_shorts",
+  "carry": "phone",
+  "accessories": [
+   "sunglasses_sleek"
+  ],
+  "hairTint": "#2a1d15",
+  "hairColor": "#2a1d15",
+  "beardColor": "#2a1d15"
+ }
+}

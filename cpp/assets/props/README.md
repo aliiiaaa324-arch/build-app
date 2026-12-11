@@ -1,0 +1,6 @@
+Street props from Poly Haven (https://polyhaven.com), licensed CC0 (public domain).
+Downloaded as glTF at 1k textures and packed into GLB by a small script; the bench kit was trimmed to one bench.
+Models: metal_trash_can, modular_street_seating, utility_box_01, utility_box_02, planter_box_01, barrel_03,
+cardboard_box_01, wooden_crate_02, plastic_crate_02, concrete_road_barrier_02.
+
+- `miami_kit.glb`: Miami street kit (art-deco hotel, apartments, corner bodega, Cuban cafe, 8-storey condo, with LOD1 and colliders), supplied by the project owner. Placed on fitting Miami lots by `City::placeKit`.

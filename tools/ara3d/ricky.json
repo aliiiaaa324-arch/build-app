@@ -1,0 +1,44 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "ricky",
+  "seed": 7311,
+  "gender": 1.0,
+  "ageYears": 38,
+  "weight": 0.62,
+  "muscle": 0.5,
+  "height": 0.42,
+  "proportions": 0.55,
+  "african": 0.12,
+  "asian": 0.04,
+  "caucasian": 0.7,
+  "eyes": "darkbrown",
+  "hair": "short04",
+  "facialHair": "mustache_stubble",
+  "hairTint": "#1e1612",
+  "hairColor": "#1e1612",
+  "beardColor": "#241a14",
+  "outfit": "none",
+  "top": "camp_shirt",
+  "bottom": "cargo_pants",
+  "shoes": "sneakers",
+  "garmentStyles": {
+   "camp_shirt": {
+    "pattern": "solid",
+    "color": "#2f4f4a"
+   },
+   "cargo_pants": {
+    "pattern": "solid",
+    "color": "#3a3630"
+   }
+  },
+  "accessories": [
+   "watch_gold"
+  ],
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium"
+ }
+}

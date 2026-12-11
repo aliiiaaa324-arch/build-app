@@ -1,0 +1,34 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p29",
+  "seed": 36761423,
+  "gender": 1.0,
+  "ageYears": 43,
+  "weight": 0.46,
+  "muscle": 0.42,
+  "height": 0.53,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.22,
+  "asian": 0.14,
+  "caucasian": 0.8,
+  "eyes": "darkbrown",
+  "hair": "short02",
+  "facialHair": "stubble",
+  "outfit": "none",
+  "top": "none",
+  "bottom": "resort_shorts",
+  "shoes": "slides",
+  "accessories": [
+   "cuban_chain"
+  ],
+  "hairTint": "#141210",
+  "hairColor": "#141210",
+  "beardColor": "#141210"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "ara-character",
+ "version": 1,
+ "params": {
+  "name": "p18",
+  "seed": 39150010,
+  "gender": 0.0,
+  "ageYears": 50,
+  "weight": 0.62,
+  "muscle": 0.46,
+  "height": 0.43,
+  "proportions": 0.55,
+  "rig": "game",
+  "faceBones": false,
+  "restPose": "A",
+  "detail": "medium",
+  "african": 0.86,
+  "asian": 0.01,
+  "caucasian": 0.01,
+  "eyes": "blackbrown",
+  "hair": "afro01",
+  "makeup": 0.25,
+  "lipstick": "pink",
+  "eyeMakeup": "soft",
+  "earrings": "small_hoops",
+  "earringMetal": "gold",
+  "outfit": "female_elegantsuit01",
+  "shoes": "heels",
+  "carry": "handbag",
+  "hairTint": "#2a1d15",
+  "hairColor": "#2a1d15",
+  "beardColor": "#2a1d15",
+  "accessories": [
+   "watch_silver"
+  ]
+ }
+}
