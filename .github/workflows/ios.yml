@@ -39,6 +39,7 @@ jobs:
           xcodebuild -project ios-build/NeonLegacy.xcodeproj -scheme NeonLegacy -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee build-ios.log | grep -E "error:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build-ios.log || { echo "::error::iPhone build failed"; exit 1; }
           APP=$(find ios-build -path '*Release-iphoneos/NeonLegacy.app' -type d | head -1)
           test -n "$APP"
           mkdir -p Payload out && cp -R "$APP" Payload/
