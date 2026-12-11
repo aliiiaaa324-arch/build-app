@@ -1804,8 +1804,8 @@ void Vehicle::create(PhysicsWorld& w, CarType t, vec3 p, float yaw, vec3 paint, 
     paintRGB = paint;
     paintMat.tint = paint;
     paintMat.patch = 1.0f;
-    paintMat.roughness = 0.22f;
-    paintMat.metallic = 0.35f;
+    paintMat.roughness = 0.14f;   // fresh clear coat: crisp reflections
+    paintMat.metallic = 0.45f;
     paintMat.specular = 0.7f;
     glassMat.tint = vec3(0.025f, 0.03f, 0.035f);
     glassMat.roughness = 0.04f;

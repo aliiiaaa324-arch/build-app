@@ -54,6 +54,7 @@ public:
     TrafficSystem traffic;
     std::vector<std::unique_ptr<Human>> lineup;     // test line-up of random people (body / face variety)
     std::vector<std::unique_ptr<Vehicle>> parked;   // cars the player left (physical, standing)
+    bool shotFreezeTraffic = false;                // car close-ups: the traffic stands still
     Vehicle* myCar = nullptr;                      // the car being driven (owned by `parked`)
     std::vector<std::unique_ptr<Boat>> boats;     // speedboats and jet skis (moored, or cruising with AI)
     Boat* myBoat = nullptr;
@@ -1684,16 +1685,36 @@ public:
             for (auto& v : parked) v.reset();
             parked.erase(std::remove(parked.begin(), parked.end(), nullptr), parked.end());
             traffic.clearKerbNear(vec3(-102.0f, 0, -325.0f), 25.0f);   // no kerb-parked car between the camera and the model
+            // and no traffic: a passing car would knock the model out of the picture; the rest stand still
+            for (int k; (k = traffic.nearestCar(vec3(-104.0f, 0, -330.0f), 60.0f)) >= 0;) traffic.take(k);
+            shotFreezeTraffic = true;
             int n = one ? 1 : 5;
             bool night = s == "carnight" || getenv("NL_NIGHT");
             tod.hour = night ? 21.3f : 15.6f;
             for (int i = 0; i < n; i++) {
                 parked.emplace_back(new Vehicle());
                 static const vec3 cols[] = {{0.93f, 0.93f, 0.91f}, {0.58f, 0.05f, 0.05f}, {0.66f, 0.67f, 0.69f}, {0.09f, 0.16f, 0.33f}, {0.03f, 0.03f, 0.035f}};
-                parked.back()->create(phys, CarType::Sedan, vec3(-104.0f, 0, -330 + i * 6.5f), PI * 0.5f, lin(cols[i]), true, one ? s.c_str() + 4 : lineup[i]);
+                vec3 col = cols[i];
+                if (one) {   // a close-up: a real factory colour chosen by the model's name (deep metallics, pearl white, silver)
+                    static const vec3 factory[] = {{0.05f, 0.09f, 0.22f}, {0.42f, 0.03f, 0.04f}, {0.62f, 0.63f, 0.65f}, {0.02f, 0.02f, 0.025f},
+                                                   {0.88f, 0.88f, 0.86f}, {0.16f, 0.17f, 0.18f}, {0.08f, 0.2f, 0.14f}, {0.35f, 0.3f, 0.24f}};
+                    uint32_t h = 2166136261u;
+                    for (const char* c = s.c_str() + 4; *c; c++) h = (h ^ uint8_t(*c)) * 16777619u;
+                    col = factory[h % 8];
+                }
+                CarType ct = CarType::Sedan;
+                if (one && s.compare(4, 4, "taxi") == 0) ct = CarType::Taxi;
+                if (one && s.compare(4, 6, "police") == 0) ct = CarType::Police;
+                parked.back()->create(phys, ct, vec3(-104.0f, 0, -330 + i * 6.5f), PI * 0.5f, lin(col), !getenv("NL_KINE"), one ? s.c_str() + 4 : lineup[i]);
                 parked.back()->lightsOn = night;
             }
-            if (one) { cam.pos = vec3(-99.2f, 1.25f, -335.0f); cam.target = vec3(-104.0f, 0.7f, -330.3f); cam.fov = 0.7f; }
+            if (one) {
+                cam.target = vec3(-104.0f, 0.7f, -330.3f);
+                // big vehicles (ambulance, police SUV) need the camera further back to fit in the picture
+                bool big = s.find("ambulance") != std::string::npos || s.find("police_suv") != std::string::npos;
+                cam.pos = cam.target + vec3(4.8f, 0.55f, -4.7f) * (big ? 1.45f : 1.0f);
+                cam.fov = 0.7f;
+            }
             if (getenv("NL_LIDS") && one) {   // test: bonnet and boot up, a quarter view from the front corner
                 auto& c = parked.back();
                 if (getenv("NL_PUNCH")) {   // test: three hard punches, at the door, the wing and the side window
@@ -2065,7 +2086,7 @@ public:
                 if (Human* h = crowd.agentHuman(int(i))) obstacles.push_back(h->pos);
             obstacles.push_back(player.position());
             for (auto& c : parked) obstacles.push_back(c->position());
-            traffic.update(dt, player.position(), obstacles);
+            if (!shotFreezeTraffic) traffic.update(dt, player.position(), obstacles);
         }
         crowd.update(dt, player.position(), cam);
         for (auto& p : people) p->update(dt);
