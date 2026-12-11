@@ -242,7 +242,7 @@ const EngineKit& engineKit(const std::string& name) {
 /// straight six in everything else
 std::string engineFor(const std::string& id) {
     if (const char* e = getenv("NL_ENGINE")) return e;   // shots: try another engine in a bay
-    for (const char* s : {"pickup", "suv", "military", "ontario", "truck", "van", "overland"}) if (id.find(s) != std::string::npos) return "v8diesel";
+    for (const char* s : {"pickup", "suv", "military", "ontario", "truck", "van", "overland", "offroad", "doixe"}) if (id.find(s) != std::string::npos) return "v8diesel";
     for (const char* s : {"coupe", "naran", "goblin"}) if (id.find(s) != std::string::npos) return "boxer6";
     return "i6turbo";
 }
@@ -453,15 +453,17 @@ CarModel* CarModel::get(CarType t) {
 
 std::string CarModel::pickId(CarType t, uint32_t seed) {
     // modelled cars (Sketchfab, CC BY; tools/sf_cars.py) for everyday traffic; credits in assets/vehicles/CREDITS.md
-    static const char* sedans[] = {"sf_hatch", "sf_hatch2", "sf_gourami", "sedan_silver", "sf_ontario", "sf_naran", "sf_smallsuv", "lux_sedan"};
-    static const char* suvs[] = {"sf_smallsuv", "sf_ontario", "sf_pickup", "sf_goblin", "sf_overland"};
+    static const char* sedans[] = {"sf_hatch", "sf_hatch2", "sf_gourami", "sedan_silver", "sf_ontario", "sf_naran", "sf_smallsuv", "lux_sedan",
+                                   "sf_yukon", "sf_van", "sf_yukon", "sf_hatch2"};
+    static const char* suvs[] = {"sf_smallsuv", "sf_ontario", "sf_pickup", "sf_goblin", "sf_overland", "sf_offroad", "sf_overland", "sf_offroad"};
+    static const char* taxis[] = {"sf_hatch2", "sf_gourami", "sf_yukon"};   // real models in taxi colours
     static const char* sports[] = {"sf_goblin", "sf_coupe", "sf_naran"};
     switch (t) {
-    case CarType::Taxi: return "taxi_white";
+    case CarType::Taxi: return taxis[seed % 3];
     case CarType::Police: return seed % 3 ? "police" : "police_suv";
-    case CarType::SUV: return suvs[seed % 5];
+    case CarType::SUV: return suvs[seed % 8];
     case CarType::Sports: return sports[seed % 3];
-    default: return sedans[seed % 8];
+    default: return sedans[seed % 12];
     }
 }
 

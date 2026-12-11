@@ -14,3 +14,6 @@ materials renamed, textures resized (tools/sf_cars.py).
 - `sf_ontario.glb`: "Roch Ontario X7" by oakar258 (oakar258), CC Attribution, https://sketchfab.com/3d-models/roch-ontario-x7-7cf3226824a94b0d909a7ba0949bb5fe
 - `sf_pickup.glb`: "pickup" by taeemtasbi (taeemtasbi), CC Attribution, https://sketchfab.com/3d-models/pickup-624e583ed005401881b200a26a7f226f. Modified: maker badge removed from the grille (tools/remove_badge.py).
 - `sf_overland.glb`: "4x4 Overland SUV Off-Road Adventure Vehicle 3D PBR (Game Ready)" by Jermesa Studio, from Fab (free, Fab Standard License, Personal/Professional), https://www.fab.com/listings/0fa99b41-bcc8-4d1a-9aad-4dd302fd429b. Included only as part of the game, not as a separate asset. Converted from USDZ (tools/usd2glb.py), fitted with tools/sf_cars.py.
+- `sf_offroad.glb`: "Suv" by Boris731 (vdv77), CC Attribution, https://sketchfab.com/3d-models/suv-08c8a89f535b4b8ebc20c58f77112fbc
+- `sf_yukon.glb`: "Yukon Compact T2" by oakar258 (oakar258), CC Attribution, https://sketchfab.com/3d-models/yukon-compact-t2-13cc3ffc69964894a2bc94154aed687f
+- `sf_van.glb`: "European Delivery Van" by Evan Hiltz (evan.hiltz), CC Attribution, https://sketchfab.com/3d-models/european-delivery-van-0b2f1ad95a79419f9a092420024d329c

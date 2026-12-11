@@ -614,7 +614,7 @@ public:
         grass.init(city);
         crowd.init(city, nav, phys, 40, 7);
         traffic.build(city);
-        traffic.init(phys, 88, 9);   // busier streets (spawns now pick lanes near the player)
+        traffic.init(phys, 110, 9);   // busier streets (spawns now pick lanes near the player)
         stores.build(city, phys);
         stationLights = stores.lights();
         if (camp.load()) { camp.place(city); camp.restore(Campaign::savePath()); }
