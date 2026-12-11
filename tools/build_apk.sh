@@ -27,7 +27,7 @@ find "$STAGE/assets" -name '*_8k.*' -delete
 "$BT/aapt2" compile --dir "$ROOT/cpp/android/res" -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/base.apk" --manifest "$ROOT/cpp/android/AndroidManifest.xml" -I "$JAR" -R "$OUT/res.zip" --auto-add-overlay
 ( cd "$STAGE" && zip -q -r -n .jpg:.png:.glb:.ktx:.ogg "$OUT/base.apk" lib assets )
-"$BT/zipalign" -P 16 -f 4 "$OUT/base.apk" "$OUT/aligned.apk"
+"$BT/zipalign" -p -f 4 "$OUT/base.apk" "$OUT/aligned.apk"
 if [ ! -f "$KS" ]; then
   keytool -genkeypair -keystore "$KS" -alias neonlegacy -keyalg RSA -keysize 2048 -validity 10000 \
           -storepass neonlegacy -keypass neonlegacy -dname "CN=NEON LEGACY, O=NEON LEGACY" >/dev/null 2>&1
