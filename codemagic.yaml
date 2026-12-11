@@ -8,6 +8,8 @@ workflows:
     max_build_duration: 120
     environment:
       xcode: latest
+      vars:
+        GIT_LFS_SKIP_SMUDGE: "1"   # the APK / zip downloads in download/ are not needed for the iPhone build
     triggering:
       events: [push]
       branch_patterns:

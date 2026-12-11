@@ -1,0 +1,3 @@
+[lfs]
+	# the big release files (APK / Windows zip) are not needed to build: clones and CI skip them
+	fetchexclude = download/*

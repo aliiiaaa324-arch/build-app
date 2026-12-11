@@ -156,7 +156,10 @@ private:
     JPH::VehicleConstraint* veh = nullptr;          // owned (reference counted)
     JPH::VehicleCollisionTester* tester = nullptr;  // owned (reference counted)
     JPH::WheeledVehicleController* ctrl = nullptr;
-    float baseTorque = 0;              // the stock engine's peak torque (Nm), before upgrades
+    float baseTorque = 0;
+    // instrument needles: a damped spring toward the reading (they have weight), and the start-up sweep
+    float needleF[2] = {0, 0}, needleV[2] = {0, 0}, sweepT = -1;
+    bool wasOccupied = false;              // the stock engine's peak torque (Nm), before upgrades
     float attachY = 0.5f;              // suspension attachment height (local)
     void destroyPhysics();
     Mesh bodyMesh, glassMesh, trimMesh, lightMesh, tailMesh;

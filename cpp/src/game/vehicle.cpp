@@ -2119,6 +2119,29 @@ void Vehicle::update(float dt) {
     doorOpen += clampf(doorTarget - doorOpen, -dt * 2.2f, dt * 2.2f);
     hoodOpen += clampf(hoodTarget - hoodOpen, -dt * 1.4f, dt * 1.1f);
     bootOpen += clampf(bootTarget - bootOpen, -dt * 1.4f, dt * 1.1f);
+    // the cluster: switching on sweeps both needles to the stop and back (a self-test, as real cars do); after that
+    // they follow speed and revs through a light, damped spring, so they swing up and settle instead of jumping
+    if (occupied && !wasOccupied && health > 0) sweepT = 0;
+    wasOccupied = occupied;
+    if (!model->interior.dials.empty()) {
+        float tgt[2];
+        if (sweepT >= 0) {
+            sweepT += dt;
+            float k = sweepT < 0.6f ? sweepT / 0.6f : sweepT < 0.9f ? 1.0f : std::max(0.0f, 1.0f - (sweepT - 0.9f) / 0.6f);
+            tgt[0] = tgt[1] = k * k * (3.0f - 2.0f * k);
+            if (sweepT > 1.5f) sweepT = -1;
+        } else {
+            float topKmh = 260.0f, topRpm = 8000.0f;
+            for (const auto& dl : model->interior.dials) (dl.kind == 0 ? topKmh : topRpm) = dl.maxV;
+            tgt[0] = clampf(std::fabs(spd) * 3.6f / topKmh, 0.0f, 1.0f);
+            tgt[1] = clampf((occupied && health > 0 ? rpmV : 0.0f) / topRpm, 0.0f, 1.0f);
+        }
+        for (int q = 0; q < 2; q++) {   // spring: ~7 Hz, slightly under-damped (a small overshoot on a blip)
+            float w = q == 1 ? 46.0f : 30.0f, zeta = 0.72f;
+            needleV[q] += (w * w * (tgt[q] - needleF[q]) - 2.0f * zeta * w * needleV[q]) * std::min(dt, 0.02f);
+            needleF[q] = clampf(needleF[q] + needleV[q] * std::min(dt, 0.02f), -0.01f, 1.01f);
+        }
+    }
     if (!shards.empty()) updateShards(dt);
     for (int sd = 0; sd < 2; sd++)
         if (!mirrorBody[sd].IsInvalid() && (mirrorLife[sd] -= dt) <= 0) phys->remove(mirrorBody[sd]);
@@ -2297,8 +2320,9 @@ void Vehicle::submit(Renderer& r, const Camera& cam) {
         }
         // live needles over the cluster: speed and revs (drawn when you can see the dash)
         if (!model->interior.dials.empty() && (cockpit || doorOpen > 0.01f || length(cam.pos - pos) < 4.5f)) {
-            static Mesh needle;
-            static uint32_t needleN = 0;
+            static Mesh needle, hubCap;
+            static uint32_t needleN = 0, hubN = 0;
+            static Material hubMat;
             static Material needleMat;
             if (!needleN) {
                 MeshBuilder nb;
@@ -2309,6 +2333,17 @@ void Vehicle::submit(Renderer& r, const Camera& cam) {
                 nb.tri(a, b, c2, nn); nb.tri(a, c2, d, nn);
                 needle = nb.build();
                 needleN = uint32_t(nb.idx.size());
+                // the hub cap over the needle's pivot: a small domed disc (unit radius, raised a touch toward the eye)
+                MeshBuilder hb;
+                uint32_t c0 = hb.add(vec3(0, 0, 0.5f), nn, vec2(0.5f, 0.5f));
+                for (int k = 0; k < 20; k++) {
+                    float a0 = TAU * k / 20.0f, a1 = TAU * (k + 1) / 20.0f;
+                    uint32_t p0 = hb.add(vec3(std::cos(a0), std::sin(a0), 0.2f), nn, vec2(0, 0)), p1 = hb.add(vec3(std::cos(a1), std::sin(a1), 0.2f), nn, vec2(1, 0));
+                    hb.tri(c0, p0, p1, nn);
+                }
+                hubCap = hb.build();
+                hubN = uint32_t(hb.idx.size());
+                hubMat.tint = vec3(0.025f, 0.025f, 0.028f); hubMat.roughness = 0.3f; hubMat.metallic = 0.6f; hubMat.twoSided = true; hubMat.castShadow = false;
                 needleMat.tint = vec3(1.0f, 0.32f, 0.04f);
                 needleMat.emissive = TextureCache::solid(255, 110, 20);
                 needleMat.emission = 2.2f;
@@ -2342,8 +2377,7 @@ void Vehicle::submit(Renderer& r, const Camera& cam) {
             }
             const float a0 = PI * 0.75f, sweep = PI * 1.5f;   // 7:30 round to 4:30, as printed on the dials
             for (const auto& dl : model->interior.dials) {
-                float val = dl.kind == 0 ? std::fabs(spd) * 3.6f : ((occupied && health > 0) ? rpmV : 0.0f);
-                float f = clampf(val / dl.maxV, 0.0f, 1.0f);
+                float f = clampf(needleF[dl.kind == 0 ? 0 : 1], 0.0f, 1.0f);
                 float an = a0 + sweep * f;
                 vec3 dir = dl.right * std::cos(an) - dl.up * std::sin(an);   // screen y grows down
                 vec3 side = normalize(cross(dl.n, dir));
@@ -2353,6 +2387,14 @@ void Vehicle::submit(Renderer& r, const Camera& cam) {
                 L.m[8] = dl.n.x; L.m[9] = dl.n.y; L.m[10] = dl.n.z; L.m[11] = 0;
                 L.m[12] = dl.c.x; L.m[13] = dl.c.y; L.m[14] = dl.c.z; L.m[15] = 1;
                 put(needle, {0, needleN, 0}, &needleMat, X * L);
+                mat4 Hc;
+                float hr = dl.r * 0.075f;
+                Hc.m[0] = dl.right.x * hr; Hc.m[1] = dl.right.y * hr; Hc.m[2] = dl.right.z * hr; Hc.m[3] = 0;
+                Hc.m[4] = dl.up.x * hr; Hc.m[5] = dl.up.y * hr; Hc.m[6] = dl.up.z * hr; Hc.m[7] = 0;
+                Hc.m[8] = dl.n.x * hr * 0.05f; Hc.m[9] = dl.n.y * hr * 0.05f; Hc.m[10] = dl.n.z * hr * 0.05f; Hc.m[11] = 0;
+                vec3 hp = dl.c + dl.n * (hr * 0.04f);
+                Hc.m[12] = hp.x; Hc.m[13] = hp.y; Hc.m[14] = hp.z; Hc.m[15] = 1;
+                put(hubCap, {0, hubN, 0}, &hubMat, X * Hc);
             }
         }
         // the cabin is drawn when you are in it, a door is open, or you stand at the window (tinted glass hides it beyond)
