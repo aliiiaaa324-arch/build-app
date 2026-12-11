@@ -350,7 +350,7 @@ public:
             // see-through: a thick leather rim with grip bumps, three wide spokes and a round hub, all half clear
             bool held = wheelId >= 0;
             float al = held ? 0.62f : 0.42f;
-            vec4 leather(0.06f, 0.065f, 0.07f, al), hi(1, 1, 1, held ? 0.5f : 0.3f);
+            vec4 leather(1, 1, 1, held ? 0.32f : 0.2f), hi(1, 1, 1, held ? 0.85f : 0.6f);   // clear glass, white edges
             ui.ring(wheelC, wheelR, 20 * u, leather, 72);
             ui.ring(wheelC, wheelR + 9 * u, 1.5f * u, hi, 72);                 // outer and inner edge highlights
             ui.ring(wheelC, wheelR - 9 * u, 1.5f * u, hi, 72);
@@ -367,7 +367,7 @@ public:
             }
             float top = -PI * 0.5f + wheelAng;   // the centre mark at 12 o'clock
             ui.line(wheelC + vec2(std::cos(top), std::sin(top)) * (wheelR - 9 * u), wheelC + vec2(std::cos(top), std::sin(top)) * (wheelR + 9 * u), 7 * u, vec4(accent.x, accent.y, accent.z, 0.85f));
-            ui.circle(wheelC, 34 * u, leather);
+            ui.circle(wheelC, 34 * u, vec4(1, 1, 1, held ? 0.25f : 0.14f));
             ui.ring(wheelC, 34 * u, 2 * u, hi);
             ui.ring(wheelC, 14 * u, 2 * u, vec4(accent.x, accent.y, accent.z, al));
         }
@@ -388,13 +388,21 @@ public:
                 bool gas = &b == &btns[B_GAS];
                 float pw = gas ? b.r * 1.1f : b.r * 1.8f, ph = gas ? b.r * 2.1f : b.r * 1.5f;
                 float x0 = b.c.x - pw * 0.5f, y0 = b.c.y - ph * 0.5f;
-                vec4 face(0.05f, 0.055f, 0.06f, b.held ? 0.7f : 0.45f);
+                vec4 face(1, 1, 1, b.held ? 0.3f : 0.16f);
+                {   // white outline
+                    vec4 e(1, 1, 1, b.held ? 0.85f : 0.55f);
+                    float t = 2.5f * u, r = 10 * u;
+                    ui.line(vec2(x0 + r, y0), vec2(x0 + pw - r, y0), t, e); ui.line(vec2(x0 + r, y0 + ph), vec2(x0 + pw - r, y0 + ph), t, e);
+                    ui.line(vec2(x0, y0 + r), vec2(x0, y0 + ph - r), t, e); ui.line(vec2(x0 + pw, y0 + r), vec2(x0 + pw, y0 + ph - r), t, e);
+                    ui.line(vec2(x0, y0 + r), vec2(x0 + r, y0), t, e); ui.line(vec2(x0 + pw - r, y0), vec2(x0 + pw, y0 + r), t, e);
+                    ui.line(vec2(x0, y0 + ph - r), vec2(x0 + r, y0 + ph), t, e); ui.line(vec2(x0 + pw - r, y0 + ph), vec2(x0 + pw, y0 + ph - r), t, e);
+                }
                 ui.rect(x0, y0, pw, ph, face, 12 * u);
                 if (b.held) ui.rect(x0, y0, pw, ph, vec4(accent.x, accent.y, accent.z, 0.25f), 12 * u);
                 int ribs = gas ? 7 : 5;
                 for (int k = 0; k < ribs; k++) {
                     float y = y0 + ph * (k + 1.0f) / (ribs + 1.0f);
-                    ui.line(vec2(x0 + pw * 0.18f, y), vec2(x0 + pw * 0.82f, y), 3 * u, vec4(1, 1, 1, 0.22f));
+                    ui.line(vec2(x0 + pw * 0.18f, y), vec2(x0 + pw * 0.82f, y), 3 * u, vec4(1, 1, 1, 0.5f));
                 }
                 float ts = 17 * u;
                 ui.text(b.c.x, y0 + ph + 6 * u, ts, L(b.en, b.ar), vec4(1, 1, 1, 0.8f), UI::Center, false);

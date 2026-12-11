@@ -620,12 +620,20 @@ void updateCops(float dt) {
         float thr = dist > 25.0f ? 1.0f : (dist > 9.0f ? 0.5f : 0.0f);
         if (ahead < -0.2f) { thr = dist > 15.0f ? 0.7f : -0.6f; steer = side > 0 ? 1.0f : -1.0f; }
         c->drive(thr, steer, dist < 7.0f);
-        // busted: on foot, a cop right beside you while they can see you
-        if (!myCar && dist < 6.5f && life.heat.unseen < 1.0f && std::fabs(c->speed()) < 4.0f) {
-            int fine = std::max(500, money / 10);
-            money = std::max(0, money - fine);
+        // busted: a cop right beside you while they can see you, on foot or stopped in a car (they pull you out).
+        // Everything on you that the law takes is confiscated: all the cash you carry, the gun and its ammunition
+        bool stoppedInCar = myCar && !myBoat && std::fabs(myCar->speed()) < 1.5f;
+        if ((!myCar || stoppedInCar) && dist < 6.5f && life.heat.unseen < 1.0f && std::fabs(c->speed()) < 4.0f) {
+            if (stoppedInCar) toggleCar();   // dragged out of the car
+            int cash = money;
+            int rounds = ammo + ammoReserve;
+            money = 0;
+            ammo = 0; ammoReserve = 0; reloadT = 0;
             life.heat = Heat();
-            notify(std::string(L("BUSTED - you paid $", "انمسكت - دفعت $")) + std::to_string(fine), 6.0f);
+            std::string msg = std::string(L("BUSTED - confiscated: $", "انمسكت - صادروا: $")) + std::to_string(cash);
+            if (rounds > 0) msg += L(", your pistol and ", "، مسدسك و") + std::to_string(rounds) + L(" rounds", " طلقة");
+            notify(msg, 7.0f);
+            break;
         }
     }
 }

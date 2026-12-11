@@ -248,12 +248,15 @@ std::string engineFor(const std::string& id) {
 
 /// fit a kit into the bay (x0 bulkhead .. x1 radiator, floor yF, opening yT, half width bw about zc) and append its
 /// pieces (only those with stage in [stageMin, stageMax]) as sub-meshes; materials are appended to `mats`
-void fitEngine(const EngineKit& k, float x0, float x1, float yF, float yT, float zc, float bw, int stageMin, int stageMax,
+void fitEngine(const EngineKit& k, float realLen, float x0, float x1, float yF, float yT, float zc, float bw, int stageMin, int stageMax,
                std::vector<Vertex>& ev, std::vector<uint32_t>& ei, std::vector<SubMesh>& subs, std::vector<int>& stages,
                std::vector<Material>& mats) {
     if (!k.ok) return;
     vec3 ext = k.bmax - k.bmin;   // engine length is along z, width along x
-    float s = std::min({(x1 - x0) * 0.92f / ext.z, (yT + 0.04f - yF) / ext.y, bw * 2.0f * 0.95f / ext.x});
+    // real size first (the engine's own length in metres), then shrunk only if the bay is too small for it
+    float sReal = realLen / ext.z;
+    float sFit = std::min({(x1 - x0) * 0.97f / ext.z, (yT + 0.12f - yF) / ext.y, bw * 2.0f / ext.x});
+    float s = std::min(sReal, sFit);
     vec3 c = (k.bmin + k.bmax) * 0.5f;
     float cx = (x0 + x1) * 0.5f;
     int mat0 = int(mats.size());
@@ -1251,9 +1254,9 @@ CarModel* CarModel::getGlb(const std::string& id, CarType t) {
                 // what is under it: an engine bay (block, cam cover, battery, reservoirs, strut towers) or a carpeted floor
                 std::vector<Vertex> bv; std::vector<uint32_t> bi;
                 // kept well inside the panels (the wings and bumper taper towards the ends)
-                float x0 = lx0 + 0.06f, x1 = lx1 - 0.08f, depth = 0.3f, yTop = gy0 - 0.16f, bw = hw * 0.56f;
+                float x0 = lx0 + 0.06f, x1 = lx1 - 0.08f, depth = 0.3f, yTop = gy0 - 0.16f, bw = hw * (end == 0 ? 0.68f : 0.56f);   // the bay fills the bonnet's opening
                 // the engine bay goes down to the subframe (about the axle line); the boot floor stays shallow
-                if (end == 0) depth = std::clamp(yTop - m->wheelAt[0].y * 0.8f, 0.3f, 0.75f);
+                if (end == 0) depth = std::clamp(yTop - std::max(m->wheelAt[0].y * 0.8f, m->wheelAt[0].y + 0.06f - 0.12f * (m->wheelAt[0].y < 0.38f)), 0.3f, 0.75f);
                 if (end == 0) {
                     // some models are closed shells: panels inside the bay (under the bonnet) would hide the engine.
                     // Nothing in there is seen with the bonnet shut, so the bay's volume is cleared
@@ -1264,7 +1267,7 @@ CarModel* CarModel::getGlb(const std::string& id, CarType t) {
                         keep.reserve(l.size());
                         for (size_t k = 0; k + 2 < l.size(); k += 3) {
                             vec3 ce = (v[l[k]].p + v[l[k + 1]].p + v[l[k + 2]].p) * (1.0f / 3.0f);
-                            bool inside = ce.x > x0 + 0.02f && ce.x < x1 - 0.02f && ce.y > yTop - depth + 0.02f && ce.y < ly1 - 0.03f &&
+                            bool inside = ce.x > x0 + 0.02f && ce.x < x1 - 0.02f && ce.y > yTop - depth + 0.02f &&
                                           std::fabs(ce.z - zc) < hw * 0.7f;
                             if (inside) { cleared++; continue; }
                             keep.push_back(l[k]); keep.push_back(l[k + 1]); keep.push_back(l[k + 2]);
@@ -1274,19 +1277,43 @@ CarModel* CarModel::getGlb(const std::string& id, CarType t) {
                     if (cleared) std::fprintf(stderr, "car %s: %zu tris cleared from the engine bay\n", id.c_str(), cleared);
                 }
                 float cx = (x0 + x1) * 0.5f, len = (x1 - x0) * 0.5f;
+                // how high the opening's edges are (the lowest point of the lid along each edge): the walls go up to
+                // just under them, so no gap shows the road or the inside of the body when the lid is up
+                float eSide = 1e9f, eBack = 1e9f, eFront = 1e9f;
+                for (auto& [mt, l] : lid)
+                    for (uint32_t k : l) {
+                        const vec3& q = v[k].p;
+                        if (std::fabs(q.z - zc) > hw * 0.62f) eSide = std::min(eSide, q.y);
+                        if (q.x < lx0 + 0.12f) eBack = std::min(eBack, q.y);
+                        if (q.x > lx1 - 0.12f) eFront = std::min(eFront, q.y);
+                    }
+                auto wallTop = [&](float e) { return e < 1e8f ? std::max(yTop, e - 0.015f) : yTop; };
+                float ySide = wallTop(eSide), yBack = wallTop(eBack), yFront = wallTop(eFront);
+                float bwOpen = hw * 0.73f;
                 addBox(bv, bi, vec3(cx, yTop - depth, zc), vec3(len, 0.02f, bw));               // tub floor
-                for (float sd : {-1.0f, 1.0f}) addBox(bv, bi, vec3(cx, yTop - depth * 0.5f, zc + sd * bw), vec3(len, depth * 0.5f, 0.02f));
-                for (float ex : {x0, x1}) addBox(bv, bi, vec3(ex, yTop - depth * 0.5f, zc), vec3(0.02f, depth * 0.5f, bw));   // bulkhead / radiator wall
+                for (float sd : {-1.0f, 1.0f}) {
+                    float yB = yTop - depth;
+                    addBox(bv, bi, vec3(cx, (yB + ySide) * 0.5f, zc + sd * bw), vec3(len, (ySide - yB) * 0.5f, 0.02f));   // inner wings
+                    // the wing tops: a ledge from the inner wing out to the edge of the opening, just under it
+                    if (bwOpen > bw + 0.01f) addBox(bv, bi, vec3(cx, ySide, zc + sd * (bw + bwOpen) * 0.5f), vec3(len, 0.012f, (bwOpen - bw) * 0.5f));
+                }
+                addBox(bv, bi, vec3(x0, (yTop - depth + yBack) * 0.5f, zc), vec3(0.02f, (yBack - (yTop - depth)) * 0.5f, bwOpen));    // bulkhead
+                addBox(bv, bi, vec3(x1, (yTop - depth + yFront) * 0.5f, zc), vec3(0.02f, (yFront - (yTop - depth)) * 0.5f, bw));  // radiator panel (the nose narrows: no wider than the tub)
+                // scuttle: from the bulkhead back to where the lid starts (under the windscreen wipers)
+                if (end == 0 && x0 > lx0 - 0.1f) addBox(bv, bi, vec3((x0 + lx0 - 0.06f) * 0.5f, yBack, zc), vec3((x0 - lx0 + 0.06f) * 0.5f + 0.02f, 0.012f, bwOpen));
+                if (end == 1 && x1 < lx1 + 0.1f) addBox(bv, bi, vec3((x1 + lx1 + 0.06f) * 0.5f, yFront, zc), vec3((lx1 + 0.06f - x1) * 0.5f + 0.02f, 0.012f, bwOpen));
                 if (end == 0) {
                     // the engine: a real model by car, the workshop's intake and intercooler from the turbo six's kit
                     m->engineName = engineFor(id);
                     std::vector<Vertex> ev; std::vector<uint32_t> ei;
                     m->engineMesh.subs.clear(); m->engStage.clear(); m->engMats.clear();
                     const EngineKit& kit = engineKit(m->engineName);
-                    float ex1 = x1 - 0.16f, ebw = bw * 0.62f;   // in front: the radiator; at the sides: battery, reservoirs, towers
-                    fitEngine(kit, x0, ex1, yTop - depth, yTop, zc, ebw, 0, 2, ev, ei, m->engineMesh.subs, m->engStage, m->engMats);
+                    float ex1 = x1 - 0.14f, ebw = bw * 0.74f;   // in front: the radiator; at the sides: battery, reservoirs, towers
+                    // real lengths of the block with its accessories (m): straight six, big V8 diesel, flat six
+                    float realLen = m->engineName == "v8diesel" ? 1.05f : m->engineName == "boxer6" ? 0.78f : 0.88f;
+                    fitEngine(kit, realLen, x0, ex1, yTop - depth, yTop, zc, ebw, 0, 2, ev, ei, m->engineMesh.subs, m->engStage, m->engMats);
                     if (m->engineName != "i6turbo")
-                        fitEngine(engineKit("i6turbo"), x0, ex1, yTop - depth, yTop, zc, ebw, 1, 2, ev, ei, m->engineMesh.subs, m->engStage, m->engMats);
+                        fitEngine(engineKit("i6turbo"), 0.88f * std::min(1.0f, (ex1 - x0) * 0.97f / 0.88f), x0, ex1, yTop - depth, yTop, zc, ebw, 1, 2, ev, ei, m->engineMesh.subs, m->engStage, m->engMats);
                     {   // the rest of the bay round it
                         MeshBuilder metal, plastic;
                         buildBayDressing(metal, plastic, x0, x1, yTop - depth, yTop, zc, bw);
@@ -2418,7 +2445,7 @@ void Vehicle::submit(Renderer& r, const Camera& cam) {
                 // the bay is painted in the body colour at the factory, a little duller (no clear coat polish) and
                 // dusty; the engine sits in it in its own metal and plastic colours
                 // (models with a painted livery texture: their colour is not known here, a dark graphite primer instead)
-                bayPaint.tint = model->paintable ? paintRGB * 0.82f + vec3(0.012f, 0.011f, 0.01f) : vec3(0.07f, 0.072f, 0.075f);
+                bayPaint.tint = model->paintable ? paintRGB * 0.62f + vec3(0.01f, 0.01f, 0.01f) : vec3(0.07f, 0.072f, 0.075f);
                 bayPaint.roughness = 0.42f; bayPaint.metallic = 0.15f; bayPaint.specular = 0.5f; bayPaint.twoSided = true;
                 put(model->bayMesh, model->bayMesh.subs[0], &bayPaint, X);
             }
