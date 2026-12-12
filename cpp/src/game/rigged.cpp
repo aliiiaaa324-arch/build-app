@@ -131,6 +131,32 @@ static Texture* naturalHairTexture(const std::string& key, const uint8_t* data, 
     return TextureCache::fromPixels(key, w, h, px.data(), true);
 }
 
+/// long hair strand texture with depth: the exported map is near white with faint grey strands, so under any tint it
+/// reads as one flat sheet. Contrast is raised (the grey between strands darkens) and fine strands are drawn along the
+/// texture's v direction (the way this hair falls), each a little lighter or darker, so single hairs and gaps show
+static Texture* strandHairTexture(const std::string& key, const uint8_t* data, size_t len) {
+    int w = 0, h = 0, c = 0;
+    uint8_t* src = stbi_load_from_memory(data, int(len), &w, &h, &c, 4);
+    if (!src) return nullptr;
+    std::vector<uint8_t> px(src, src + size_t(w) * h * 4);
+    stbi_image_free(src);
+    auto hash = [](uint32_t v) { v = (v ^ 61u) ^ (v >> 16); v *= 9u; v ^= v >> 4; v *= 0x27d4eb2du; v ^= v >> 15; return float(v & 0xffff) / 65535.0f; };
+    for (int y = 0; y < h; y++)
+        for (int x = 0; x < w; x++) {
+            uint8_t* q = &px[(size_t(y) * w + x) * 4];
+            if (q[3] < 140) q[0] = q[1] = q[2] = 200;   // the see-through tips: hair colour, not the dark background (no black outline)
+            float L = (0.3f * q[0] + 0.59f * q[1] + 0.11f * q[2]) / 255.0f;
+            float v = std::pow(std::clamp(L, 0.0f, 1.0f), 1.8f);
+            // a strand every column, its shade drifting slowly down its length; a darker gap now and then
+            float s0 = hash(uint32_t(x)), s1 = hash(uint32_t(x) * 7919u + uint32_t(y / 97));
+            float strand = 0.8f + 0.2f * (0.6f * s0 + 0.4f * s1);
+            if (hash(uint32_t(x) * 31u + 17u) < 0.08f) strand *= 0.82f;
+            float o = std::clamp(v * strand, 0.0f, 1.0f) * 255.0f;
+            q[0] = q[1] = q[2] = uint8_t(o);
+        }
+    return TextureCache::fromPixels(key, w, h, px.data(), true);
+}
+
 /// pulls facial hair card vertices toward the nearest skin vertex (within 3 cm) to ~15% of their height and gives
 /// them the skin's normal, so a moustache lies on the lip and shades with the face instead of standing off like felt
 static int layHair(std::vector<Vertex>& verts, const std::vector<uint32_t>& hairV, const std::vector<vec3>& skinP,
@@ -420,6 +446,18 @@ bool RigModel::load(const std::string& rel) {
                 mt.alphaTest = true; mt.softEdge = true; mt.twoSided = true; mt.roughness = std::min(mt.roughness, 0.55f); mt.specular = 0.4f;
                 // the scalp hair itself: strand shading (a soft sheen that runs along the hair, not a plastic white streak)
                 if (nm == "hair" || nm.find("short") != std::string::npos || nm.find("buzz") != std::string::npos) mt.shading = Shading::Hair;
+                // Sofia's long hair: its strand texture is near white, and the exported near-black tint flattens it into
+                // a dark sheet. A deep brown keeps it dark but lets the strands, their tips and the sheen show
+                if (nm == "hair" && rel.rfind("characters/sofia", 0) == 0 && pbr.contains("baseColorTexture") && J.contains("textures")) {
+                    mt.tint = vec3(0.105f, 0.066f, 0.044f);
+                    int img = J["textures"][int(pbr["baseColorTexture"]["index"])].value("source", -1);
+                    if (img >= 0 && J["images"][img].contains("bufferView")) {
+                        const json& v = J["bufferViews"][int(J["images"][img]["bufferView"])];
+                        size_t off = v.value("byteOffset", 0), len = v.value("byteLength", 0);
+                        if (off + len <= binLen)
+                            if (Texture* nt = strandHairTexture(rel + "#strandhair", bin + off, len)) mt.albedo = nt;
+                    }
+                }
                 if (nm == "hair" && rel.rfind("characters/ethan", 0) == 0 && pbr.contains("baseColorTexture") && J.contains("textures")) {
                     int img = J["textures"][int(pbr["baseColorTexture"]["index"])].value("source", -1);
                     if (img >= 0 && J["images"][img].contains("bufferView")) {
