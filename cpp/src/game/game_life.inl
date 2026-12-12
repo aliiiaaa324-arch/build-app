@@ -48,10 +48,10 @@ vec3 topColor() const { return player.body.look.top; }
 /// a hero's look with the player's saved choices (Sofia's make-up)
 Look heroLook(int h) const {
     Look l = Look::hero(h);
-    if (h == 0 && life.outfit > 0) l.rig = "characters/ethan_c" + std::to_string(std::clamp(life.outfit, 1, kOutfitCount - 1)) + ".glb";
+    if (h == 0) l.rig = "characters/hero.glb";      // the new Ethan (CC-BY scan; outfits were made for the old model)
     if (h == 1) l.rig = "characters/heroine.glb";   // the new Sofia (make-up looks were made for the old model)
     int hc = h == 0 ? life.hairEthan : life.hairSofia;
-    if (h <= 1 && hc > 0) l.hairRig = std::string("characters/hair/") + (h == 0 ? "ethan_h" : "sofia_h") + std::to_string(hc) + ".glb";
+    if (h == 1 && hc > 0) l.hairRig = std::string("characters/hair/") + (h == 0 ? "ethan_h" : "sofia_h") + std::to_string(hc) + ".glb";
     return l;
 }
 /// put on a top from the shop catalogue: the built-in body takes its colours and print, a rigged outfit (Ethan's

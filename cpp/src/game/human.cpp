@@ -174,7 +174,7 @@ Look Look::hero(int which) {
         for (int k = 0; k < 8; k++) l.face[k] = f[k];
         l.top = {0.92f, 0.92f, 0.9f}; l.bottom = {0.16f, 0.22f, 0.36f}; l.shoes = {0.12f, 0.1f, 0.09f};
         l.shortSleeves = true; l.shorts = false;
-        l.rig = "characters/ethan_suit.glb";
+        l.rig = "characters/hero.glb";   // CC-BY model, see characters/CREDITS.md
     } else {
         // Sofia: 28, 1.68 m, slim and fit; light-tan skin, long dark hair, high cheekbones, fine nose, hazel eyes
         l.female = true;
