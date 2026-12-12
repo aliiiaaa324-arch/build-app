@@ -609,18 +609,36 @@ void City::buildRoads(size_t from) {
                         vec2 base = a + dir * t + n * (e0 + 0.45f * sd);
                         vec2 toRoad = n * -sd;
                         vec3 pb3 = v3(base, kWalkY);
-                        poles[key].box(pb3 + vec3(0, 3.6f, 0), vec3(0.07f, 0, 0), vec3(0, 3.6f, 0), vec3(0, 0, 0.07f));
-                        poles[key].box(pb3 + vec3(0, 0.35f, 0), vec3(0.13f, 0, 0), vec3(0, 0.35f, 0), vec3(0, 0, 0.13f));
                         vec3 ax = v3(toRoad, 0), side = v3(dir, 0);
-                        poles[key].box(pb3 + vec3(0, 7.15f, 0) + ax * 0.85f, ax * 0.85f, vec3(0, 0.05f, 0), side * 0.05f);
+                        // modelled city street light (CC BY, kmb_jr): tapered pole on a plinth, curved arm, LED head.
+                        // Model space: y up, arm along +z; node "pole" is metal, "head" the glowing lens.
+                        static GltfModel lampG = GltfModel::load("props/street_light.glb");
                         vec3 head = pb3 + vec3(0, 7.05f, 0) + ax * 1.75f;
-                        heads[key].box(head, ax * 0.32f, vec3(0, 0.08f, 0), side * 0.16f);
+                        if (!lampG.parts.empty()) {
+                            for (auto& pt : lampG.parts) {
+                                MeshBuilder& mb = pt.node == "head" ? heads[key] : poles[key];
+                                uint32_t b0 = uint32_t(mb.v.size());
+                                for (auto q : pt.verts) {
+                                    vec3 w = pb3 + side * q.p.x + vec3(0, q.p.y, 0) + ax * q.p.z;
+                                    q.n = side * q.n.x + vec3(0, q.n.y, 0) + ax * q.n.z;
+                                    q.p = w; q.c = vec4(1, 1, 1, 1);
+                                    mb.v.push_back(q);
+                                }
+                                for (auto i : pt.idx) mb.idx.push_back(b0 + i);
+                            }
+                            head = pb3 + vec3(0, 7.7f, 0) + ax * 2.8f;
+                        } else {
+                            poles[key].box(pb3 + vec3(0, 3.6f, 0), vec3(0.07f, 0, 0), vec3(0, 3.6f, 0), vec3(0, 0, 0.07f));
+                            poles[key].box(pb3 + vec3(0, 0.35f, 0), vec3(0.13f, 0, 0), vec3(0, 0.35f, 0), vec3(0, 0, 0.13f));
+                            poles[key].box(pb3 + vec3(0, 7.15f, 0) + ax * 0.85f, ax * 0.85f, vec3(0, 0.05f, 0), side * 0.05f);
+                            heads[key].box(head, ax * 0.32f, vec3(0, 0.08f, 0), side * 0.16f);
+                        }
                         PointLight L;
                         L.pos = head - vec3(0, 0.3f, 0);
                         L.radius = 20.0f;
                         L.color = vec3(150.0f, 100.0f, 52.0f);   // warm sodium / LED
                         lights.push_back(L);
-                        if (phys) phys->addStaticBox(pb3 + vec3(0, 3.6f, 0), vec3(0.09f, 3.6f, 0.09f), quat());
+                        if (phys) phys->addStaticBox(pb3 + vec3(0, 3.9f, 0), vec3(0.14f, 3.9f, 0.14f), quat());
                         // between this lamp and the next: a spot by the curb and one by the buildings
                         if (t + 15.0f < t1 - 3.0f) {
                             vec2 m = a + dir * (t + 15.0f);
@@ -650,8 +668,8 @@ void City::buildRoads(size_t from) {
     flush(road, groundMat("road", 0.3f));
     flush(walk, groundMat(miami ? "walk_mia" : "walk_ny", 0.3f));
     Material poleM;
-    poleM.tint = lin(vec3(0.22f, 0.23f, 0.24f));
-    poleM.roughness = 0.45f;
+    poleM.tint = lin(vec3(0.34f, 0.35f, 0.36f));   // galvanised steel
+    poleM.roughness = 0.5f;
     poleM.metallic = 0.85f;
     flush(poles, mat(poleM));
     Material railM;

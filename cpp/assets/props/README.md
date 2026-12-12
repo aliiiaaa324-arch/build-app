@@ -10,3 +10,5 @@ cardboard_box_01, wooden_crate_02, plastic_crate_02, concrete_road_barrier_02.
   https://sketchfab.com/3d-models/coconut-palm-26e787f2ff2e4c0fb004c3b0210805a3 (tangents dropped, textures re-encoded).
 - `palm_date.glb`: "Date Palm" by evolveduk (Sketchfab), CC BY 4.0,
   https://sketchfab.com/3d-models/date-palm-11acf710e6c149daa8d6fb8cdc5d087f (tangents dropped, textures re-encoded).
+- `street_light.glb`: one light (curved single arm) from "Various Low-Poly Street Lights" by kmb_jr (Sketchfab), CC BY 4.0,
+  https://sketchfab.com/3d-models/various-low-poly-street-lights-1173b0c4d9b0400bbeaafbee0e94ca59 (extracted, scaled to 8.2 m, y-up).

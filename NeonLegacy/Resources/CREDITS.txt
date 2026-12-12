@@ -10,3 +10,5 @@ Ethan character model: "Joe | Realistic Human 3D Model" by arjunpkrishna (Sketch
 Palm trees: "Coconut Palm" and "Date Palm" by evolveduk (Sketchfab), CC BY 4.0,
 https://sketchfab.com/3d-models/coconut-palm-26e787f2ff2e4c0fb004c3b0210805a3
 https://sketchfab.com/3d-models/date-palm-11acf710e6c149daa8d6fb8cdc5d087f (textures re-encoded).
+Street lights: "Various Low-Poly Street Lights" by kmb_jr (Sketchfab), CC BY 4.0,
+https://sketchfab.com/3d-models/various-low-poly-street-lights-1173b0c4d9b0400bbeaafbee0e94ca59 (one light extracted and scaled).
