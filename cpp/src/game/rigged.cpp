@@ -1,3 +1,4 @@
+#include "../../third_party/stb_image.h"
 #include <functional>
 #include "rigged.h"
 #include "../../third_party/json.hpp"
@@ -51,6 +52,85 @@ static Texture* facialHairTexture() {
     t = TextureCache::fromPixels("#facial_hair_strands", N, N, px.data(), true);
     return t;
 }
+/// scalp hair texture made natural (not a wig): the exported shell has a hard cut-out edge, a blunt fringe and a green
+/// cast on the crown. The colour is pulled to an even brown (texture detail kept), bled out past the edge so a softer
+/// edge does not show the black background, and the edge itself is widened and broken up with fine strand noise:
+/// the alpha test keeps the dense hair, the soft-edge pass blends the thinning hairline over the skin
+static Texture* naturalHairTexture(const std::string& key, const uint8_t* data, size_t len) {
+    int w = 0, h = 0, c = 0;
+    uint8_t* src = stbi_load_from_memory(data, int(len), &w, &h, &c, 4);
+    if (!src) return nullptr;
+    const size_t N = size_t(w) * h;
+    std::vector<uint8_t> px(src, src + N * 4);
+    stbi_image_free(src);
+    // colour: keep each texel's brightness, give it the hair's brown chroma (kills the green tint on the crown)
+    for (size_t i = 0; i < N; i++) {
+        float r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2];
+        float L = 0.3f * r + 0.59f * g + 0.11f * b;
+        float k = L / (0.3f * 1.0f + 0.59f * 0.8f + 0.11f * 0.64f);
+        float mixc = 0.65f;
+        px[i * 4] = uint8_t(std::clamp(r + (k * 1.0f - r) * mixc, 0.0f, 255.0f));
+        px[i * 4 + 1] = uint8_t(std::clamp(g + (k * 0.8f - g) * mixc, 0.0f, 255.0f));
+        px[i * 4 + 2] = uint8_t(std::clamp(b + (k * 0.64f - b) * mixc, 0.0f, 255.0f));
+    }
+    // bleed the hair colour 24 px out into the empty background
+    std::vector<uint8_t> have(N);
+    for (size_t i = 0; i < N; i++) have[i] = px[i * 4 + 3] > 100;
+    for (int pass = 0; pass < 24; pass++) {
+        std::vector<uint8_t> nh = have;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++) {
+                size_t i = size_t(y) * w + x;
+                if (have[i]) continue;
+                int sr = 0, sg = 0, sb = 0, n = 0;
+                const int dx[4] = {1, -1, 0, 0}, dy[4] = {0, 0, 1, -1};
+                for (int k = 0; k < 4; k++) {
+                    int xx = x + dx[k], yy = y + dy[k];
+                    if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue;
+                    size_t j = size_t(yy) * w + xx;
+                    if (!have[j]) continue;
+                    sr += px[j * 4]; sg += px[j * 4 + 1]; sb += px[j * 4 + 2]; n++;
+                }
+                if (n) { px[i * 4] = uint8_t(sr / n); px[i * 4 + 1] = uint8_t(sg / n); px[i * 4 + 2] = uint8_t(sb / n); nh[i] = 1; }
+            }
+        have.swap(nh);
+    }
+    // alpha: blur (wider edge), then fine strand noise breaks the outline into wisps
+    std::vector<float> a(N), t(N);
+    for (size_t i = 0; i < N; i++) a[i] = px[i * 4 + 3] / 255.0f;
+    const int R = std::max(2, w / 160);
+    for (int pass = 0; pass < 2; pass++) {
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++) {
+                float sum = 0; int n = 0;
+                for (int k = -R; k <= R; k++) { int xx = x + k; if (xx >= 0 && xx < w) { sum += a[size_t(y) * w + xx]; n++; } }
+                t[size_t(y) * w + x] = sum / float(n);
+            }
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++) {
+                float sum = 0; int n = 0;
+                for (int k = -R; k <= R; k++) { int yy = y + k; if (yy >= 0 && yy < h) { sum += t[size_t(yy) * w + x]; n++; } }
+                a[size_t(y) * w + x] = sum / float(n);
+            }
+    }
+    auto hash = [](int x, int y) { uint32_t v = uint32_t(x) * 374761393u + uint32_t(y) * 668265263u; v = (v ^ (v >> 13)) * 1274126177u; return float((v ^ (v >> 16)) & 0xffff) / 65535.0f; };
+    auto vnoise = [&](float x, float y) {
+        int xi = int(std::floor(x)), yi = int(std::floor(y)); float fx = x - xi, fy = y - yi;
+        fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+        float a0 = hash(xi, yi) + (hash(xi + 1, yi) - hash(xi, yi)) * fx, a1 = hash(xi, yi + 1) + (hash(xi + 1, yi + 1) - hash(xi, yi + 1)) * fx;
+        return a0 + (a1 - a0) * fy;
+    };
+    for (int y = 0; y < h; y++)
+        for (int x = 0; x < w; x++) {
+            size_t i = size_t(y) * w + x;
+            float n = 0.55f * vnoise(x / 2.5f, y / 2.5f) + 0.3f * vnoise(x / 7.0f, y / 7.0f) + 0.15f * hash(x, y);
+            float v = std::clamp((a[i] - 0.5f + 0.42f * (n - 0.5f)) * 1.7f + 0.5f, 0.0f, 1.0f);
+            if (a[i] > 0.97f) v = 1.0f;   // the dense hair stays solid
+            px[i * 4 + 3] = uint8_t(v * 255.0f);
+        }
+    return TextureCache::fromPixels(key, w, h, px.data(), true);
+}
+
 /// pulls facial hair card vertices toward the nearest skin vertex (within 3 cm) to ~15% of their height and gives
 /// them the skin's normal, so a moustache lies on the lip and shades with the face instead of standing off like felt
 static int layHair(std::vector<Vertex>& verts, const std::vector<uint32_t>& hairV, const std::vector<vec3>& skinP,
@@ -338,6 +418,17 @@ bool RigModel::load(const std::string& rel) {
                     if (mx > 1e-4f) mt.tint = mt.tint * (0.21f / mx);
                 }
                 mt.alphaTest = true; mt.softEdge = true; mt.twoSided = true; mt.roughness = std::min(mt.roughness, 0.55f); mt.specular = 0.4f;
+                // the scalp hair itself: strand shading (a soft sheen that runs along the hair, not a plastic white streak)
+                if (nm == "hair" || nm.find("short") != std::string::npos || nm.find("buzz") != std::string::npos) mt.shading = Shading::Hair;
+                if (nm == "hair" && rel.rfind("characters/ethan", 0) == 0 && pbr.contains("baseColorTexture") && J.contains("textures")) {
+                    int img = J["textures"][int(pbr["baseColorTexture"]["index"])].value("source", -1);
+                    if (img >= 0 && J["images"][img].contains("bufferView")) {
+                        const json& v = J["bufferViews"][int(J["images"][img]["bufferView"])];
+                        size_t off = v.value("byteOffset", 0), len = v.value("byteLength", 0);
+                        if (off + len <= binLen)
+                            if (Texture* nt = naturalHairTexture(rel + "#naturalhair", bin + off, len)) mt.albedo = nt;
+                    }
+                }
                 if (nm.find("eyebrow") != std::string::npos || nm.find("eyelash") != std::string::npos) mt.castShadow = false;
             } else if (nm.find("lens") != std::string::npos || (am == "BLEND" && !mt.albedo)) {
                 mt.opacity = std::clamp(base.w, 0.25f, 0.9f); mt.roughness = 0.05f; mt.specular = 1.0f; mt.twoSided = true;
@@ -493,6 +584,34 @@ bool RigModel::load(const std::string& rel) {
             int moved = layHair(verts, facialV, skinP, skinN);
             if (moved) std::fprintf(stderr, "rig %s: facial hair laid on the skin (%d vertices)\n", rel.c_str(), moved);
         } else if (!hairV.empty()) { hairVerts = verts; hairIdx = idx; }   // a grafted beard: laid on the body when worn
+        // scalp hair: the exported shell stands puffed off the head like a wig. Press it toward the scalp under it
+        // (keeping at least 1 cm of hair, and 55 % of the rest), so it sits on the head as cut hair does
+        if (rel.rfind("characters/ethan", 0) == 0 && !skinP.empty()) {
+            std::set<uint32_t> scalpV;
+            for (const SubMesh& sm : subs)
+                if (matNames[size_t(sm.material)] == "hair")
+                    for (uint32_t k = sm.first; k < sm.first + sm.count; k++) scalpV.insert(idx[k]);
+            if (!scalpV.empty()) {
+                vec3 lo(1e9f), hi(-1e9f);
+                for (uint32_t h : scalpV) { lo = min(lo, verts[h].p); hi = max(hi, verts[h].p); }
+                lo = lo - vec3(0.07f); hi = hi + vec3(0.07f);
+                std::vector<uint32_t> near;
+                for (uint32_t k = 0; k < skinP.size(); k++) {
+                    vec3 q = skinP[k];
+                    if (q.x > lo.x && q.y > lo.y && q.z > lo.z && q.x < hi.x && q.y < hi.y && q.z < hi.z) near.push_back(k);
+                }
+                int moved = 0;
+                for (uint32_t h : scalpV) {
+                    float best = 1e9f; uint32_t bk = 0;
+                    for (uint32_t k : near) { vec3 d = skinP[k] - verts[h].p; float dd = dot(d, d); if (dd < best) { best = dd; bk = k; } }
+                    if (near.empty() || best > 0.07f * 0.07f) continue;
+                    vec3 sn = skinN[bk];
+                    float out = dot(verts[h].p - skinP[bk], sn);
+                    if (out > 0.01f) { verts[h].p = verts[h].p - sn * ((out - 0.01f) * 0.45f); moved++; }
+                }
+                std::fprintf(stderr, "rig %s: scalp hair pressed toward the head (%d vertices)\n", rel.c_str(), moved);
+            }
+        }
     }
     mesh.upload(verts, idx);
     mesh.setSkin(vb, vw);
