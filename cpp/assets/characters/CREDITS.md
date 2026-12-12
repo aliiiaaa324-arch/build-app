@@ -5,8 +5,9 @@
   licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
   Changed for the game: retargeted to the game's skeleton with baked idle / walk / run / sit animations, textures
   resized to 1024 px, skin colour map softened (less saturation, slightly lighter).
-- `hero.glb` (Ethan): body and head from "Reality Scan 3D Male Character" by TopboyXO,
-  https://sketchfab.com/3d-models/reality-scan-3d-male-character-36bbc857692b49bfa44a8bed7fbb847b; jacket, T-shirt, trousers and shoes from "Rigged T-Pose Human Male w 50 Face Blendshapes" by Mike Alger,
-  https://sketchfab.com/3d-models/rigged-t-pose-human-male-w-50-face-blendshapes-cc7e4596bcd145208a6992c757854c07. Both licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
-  Changed for the game: retargeted with baked idle / walk / run / sit animations, the garments refitted to the new body
-  (tools/dress.py), textures resized to 1024 px, skin tone softened.
+- `hero.glb` (Ethan): "Joe | Realistic Human 3D Model" by arjunpkrishna,
+  https://sketchfab.com/3d-models/joe-realistic-human-3d-model-2a108401fe5547409a3ad666b9b7d6b3,
+  licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Changed for the game: rigged automatically (tools/autorig.py) with the skeleton and skin weights of
+  "Reality Scan 3D Male Character" by TopboyXO (https://sketchfab.com/3d-models/reality-scan-3d-male-character-36bbc857692b49bfa44a8bed7fbb847b,
+  CC BY 4.0) and baked idle / walk / run / sit animations; scaled to the game's height, materials renamed.
