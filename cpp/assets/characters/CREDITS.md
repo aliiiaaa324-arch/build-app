@@ -5,7 +5,8 @@
   licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
   Changed for the game: retargeted to the game's skeleton with baked idle / walk / run / sit animations, textures
   resized to 1024 px, skin colour map softened (less saturation, slightly lighter).
-- `hero.glb` (Ethan): "Eric Rigged 001 - Rigged 3D Business Man" by Renderpeople,
-  https://sketchfab.com/3d-models/eric-rigged-001-rigged-3d-business-man-a46bc9f67aaa415bb4f3241eef900e7f,
+- `hero.glb` (Ethan): "Hunky guy with idle animation" by Guenter Chao,
+  https://sketchfab.com/3d-models/hunky-guy-with-idle-animation-401791745197433babd8a107e4dda44b,
   licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
-  Changed for the game: retargeted to the game's skeleton with baked idle / walk / run / sit animations, skin tone softened.
+  Changed for the game: materials converted to metal/roughness, retargeted with baked idle / walk / run / sit
+  animations, textures resized to 1024 px, skin tone softened.
