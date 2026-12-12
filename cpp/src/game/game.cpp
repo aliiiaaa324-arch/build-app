@@ -1392,7 +1392,7 @@ public:
             bool full = s == "makeupfull";
             for (int i = 0; i < kMakeupCount; i++) {
                 Look lk = Look::hero(1);
-                lk.rig = "characters/sofia_m" + std::to_string(i) + ".glb";
+                lk.rig = "characters/heroine.glb";   // the old per-make-up models were replaced by the CC-BY heroine
                 lineup.emplace_back(new Human());
                 lineup.back()->setLook(lk, false);
                 lineup.back()->pos = base + vec3(0, 0, (i - 2.5f) * (full ? 0.9f : 0.42f));

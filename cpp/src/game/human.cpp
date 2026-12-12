@@ -186,7 +186,7 @@ Look Look::hero(int which) {
         for (int k = 0; k < 8; k++) l.face[k] = f[k];
         l.top = {0.55f, 0.08f, 0.1f}; l.bottom = {0.08f, 0.08f, 0.1f}; l.shoes = {0.9f, 0.9f, 0.88f};
         l.shortSleeves = true; l.shorts = false;
-        l.rig = "characters/sofia_m4.glb";
+        l.rig = "characters/heroine.glb";   // CC-BY model, see CREDITS.md
     }
     l.outfit = Outfit::Street;
     return l;

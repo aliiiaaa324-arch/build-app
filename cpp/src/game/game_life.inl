@@ -49,7 +49,7 @@ vec3 topColor() const { return player.body.look.top; }
 Look heroLook(int h) const {
     Look l = Look::hero(h);
     if (h == 0 && life.outfit > 0) l.rig = "characters/ethan_c" + std::to_string(std::clamp(life.outfit, 1, kOutfitCount - 1)) + ".glb";
-    if (h == 1) l.rig = "characters/sofia_m" + std::to_string(std::clamp(life.makeup, 0, kMakeupCount - 1)) + ".glb";
+    if (h == 1) l.rig = "characters/heroine.glb";   // the new Sofia (make-up looks were made for the old model)
     int hc = h == 0 ? life.hairEthan : life.hairSofia;
     if (h <= 1 && hc > 0) l.hairRig = std::string("characters/hair/") + (h == 0 ? "ethan_h" : "sofia_h") + std::to_string(hc) + ".glb";
     return l;

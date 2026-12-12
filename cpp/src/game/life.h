@@ -86,7 +86,7 @@ public:
     int outfitsOwned = 0;            // casual sets bought so far (1..n owned)
     int outfit = 0;                  // Ethan's outfit: 0 the dark suit, 1.. casual sets (kOutfitCount)
     bool penthouse = false;            // owns the hotel penthouse suite
-    std::string relics;                // hidden relics found ('1' per index)                    // Sofia's make-up look (characters/sofia_mN.glb)
+    std::string relics;                // hidden relics found ('1' per index)                    // Sofia's make-up look (store choice; one heroine model)
 
     void init();
     /// gameHours: in-game time passed; activity: 0 idle, 1 walking, 2 sprinting, 3 swimming / workout

@@ -446,6 +446,21 @@ bool RigModel::load(const std::string& rel) {
             // Ethan's skin texture already carries a painted moustache (fine hairs, soft edges); the exported
             // moustache cards on top read as a dark felt block, so they are left out
             if (nm == "beard" && rel == "characters/ethan_suit.glb") skip = true;
+            // Character Creator models (Std_* materials): skin, eyes and hair by their own names. The see-through
+            // overlays (eye occlusion, tear lines) and the glass cornea over each iris are left out: drawn opaque they
+            // would cover the eyes with grey shells
+            bool ccSkin = nm.rfind("std_skin", 0) == 0;
+            if (nm.find("eye_occlusion") != std::string::npos || nm.find("tearline") != std::string::npos || nm.find("cornea") != std::string::npos) skip = true;
+            if (nm.find("transparency") != std::string::npos && nm.find("hair") == std::string::npos) {   // brows and scalp fuzz
+                hairy = true; mt.tint = vec3(0.62f, 0.55f, 0.52f); mt.metallic = 0.0f;   // soft brown brows like the source photo
+            }
+            if (nm.rfind("std_", 0) == 0 || nm.find("transparency") != std::string::npos) { mt.metallic = 0.0f; mt.metalMap = nullptr; }
+            if (nm.rfind("std_eye_", 0) == 0) { mt.roughness = 0.08f; mt.specular = 0.6f; mt.castShadow = false; }
+            else if (ccSkin) {
+                mt.shading = Shading::Skin; mt.specular = 0.4f; mt.roughness = 0.5f; mt.rough = nullptr;   // skin is never metal
+                mt.tint = vec3(1.0f, 0.99f, 0.94f); mt.normalScale = 0.6f;   // light natural tan as in the source photo (less orange, smoother)
+                mt.metallic = 0.0f; mt.metalMap = nullptr;
+            } else
             if (nm == "skin" || nm.rfind("skin", 0) == 0 && nm.find("detail") == std::string::npos) {
                 mt.shading = Shading::Skin; mt.specular = 0.36f; mt.roughness = std::clamp(mt.roughness, 0.47f, 0.58f);   // dry skin: soft sheen, no wet gloss
                 // Sofia: an even, smooth complexion with a soft healthy glow (the scan's blotches and pores toned down)
@@ -464,7 +479,8 @@ bool RigModel::load(const std::string& rel) {
                 }
                 mt.alphaTest = true; mt.softEdge = true; mt.twoSided = true; mt.roughness = std::min(mt.roughness, 0.55f); mt.specular = 0.4f;
                 // the scalp hair itself: strand shading (a soft sheen that runs along the hair, not a plastic white streak)
-                if (nm == "hair" || nm.find("short") != std::string::npos || nm.find("buzz") != std::string::npos) mt.shading = Shading::Hair;
+                if (nm == "hair" || nm == "hair_transparency" || nm.find("short") != std::string::npos || nm.find("buzz") != std::string::npos) mt.shading = Shading::Hair;
+                if (nm == "hair_transparency") mt.tint = vec3(0.48f, 0.45f, 0.45f);   // dark ash brown like the source photo
                 // Sofia's long hair: its strand texture is near white, and the exported near-black tint flattens it into
                 // a dark sheet. A deep brown keeps it dark but lets the strands, their tips and the sheen show
                 if (nm == "hair" && rel.rfind("characters/sofia", 0) == 0 && pbr.contains("baseColorTexture") && J.contains("textures")) {
@@ -742,6 +758,111 @@ bool RigModel::load(const std::string& rel) {
             }
             for (auto& mo : morphs)
                 for (size_t k = 0; k < mo.v.size(); k++) { vec3 f = sc[mo.v[k]]; mo.d[k] = vec3(mo.d[k].x * f.x, mo.d[k].y * f.y, mo.d[k].z * f.z); }
+            // almond eyes: the lids and lashes (not the eyeballs) lift and draw out toward the temples
+            float midX = (ec[0].x + ec[1].x) * 0.5f;
+            for (size_t i = 0; i < verts.size(); i++) {
+                if (isHairV[i] || isEye[i]) continue;
+                for (int sd = 0; sd < 2; sd++) {
+                    vec3 d = verts[i].p - ec[sd];
+                    if (d.z * fwd < -er * 1.6f) continue;
+                    float dist = length(d), r1 = er * 3.0f;
+                    if (dist >= r1) continue;
+                    float w = 1.0f - smoothstep(er * 1.2f, r1, dist);
+                    float out = ec[sd].x > midX ? 1.0f : -1.0f;
+                    float t = std::clamp(d.x * out / (er * 1.6f), -1.0f, 1.0f);
+                    verts[i].p.y += w * (0.0016f * std::max(t, 0.0f) - 0.0005f * std::max(-t, 0.0f));
+                    verts[i].p.x += out * w * 0.0009f * std::max(t, 0.0f);
+                }
+            }
+            // a smaller nose: the tip and wings draw in toward the nose's root
+            {
+                vec3 tip(0); float best = -1e9f;
+                float yEye = (ec[0].y + ec[1].y) * 0.5f;
+                for (size_t i = 0; i < verts.size(); i++) {
+                    if (isHairV[i] || isEye[i] || isMouth[i]) continue;
+                    const vec3& q = verts[i].p;
+                    if (std::fabs(q.x - midX) > 0.012f || q.y > yEye - 0.01f || q.y < mc.y + 0.008f) continue;
+                    if (q.z * fwd > best) { best = q.z * fwd; tip = q; }
+                }
+                if (best > -1e8f) {
+                    vec3 root(midX, tip.y + 0.008f, tip.z - fwd * 0.022f);
+                    int nN = 0;
+                    for (size_t i = 0; i < verts.size(); i++) {
+                        if (isHairV[i] || isEye[i]) continue;
+                        vec3 q = verts[i].p - root;
+                        float e = (q.x * q.x) / (0.026f * 0.026f) + (q.y * q.y) / (0.032f * 0.032f) + (q.z * q.z) / (0.03f * 0.03f);
+                        if (e >= 1.0f || q.z * fwd < -0.004f) continue;
+                        float w = 1.0f - smoothstep(0.3f, 1.0f, e);
+                        verts[i].p = root + q * (1.0f - 0.15f * w);
+                        nN++;
+                    }
+                    std::fprintf(stderr, "rig %s: nose refined (%d vertices)\n", rel.c_str(), nN);
+                }
+            }
+            // softer eye area: the dark ring painted into the skin map around each eye is lifted toward the cheek's tone
+            for (size_t mi = 0; mi < matNames.size(); mi++) {
+                if (matNames[mi] != "skin" || !J.contains("materials")) continue;
+                const json& pm = J["materials"][int(mi)]["pbrMetallicRoughness"];
+                if (!pm.contains("baseColorTexture")) continue;
+                int img = J["textures"][int(pm["baseColorTexture"]["index"])].value("source", -1);
+                if (img < 0 || !J["images"][img].contains("bufferView")) continue;
+                const json& bvj = J["bufferViews"][int(J["images"][img]["bufferView"])];
+                size_t off = bvj.value("byteOffset", 0), len = bvj.value("byteLength", 0);
+                if (off + len > binLen) continue;
+                int W = 0, H = 0, C = 0;
+                uint8_t* src = stbi_load_from_memory(bin + off, int(len), &W, &H, &C, 4);
+                if (!src) continue;
+                std::vector<uint8_t> px(src, src + size_t(W) * H * 4);
+                stbi_image_free(src);
+                std::vector<float> wm(size_t(W) * H, 0.0f);
+                std::vector<char> ring(size_t(W) * H, 0);
+                for (const SubMesh& sm : subs) {
+                    if (size_t(sm.material) != mi) continue;
+                    for (uint32_t k = sm.first; k + 2 < sm.first + sm.count; k += 3) {
+                        const Vertex *A = &verts[idx[k]], *B = &verts[idx[k + 1]], *Cc = &verts[idx[k + 2]];
+                        vec3 cen = (A->p + B->p + Cc->p) * (1.0f / 3.0f);
+                        float dist = std::min(length(cen - ec[0]), length(cen - ec[1]));
+                        if (dist > er * 4.6f) continue;
+                        if ((cen.z - (ec[0].z + ec[1].z) * 0.5f) * fwd < -er * 1.8f) continue;
+                        float w = 1.0f - smoothstep(er * 1.3f, er * 3.3f, dist);
+                        bool isRing = dist > er * 3.4f && cen.y < (ec[0].y + ec[1].y) * 0.5f;   // cheek just under the eyes
+                        // rasterise the triangle in texture space
+                        vec2 ua = A->uv, ub = B->uv, uc = Cc->uv;
+                        auto tx = [&](vec2 u) { return vec2((u.x - std::floor(u.x)) * W, (u.y - std::floor(u.y)) * H); };
+                        vec2 pa = tx(ua), pb = tx(ub), pc = tx(uc);
+                        int x0 = std::max(0, int(std::min({pa.x, pb.x, pc.x}))), x1 = std::min(W - 1, int(std::max({pa.x, pb.x, pc.x})) + 1);
+                        int y0 = std::max(0, int(std::min({pa.y, pb.y, pc.y}))), y1 = std::min(H - 1, int(std::max({pa.y, pb.y, pc.y})) + 1);
+                        if (x1 - x0 > W / 4 || y1 - y0 > H / 4) continue;   // a UV seam wrap
+                        float den = (pb.y - pc.y) * (pa.x - pc.x) + (pc.x - pb.x) * (pa.y - pc.y);
+                        if (std::fabs(den) < 1e-6f) continue;
+                        for (int y = y0; y <= y1; y++)
+                            for (int x = x0; x <= x1; x++) {
+                                float l1 = ((pb.y - pc.y) * (x + 0.5f - pc.x) + (pc.x - pb.x) * (y + 0.5f - pc.y)) / den;
+                                float l2 = ((pc.y - pa.y) * (x + 0.5f - pc.x) + (pa.x - pc.x) * (y + 0.5f - pc.y)) / den;
+                                if (l1 < -0.02f || l2 < -0.02f || l1 + l2 > 1.02f) continue;
+                                size_t ti = size_t(y) * W + x;
+                                wm[ti] = std::max(wm[ti], w);
+                                if (isRing) ring[ti] = 1;
+                            }
+                    }
+                }
+                double rr = 0, rg = 0, rb = 0; int rn = 0;
+                for (size_t i = 0; i < wm.size(); i++) if (ring[i] && wm[i] == 0.0f) { rr += px[i * 4]; rg += px[i * 4 + 1]; rb += px[i * 4 + 2]; rn++; }
+                if (rn < 50) break;
+                float R0 = float(rr / rn), G0 = float(rg / rn), B0 = float(rb / rn), L0 = 0.3f * R0 + 0.59f * G0 + 0.11f * B0;
+                int lifted = 0;
+                for (size_t i = 0; i < wm.size(); i++) {
+                    if (wm[i] <= 0.0f) continue;
+                    float r = px[i * 4], g = px[i * 4 + 1], b = px[i * 4 + 2], L = 0.3f * r + 0.59f * g + 0.11f * b;
+                    if (L >= L0) continue;
+                    float k = wm[i] * 0.72f * std::clamp((L0 - L) / (L0 * 0.45f), 0.0f, 1.0f);
+                    px[i * 4] = uint8_t(r + (R0 - r) * k); px[i * 4 + 1] = uint8_t(g + (G0 - g) * k); px[i * 4 + 2] = uint8_t(b + (B0 - b) * k);
+                    lifted++;
+                }
+                mats[mi].albedo = TextureCache::fromPixels(rel + "#softeyes", W, H, px.data(), true);
+                std::fprintf(stderr, "rig %s: eye shadows softened (%d texels)\n", rel.c_str(), lifted);
+                break;
+            }
             std::fprintf(stderr, "rig %s: face sculpt (eyes %d, lips %d vertices)\n", rel.c_str(), nE, nL);
         }
     }
