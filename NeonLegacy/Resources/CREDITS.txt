@@ -6,4 +6,4 @@ Skies: kloofendal_48d_partly_cloudy_puresky, qwantani_late_afternoon_puresky, qw
 
 Sofia character model: "Hight Quality Realistic Girl Character" by hammer.gamedev (Sketchfab), CC BY 4.0,
 https://sketchfab.com/3d-models/hight-quality-realistic-girl-character-e604d0b19f2f44c08f58bacad2ed03d8 (retargeted, textures resized, skin tone softened).
-Ethan character model: "Nathan Animated 003 - Walking 3D Man" by Renderpeople (Sketchfab), CC BY 4.0 (retargeted, skin tone softened).
+Ethan character model: "Eric Rigged 001 - Rigged 3D Business Man" by Renderpeople (Sketchfab), CC BY 4.0 (retargeted, skin tone softened).
