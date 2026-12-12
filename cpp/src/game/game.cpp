@@ -55,6 +55,7 @@ public:
     std::vector<std::unique_ptr<Human>> lineup;     // test line-up of random people (body / face variety)
     std::vector<std::unique_ptr<Vehicle>> parked;   // cars the player left (physical, standing)
     bool shotFreezeTraffic = false;                // car close-ups: the traffic stands still
+    bool shotLamps = false;                        // car photos: the parked cars show their lamps
     Vehicle* myCar = nullptr;                      // the car being driven (owned by `parked`)
     std::vector<std::unique_ptr<Boat>> boats;     // speedboats and jet skis (moored, or cruising with AI)
     Boat* myBoat = nullptr;
@@ -1688,6 +1689,7 @@ public:
             // and no traffic: a passing car would knock the model out of the picture; the rest stand still
             for (int k; (k = traffic.nearestCar(vec3(-104.0f, 0, -330.0f), 60.0f)) >= 0;) traffic.take(k);
             shotFreezeTraffic = true;
+            shotLamps = true;
             int n = one ? 1 : 5;
             bool night = s == "carnight" || getenv("NL_NIGHT");
             tod.hour = night ? 21.3f : 15.6f;
@@ -1991,7 +1993,7 @@ public:
             auto lit = [&](Vehicle* v, bool driven) {
                 if (!v) return;
                 bool near = length(v->position() - cam.pos) < 140.0f;
-                v->lightsOn = dark && driven && (near || v == myCar);
+                v->lightsOn = (dark && driven && (near || v == myCar)) || (shotLamps && near);
                 if (v->lightsOn && near) v->addLights(frameLights);
             };
             crashLights(frameLights);

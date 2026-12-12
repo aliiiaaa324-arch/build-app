@@ -1743,7 +1743,7 @@ void Vehicle::addLights(std::vector<PointLight>& out) const {
         out.push_back(L);
     }
     PointLight T;   // tail lights: a red glow on the road behind, brighter when braking
-    T.pos = localToWorld(vec3(tail - 0.2f, hy * 0.9f, 0));
+    T.pos = localToWorld(vec3(tail - 0.55f, hy * 0.6f, 0));   // behind the bumper, low: no red spill into the cabin
     T.radius = brakeLit ? 7.0f : 4.5f;
     T.color = brakeLit ? vec3(28.0f, 1.5f, 1.0f) : vec3(9.0f, 0.5f, 0.4f);
     T.downward = 0.0f;
