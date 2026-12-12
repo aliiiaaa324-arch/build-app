@@ -460,6 +460,8 @@ bool RigModel::load(const std::string& rel) {
                 mt.shading = Shading::Skin; mt.specular = 0.4f; mt.roughness = 0.5f; mt.rough = nullptr;   // skin is never metal
                 mt.tint = vec3(1.0f, 0.99f, 0.94f); mt.normalScale = 0.6f;   // light natural tan as in the source photo (less orange, smoother)
                 mt.metallic = 0.0f; mt.metalMap = nullptr;
+                // Ethan's scanned skin: matte, natural pores (a man's skin, no glossy film)
+                if (rel == "characters/hero.glb") { mt.specular = 0.28f; mt.roughness = 0.6f; mt.normalScale = 0.6f; mt.tint = vec3(1.0f, 0.98f, 0.97f); }
             } else
             if (nm == "skin" || nm.rfind("skin", 0) == 0 && nm.find("detail") == std::string::npos) {
                 mt.shading = Shading::Skin; mt.specular = 0.36f; mt.roughness = std::clamp(mt.roughness, 0.47f, 0.58f);   // dry skin: soft sheen, no wet gloss
