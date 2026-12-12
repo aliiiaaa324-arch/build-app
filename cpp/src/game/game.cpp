@@ -1311,6 +1311,13 @@ public:
             cam.pos = base + vec3(face ? 1.6f : 3.6f, face ? 1.62f : 1.2f, 0);
             cam.target = base + vec3(0, face ? 1.58f : 0.95f, 0);
             cam.fov = face ? 0.75f : 0.8f;
+            // NL_CAM: camera position and target relative to the pair, for close looks at one hero
+            if (const char* e = getenv("NL_CAM")) {
+                float v[6];
+                if (std::sscanf(e, "%f,%f,%f,%f,%f,%f", v, v + 1, v + 2, v + 3, v + 4, v + 5) == 6) {
+                    cam.pos = base + vec3(v[0], v[1], v[2]); cam.target = base + vec3(v[3], v[4], v[5]); cam.fov = 0.7f;
+                }
+            }
             return true;
         }
         if (s == "rigs" || s == "rigsface") {
