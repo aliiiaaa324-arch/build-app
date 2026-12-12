@@ -7,3 +7,6 @@ Skies: kloofendal_48d_partly_cloudy_puresky, qwantani_late_afternoon_puresky, qw
 Sofia character model: "Hight Quality Realistic Girl Character" by hammer.gamedev (Sketchfab), CC BY 4.0,
 https://sketchfab.com/3d-models/hight-quality-realistic-girl-character-e604d0b19f2f44c08f58bacad2ed03d8 (retargeted, textures resized, skin tone softened).
 Ethan character model: "Joe | Realistic Human 3D Model" by arjunpkrishna (Sketchfab), CC BY 4.0 (auto-rigged with the skeleton of "Reality Scan 3D Male Character" by TopboyXO, CC BY 4.0; animations baked).
+Palm trees: "Coconut Palm" and "Date Palm" by evolveduk (Sketchfab), CC BY 4.0,
+https://sketchfab.com/3d-models/coconut-palm-26e787f2ff2e4c0fb004c3b0210805a3
+https://sketchfab.com/3d-models/date-palm-11acf710e6c149daa8d6fb8cdc5d087f (textures re-encoded).

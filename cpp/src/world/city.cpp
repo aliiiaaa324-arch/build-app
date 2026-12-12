@@ -1253,7 +1253,60 @@ void City::buildTrees(const void* jp) {
     nut.tint = lin(vec3(0.32f, 0.26f, 0.12f));
     nut.roughness = 0.7f;
     Material* nutM = mat(nut);
+    // Miami: scanned-quality palm models (CC BY, evolveduk): coconut palms and date palms, one batch per material
+    struct PalmModel { std::vector<MeshBuilder> parts; std::vector<Material*> mats; float height = 0; };
+    auto loadPalm = [&](const char* file, float scale) {
+        PalmModel pm;
+        GltfModel g = GltfModel::load(file);
+        if (g.parts.empty()) return pm;
+        pm.height = (g.bmax.y - g.bmin.y) * scale;
+        pm.parts.resize(g.materials.size());
+        for (auto& pt : g.parts) {
+            if (pt.material < 0 || pt.material >= int(pm.parts.size())) continue;
+            MeshBuilder& mb = pm.parts[size_t(pt.material)];
+            uint32_t base = uint32_t(mb.v.size());
+            for (auto q : pt.verts) { q.p = vec3(q.p.x * scale, (q.p.y - g.bmin.y) * scale, q.p.z * scale); q.c = vec4(1, 1, 1, 1); mb.v.push_back(q); }
+            for (auto i : pt.idx) mb.idx.push_back(base + i);
+        }
+        for (auto& gm : g.materials) {
+            Material mt;
+            mt.albedo = gm.albedo; mt.normal = gm.normal; mt.rough = gm.rough;
+            mt.tint = vec3(gm.baseColor.x, gm.baseColor.y, gm.baseColor.z);
+            mt.roughness = std::max(gm.roughness, 0.6f); mt.metallic = 0;
+            mt.alphaTest = gm.mask; mt.twoSided = gm.doubleSided || gm.mask;
+            if (gm.mask) mt.shading = Shading::Foliage;
+            // the whole crown sways together (fronds, stalks, coconuts); the trunk stays put
+            mt.wind = vec2(0.05f, pm.height * 0.62f);
+            pm.mats.push_back(mat(mt));
+        }
+        return pm;
+    };
+    PalmModel palms[2];
+    if (miami) { palms[0] = loadPalm("props/palm_coconut.glb", 1.35f); palms[1] = loadPalm("props/palm_date.glb", 1.15f); }
     for (auto& [variant, chunks] : groups) {
+        PalmModel* pm = miami && !palms[variant == 1 ? 1 : 0].parts.empty() ? &palms[variant == 1 ? 1 : 0] : nullptr;
+        if (pm) {
+            for (auto& [key, xfs] : chunks) {
+                vec3 mn(1e9f, 1e9f, 1e9f), mx(-1e9f, -1e9f, -1e9f);
+                for (auto& x : xfs) {
+                    vec3 p(x(0, 3), x(1, 3), x(2, 3));
+                    mn = vec3(std::min(mn.x, p.x - 6), 0.0f, std::min(mn.z, p.z - 6));
+                    mx = vec3(std::max(mx.x, p.x + 6), pm->height * 1.2f, std::max(mx.z, p.z + 6));
+                }
+                for (size_t m = 0; m < pm->parts.size(); m++) {
+                    if (pm->parts[m].empty()) continue;
+                    auto batch = std::make_unique<Batch>();
+                    batch->mesh = pm->parts[m].build();
+                    batch->mesh.setInstances(xfs);
+                    batch->mat = pm->mats[m];
+                    batch->bmin = mn;
+                    batch->bmax = mx;
+                    triangleCount += pm->parts[m].idx.size() / 3 * xfs.size();
+                    batches.push_back(std::move(batch));
+                }
+            }
+            continue;
+        }
         TreeParts tp = miami ? palmMesh(variant) : streetTree(variant);
         Material lv = leaf;
         lv.wind = miami ? vec2(0.05f, tp.height - 2.5f) : vec2(0.03f, 3.0f);
