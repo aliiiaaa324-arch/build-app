@@ -231,6 +231,24 @@ float vnoise(vec2 p) {
     f = f * f * (3.0 - 2.0 * f);
     return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
 }
+// What a glossy car body mirrors in a city: sky above a band of building silhouettes (azimuthal skyline, lit by
+// the sky), a bright horizon gap here and there, the street below. Cheap stand-in for a reflection probe; SSR adds
+// the real neighbours on screen.
+vec3 cityEnv(vec3 r, float lod) {
+    vec3 s = skyColor(r, lod);
+    vec2 az = normalize(r.xz + vec2(1e-4));
+    float sky = dot(textureLod(uSky, equirect(vec3(0.0, 1.0, 0.0)), 6.0).rgb, vec3(0.3, 0.59, 0.11));
+    float top = 0.06 + 0.32 * vnoise(az * 3.0 + 1.7) * step(0.3, vnoise(az * 9.0 + 4.2)) + 0.1 * vnoise(az * 21.0);
+    float bld = smoothstep(top + 0.012, top - 0.012, r.y);
+    float tone = vnoise(az * 13.0 + 8.3);
+    vec3 wall = mix(vec3(0.16, 0.17, 0.19), vec3(0.42, 0.4, 0.37), tone) * sky * (0.55 + 0.45 * clamp(r.y * 6.0 + 0.5, 0.0, 1.0));
+    float win = step(0.55, fract(r.y * 70.0)) * step(0.4, fract(atan(az.y, az.x) * 60.0));
+    wall *= 1.0 - 0.35 * win * smoothstep(0.0, 0.05, r.y);
+    vec3 street = vec3(0.075, 0.075, 0.08) * sky * (0.7 + 0.6 * smoothstep(-0.25, 0.0, r.y));
+    vec3 c = mix(s, wall, bld);
+    return mix(c, street, smoothstep(0.0, -0.03, r.y));
+}
+
 // printed / woven garment patterns over the body's fabric coordinates (u: 0..3 around, v: height*6); 0 = plain .. 1 = second colour
 float clothPattern(vec2 f, float code) {
     int pat = int(code + 0.5);
@@ -764,9 +782,10 @@ void main() {
         float hz = clamp(1.0 + 1.2 * dot(rc, nc), 0.0, 1.0);
         // car materials: uPatch = clear-coat strength (1 gloss, 0 matte paint)
         float coat = cabinSide ? 0.0 : clamp(uPatch, 0.0, 1.0);
-        Fc = (0.05 + 0.95 * pow(1.0 - ncv, 5.0)) * coat;
-        vec3 ccEnv = skyColor(rc, 0.08) * uAmbient * 1.4 * Fc * hz * hz * ao;
-        col = col * (1.0 - Fc) + ccSun * coat + ccEnv;
+        Fc = (0.06 + 0.94 * pow(1.0 - ncv, 4.0)) * coat;
+        vec3 ccEnv = cityEnv(rc, 0.08) * uAmbient * 2.2 * Fc * hz * hz * ao;
+        // under a deep clear coat the colour reads richer and darker; the mirrored street carries the shape
+        col = col * (1.0 - Fc) * (1.0 - 0.3 * coat * paintK) + ccSun * coat + ccEnv;
         // a real clear coat mirrors the street and the buildings even face on (screen-space reflections)
         ccRefl = coat * (0.16 + 0.84 * pow(1.0 - ncv, 4.0)) * 0.9;
     }
