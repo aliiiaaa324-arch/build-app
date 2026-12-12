@@ -465,20 +465,41 @@ void main() {
     float time = uTime;
     float metal0 = uMetallic * texture(uMetalMap, uv).r;
     if (uShading == 3) {
-        // water: layered moving waves
+        // water: a spectrum of directional swells and chop (each wave fades out once it is smaller than a pixel,
+        // so the far sea never shimmers into stripes), plus fine procedural ripples; unresolved waves turn into
+        // roughness with distance, as a real sea's glitter path widens towards the horizon
         vec2 p = vWorld.xz;
-        float h1 = sin(p.x * 0.35 + time * 1.3) * cos(p.y * 0.21 + time * 0.9);
-        vec2 g = vec2(cos(p.x * 0.35 + time * 1.3) * 0.35 * cos(p.y * 0.21 + time * 0.9),
-                      -sin(p.x * 0.35 + time * 1.3) * sin(p.y * 0.21 + time * 0.9) * 0.21);
-        g += vec2(cos(p.x * 1.7 + p.y * 0.9 + time * 2.1), cos(p.x * 1.7 + p.y * 0.9 + time * 2.1) * 0.5) * 0.12;
-        g += vec2(sin(p.y * 3.1 - p.x * 2.3 + time * 3.3) * -0.06, sin(p.y * 3.1 - p.x * 2.3 + time * 3.3) * 0.09);
-        vec2 w1 = p * 0.08 + vec2(time * 0.02, time * 0.013);
-        vec2 w2 = p * 0.13 - vec2(time * 0.017, -time * 0.021);
-        vec3 nn = (texture(uNormalMap, w1).xyz + texture(uNormalMap, w2).xyz - 1.0);
-        n = normalize(vec3(-g.x * 0.35 + nn.x * 0.15, 1.0, -g.y * 0.35 + nn.y * 0.15));
-        float d0 = h1;
-        albedo = mix(vec3(0.01, 0.13, 0.2), vec3(0.03, 0.4, 0.42), 0.5 + 0.5 * d0);   // clear turquoise sea
-        rough = 0.04;
+        vec2 fp = fwidth(p);
+        float foot = max(fp.x, fp.y);
+        vec2 g = vec2(0.0);
+        float hsum = 0.0, lost = 0.0;
+        for (int i = 0; i < 7; i++) {
+            float fi = float(i);
+            float ang = fi * 2.39996 + 0.4;
+            vec2 dir = vec2(cos(ang), sin(ang) * 0.8 + 0.35);
+            dir = normalize(dir);
+            float k = 0.18 * pow(1.72, fi);                // wavenumber (wavelength 35 m .. 1.3 m)
+            float amp = 0.55 / (k * (1.0 + fi * 0.6));     // steepness falls with frequency
+            float fade = 1.0 - smoothstep(0.12, 0.45, foot * k);
+            lost += (1.0 - fade) * 0.14;
+            float ph = dot(dir, p) * k + time * sqrt(9.8 * k) + fi * 1.7;
+            g += dir * cos(ph) * amp * k * fade;
+            hsum += sin(ph) * amp * fade;
+        }
+        float rk = 3.1;
+        vec2 q = p * rk + vec2(time * 0.35, time * 0.22);
+        float rf = 1.0 - smoothstep(0.08, 0.35, foot * rk * 2.0);
+        float e = 0.08;
+        float r0 = vnoise(q) + 0.5 * vnoise(q * 2.3 + 4.1);
+        float rx = vnoise(q + vec2(e, 0.0)) + 0.5 * vnoise((q + vec2(e, 0.0)) * 2.3 + 4.1);
+        float ry = vnoise(q + vec2(0.0, e)) + 0.5 * vnoise((q + vec2(0.0, e)) * 2.3 + 4.1);
+        g += vec2(rx - r0, ry - r0) / e * 0.025 * rf;
+        lost += (1.0 - rf) * 0.1;
+        n = normalize(vec3(-g.x * 0.5, 1.0, -g.y * 0.5));
+        // deep blue-green body, lighter turquoise on the wave crests where light passes through the thin water
+        float crest = clamp(hsum * 0.6 + 0.5, 0.0, 1.0);
+        albedo = mix(vec3(0.008, 0.06, 0.09), vec3(0.02, 0.24, 0.26), crest * crest);
+        rough = 0.03 + clamp(lost, 0.0, 0.22);
     } else if (uUVMode != 2) {
         if (uShading == 6) {
             // cloth folds: soft, noise-warped ridges in garment UV space (fabric bunching and creases)
@@ -1109,11 +1130,12 @@ void main() {
     c = aces(c * uExposure);
     // grading: lift shadows toward teal, warm the highlights
     c = c * uGain + uLift * (1.0 - c);
-    // vivid look: more colour (less on already saturated colours, so skin and paint do not burn) and a gentle S-curve
+    // filmic, photographic look: only a touch of extra colour on muted tones, a soft S-curve, and bright areas
+    // drift towards white the way film and camera sensors roll off (the over-saturated "game" look is gone)
     float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
     float sat = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
-    c = max(mix(vec3(l), c, 1.0 + 0.32 * (1.0 - sat)), 0.0);
-    c = mix(c, c * c * (3.0 - 2.0 * c), 0.28);
+    c = max(mix(vec3(l), c, 1.0 + 0.1 * (1.0 - sat) - 0.12 * smoothstep(0.55, 1.0, l)), 0.0);
+    c = mix(c, c * c * (3.0 - 2.0 * c), 0.16);
     // vignette and fine grain
     vec2 q = vUV - 0.5;
     c *= 1.0 - dot(q, q) * 0.35;

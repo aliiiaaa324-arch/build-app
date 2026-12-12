@@ -28,7 +28,7 @@ Material* City::mat(const Material& m) {
 
 Material* City::groundMat(const std::string& name, float scale, vec3 tint) {
     static const std::map<std::string, std::pair<vec3, vec3>> tints = {
-        {"grass", {{0.62f, 0.66f, 0.42f}, {0.85f, 0.74f, 0.5f}}}, {"sand", {{1.0f, 0.98f, 0.94f}, {0.9f, 0.86f, 0.78f}}},
+        {"grass", {{0.66f, 0.66f, 0.48f}, {0.88f, 0.78f, 0.56f}}}, {"sand", {{1.1f, 1.07f, 1.0f}, {1.0f, 0.96f, 0.88f}}},
         {"road", {{0.78f, 0.78f, 0.8f}, {0.92f, 0.9f, 0.88f}}},   {"plaza", {{0.9f, 0.88f, 0.84f}, {0.75f, 0.73f, 0.7f}}},
         {"walk_mia", {{0.95f, 0.93f, 0.9f}, {0.8f, 0.78f, 0.74f}}}, {"walk_ny", {{0.85f, 0.85f, 0.85f}, {0.7f, 0.7f, 0.7f}}}};
     Material m;
@@ -107,13 +107,17 @@ bool City::loadPart(const std::string& name, PhysicsWorld& phys, vec2 offset) {
         for (float x = a.x; x < c.x; x += step)
             for (float z = a.y; z < c.y; z += step) {
                 float x1 = std::min(x + step, c.x), z1 = std::min(z + step, c.y);
-                vec3 q[4] = {{x, -0.06f, z}, {x1, -0.06f, z}, {x1, -0.06f, z1}, {x, -0.06f, z1}};
+                vec3 q[4] = {{x, -0.075f, z}, {x1, -0.075f, z}, {x1, -0.075f, z1}, {x, -0.075f, z1}};
                 ch[chunkOf(vec2(x, z))].quad(q, vec3(0, 1, 0));
             }
         // the open ground between plots: paving downtown (Miami's data covers it with areas), lawns in a city whose
         // data says so (Fort Lauderdale's blocks are houses in gardens)
-        if (d.value("ground", "plaza") == "grass") flush(ch, groundMat("grass", 0.3f, vec3(0.8f, 0.86f, 0.72f)));
-        else flush(ch, groundMat("plaza", 0.25f, vec3(0.7f, 0.68f, 0.64f)));
+        // ground layers are a few cm apart; far away the depth buffer cannot tell them apart, so each lower layer is
+        // also pushed back in depth (grass 1, plazas 2, sand 3, sea 4, this ground 5, open ocean 6)
+        Material* gm = d.value("ground", "plaza") == "grass" ? groundMat("grass", 0.3f, vec3(0.8f, 0.86f, 0.72f))
+                                                             : groundMat("plaza", 0.25f, vec3(0.7f, 0.68f, 0.64f));
+        gm->depthBias = 5.0f;
+        flush(ch, gm);
     }
     this->phys = &phys;
     buildAreas(a0);
@@ -351,9 +355,12 @@ void City::buildHighway(PhysicsWorld& phys) {
     {
         std::map<std::pair<int, int>, MeshBuilder> ch;
         float z0 = b.y + 290.0f, z1 = a.y - 290.0f;
-        for (float z = z0; z < z1; z += 200.0f)
-            for (float x = -700.0f; x < 300.0f; x += 200.0f) {
-                float zz = std::min(z + 200.0f, z1), xx = x + 200.0f;
+        // 25 m tiles, none over the sea (the verge sits above the water and would hide the coast)
+        for (float z = z0; z < z1; z += 25.0f)
+            for (float x = -700.0f; x < 300.0f; x += 25.0f) {
+                float zz = std::min(z + 25.0f, z1), xx = x + 25.0f;
+                if (isWater(vec2(x, z)) || isWater(vec2(xx, z)) || isWater(vec2(x, zz)) || isWater(vec2(xx, zz)) ||
+                    isWater(vec2((x + xx) * 0.5f, (z + zz) * 0.5f))) continue;
                 vec3 q[4] = {{x, -0.05f, z}, {xx, -0.05f, z}, {xx, -0.05f, zz}, {x, -0.05f, zz}};
                 ch[chunkOf(vec2(x, z))].quad(q, vec3(0, 1, 0));
             }
@@ -449,10 +456,14 @@ void City::buildAreas(size_t from) {
     water.shading = Shading::Water;
     water.castShadow = false;
     water.uvMode = 1;
+    water.depthBias = 4.0f;
     Material* waterM = mat(water);
     Material* sandM = groundMat("sand", 0.2f);
     Material* grassM = groundMat("grass", 0.3f);
     Material* plazaM = groundMat("plaza", 0.25f);
+    grassM->depthBias = 1.0f;
+    plazaM->depthBias = 2.0f;
+    sandM->depthBias = 3.0f;
     for (size_t ai = from; ai < areas.size(); ai++) {
         auto& a = areas[ai];
         Material* m = plazaM;
@@ -960,9 +971,26 @@ void City::buildBuildings(const void* jp, PhysicsWorld& phys) {
                 vec2 c;
                 for (auto& p : tp) c = c + p;
                 c = c / float(tp.size());
-                int units = 1 + int(rng.next() % 3);
+                // roof plant: a stair / lift bulkhead in the wall colour, condenser units, vent stacks
+                float span = 1e9f;
+                for (auto& p : tp) span = std::min(span, length(p - c));
+                if (span > 4.5f && rng.uniform() < 0.7f) {
+                    vec2 bo(rng.range(-2, 2), rng.range(-2, 2));
+                    if (!pointInPolygon(c + bo, tp)) bo = vec2();
+                    tb.color = vec4(lin(lerp(tint, vec3(0.9f, 0.89f, 0.86f), 0.6f)) * 0.92f, 1);
+                    tb.box(vec3(c.x + bo.x, y1 + 1.25f, c.y + bo.y), vec3(1.4f, 0, 0), vec3(0, 1.25f, 0), vec3(0, 0, 1.2f));
+                    tb.color = vec4(lin(vec3(0.5f, 0.5f, 0.5f)), 1);
+                    tb.box(vec3(c.x + bo.x, y1 + 2.55f, c.y + bo.y), vec3(1.5f, 0, 0), vec3(0, 0.06f, 0), vec3(0, 0, 1.3f));
+                }
+                for (int vs = 0; vs < 3; vs++) {
+                    vec2 vo(rng.range(-span * 0.6f, span * 0.6f), rng.range(-span * 0.6f, span * 0.6f));
+                    if (!pointInPolygon(c + vo, tp)) continue;
+                    tb.color = vec4(lin(vec3(0.55f, 0.56f, 0.57f)), 1);
+                    tb.box(vec3(c.x + vo.x, y1 + 0.35f, c.y + vo.y), vec3(0.09f, 0, 0), vec3(0, 0.35f, 0), vec3(0, 0, 0.09f));
+                }
+                int units = 2 + int(rng.next() % 4);
                 for (int un = 0; un < units; un++) {
-                    vec2 off(rng.range(-3, 3), rng.range(-3, 3));
+                    vec2 off(rng.range(-span * 0.55f, span * 0.55f), rng.range(-span * 0.55f, span * 0.55f));
                     if (!pointInPolygon(c + off, tp)) off = vec2();
                     float g = 0.62f * rng.range(0.85f, 1.05f);
                     tb.color = vec4(lin(vec3(g, g * 1.01f, g * 1.03f)), 1);
@@ -999,7 +1027,7 @@ void City::buildBuildings(const void* jp, PhysicsWorld& phys) {
     Material trimM;
     trimM.roughness = 0.85f;
     flush(trim, mat(trimM));
-    flush(roof, groundMat("plaza", 0.2f, vec3(0.78f, 0.77f, 0.74f)));
+    flush(roof, groundMat("roof", 0.12f, vec3(0.95f, 0.95f, 0.93f)));   // light concrete / membrane roofs (CC0 ambientCG)
 }
 
 void City::setNight(float n) {
@@ -1356,6 +1384,7 @@ void City::buildProps(PhysicsWorld& phys) {
             else if (u < 0.40f) place(kind("modular_street_seating"), sp.p - sp.toRoad * 0.3f, sp.toRoad, 0, true);
             else if (u < 0.52f) place(kind(rng.uniform() < 0.5f ? "utility_box_01" : "utility_box_02"), sp.p, sp.toRoad * -1.0f, 0, true);
             else if (u < 0.62f) place(kind("planter_box_01"), sp.p, sp.toRoad, 0, true);
+            else if (u < 0.74f) place(kind("shrub_03"), sp.p - sp.toRoad * 0.2f, sp.toRoad, rng.uniform() * 6.28f, false);
         } else {
             // against the buildings: boxes put out by the shops, a barrel or crates behind a restaurant
             vec2 along(sp.toRoad.y, -sp.toRoad.x);
@@ -1367,6 +1396,16 @@ void City::buildProps(PhysicsWorld& phys) {
             } else if (u < 0.28f) {
                 place(kind("wooden_crate_02"), sp.p, sp.toRoad, 1.57f + rng.uniform() * 0.2f, true);
                 place(kind("plastic_crate_02"), sp.p + along * 0.8f, sp.toRoad, rng.uniform() * 0.6f, false);
+            } else if (u < 0.38f) {
+                // a cafe terrace: table and chairs a step out from the shop front
+                place(kind("outdoor_table_chair_set_01"), sp.p + sp.toRoad * 1.1f, sp.toRoad, rng.uniform() * 0.6f, true);
+            } else if (u < 0.48f) {
+                place(kind("potted_plant_02"), sp.p, sp.toRoad, rng.uniform() * 6.28f, false);
+                if (rng.uniform() < 0.6f) place(kind("potted_plant_02"), sp.p + along * 1.6f, sp.toRoad, rng.uniform() * 6.28f, false);
+            } else if (u < 0.54f) {
+                place(kind("planter_box_03"), sp.p, sp.toRoad, 0, true);
+            } else if (u < 0.60f) {
+                place(kind("exterior_aircon_unit"), sp.p, sp.toRoad, 0, true);
             }
         }
     }
@@ -1517,6 +1556,7 @@ void City::buildEdge(PhysicsWorld& phys) {
     water.shading = Shading::Water;
     water.castShadow = false;
     water.uvMode = 1;
+    water.depthBias = 6.0f;
     Material* waterM = mat(water);
     std::map<std::pair<int, int>, MeshBuilder> ch;
     vec2 a = edgeMin - vec2(6000, 6000), c = edgeMax + vec2(6000, 6000);

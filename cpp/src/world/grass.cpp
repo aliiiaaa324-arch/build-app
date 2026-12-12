@@ -173,9 +173,9 @@ void GrassField::init(const City& c) {
     buildFarCard(meshes[FarCard]);
     mat.shading = Shading::Foliage;
     mat.uvMode = 2;
-    mat.tint = vec3(0.2f, 0.33f, 0.07f);        // living grass
+    mat.tint = vec3(0.21f, 0.29f, 0.1f);        // living grass (St. Augustine lawn: a muted, slightly blue green)
     mat.tintB = vec3(0.56f, 0.46f, 0.2f);       // dry, sun-bleached grass
-    mat.patch = 0.45f;
+    mat.patch = 0.6f;
     mat.roughness = 0.55f;
     mat.specular = 0.35f;
     mat.twoSided = true;

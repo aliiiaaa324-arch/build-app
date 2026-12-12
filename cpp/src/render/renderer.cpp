@@ -340,7 +340,9 @@ void Renderer::render(const Camera& cam, const Environment& env, float time, GLu
         s.set("uModel", d.model);
         if (d.bones) s.setMats("uBones", d.bones, d.boneCount);
         bindMaterial(s, *d.mat);
+        if (d.mat->depthBias > 0.0f) { glEnable(GL_POLYGON_OFFSET_FILL); glPolygonOffset(d.mat->depthBias, d.mat->depthBias * 4.0f); }
         d.mesh->draw(d.sub);
+        if (d.mat->depthBias > 0.0f) glDisable(GL_POLYGON_OFFSET_FILL);
     }
     // sky behind everything
     glDisable(GL_CULL_FACE);
