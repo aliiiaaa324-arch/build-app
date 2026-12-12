@@ -1687,7 +1687,7 @@ public:
         }
         if (s.rfind("car_", 0) == 0 || s == "cars" || s == "carnight") {
             // close look at the real models: one car (car_<id>) or a kerb line-up, sunlit or at night with lamps on
-            static const char* lineup[] = {"sf_gourami", "sf_coupe", "sf_smallsuv", "sf_hatch", "sf_pickup"};
+            static const char* lineup[] = {"sf_gourami", "sf_esedan", "sf_smallsuv", "sf_sedan", "sf_pickup"};
             bool one = s.rfind("car_", 0) == 0;
             myCar = nullptr;   // the line-up takes the kerb (a car left there would end up underneath)
             for (auto& v : parked) v.reset();

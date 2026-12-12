@@ -17,3 +17,5 @@ materials renamed, textures resized (tools/sf_cars.py).
 - `sf_offroad.glb`: "Suv" by Boris731 (vdv77), CC Attribution, https://sketchfab.com/3d-models/suv-08c8a89f535b4b8ebc20c58f77112fbc
 - `sf_yukon.glb`: "Yukon Compact T2" by oakar258 (oakar258), CC Attribution, https://sketchfab.com/3d-models/yukon-compact-t2-13cc3ffc69964894a2bc94154aed687f
 - `sf_van.glb`: "European Delivery Van" by Evan Hiltz (evan.hiltz), CC Attribution, https://sketchfab.com/3d-models/european-delivery-van-0b2f1ad95a79419f9a092420024d329c
+- `sf_sedan.glb`: "Generic Sedan Car" by MMC Works (mmcworks), CC Attribution, https://sketchfab.com/3d-models/generic-sedan-car-58c33766470d46e7b2aed542650494e5
+- `sf_esedan.glb`: "Generic Electric sedan vector" by Antonis_zks (Antonis_zks), CC Attribution, https://sketchfab.com/3d-models/generic-electric-sedan-vector-95f32d0d23bf4db48b1b28843385685f (simplified to 40% of its triangles)

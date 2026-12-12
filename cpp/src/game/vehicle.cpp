@@ -453,11 +453,11 @@ CarModel* CarModel::get(CarType t) {
 
 std::string CarModel::pickId(CarType t, uint32_t seed) {
     // modelled cars (Sketchfab, CC BY; tools/sf_cars.py) for everyday traffic; credits in assets/vehicles/CREDITS.md
-    static const char* sedans[] = {"sf_hatch", "sf_hatch2", "sf_gourami", "sedan_silver", "sf_ontario", "sf_naran", "sf_smallsuv", "lux_sedan",
-                                   "sf_yukon", "sf_van", "sf_yukon", "sf_hatch2"};
-    static const char* suvs[] = {"sf_smallsuv", "sf_ontario", "sf_pickup", "sf_goblin", "sf_overland", "sf_offroad", "sf_overland", "sf_offroad"};
-    static const char* taxis[] = {"sf_hatch2", "sf_gourami", "sf_yukon"};   // real models in taxi colours
-    static const char* sports[] = {"sf_goblin", "sf_coupe", "sf_naran"};
+    static const char* sedans[] = {"sf_sedan", "sf_hatch2", "sf_gourami", "sedan_silver", "sf_sedan", "sf_naran", "sf_smallsuv", "lux_sedan",
+                                   "sf_esedan", "sf_van", "sf_yukon", "sf_esedan"};
+    static const char* suvs[] = {"sf_smallsuv", "sf_pickup", "sf_pickup", "sf_goblin", "sf_overland", "sf_offroad", "sf_overland", "sf_offroad"};
+    static const char* taxis[] = {"sf_hatch2", "sf_gourami", "sf_sedan"};   // real models in taxi colours
+    static const char* sports[] = {"sf_goblin", "sf_coupe", "sf_esedan"};
     switch (t) {
     case CarType::Taxi: return taxis[seed % 3];
     case CarType::Police: return seed % 3 ? "police" : "police_suv";

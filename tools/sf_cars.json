@@ -203,5 +203,31 @@
   "kind": "car",
   "class": "suv",
   "wheel_re": "(material_2|2__0)$"
+ },
+ "sf_sedan": {
+  "src": "58c33766.glb",
+  "length": 4.8,
+  "front": "+z",
+  "kind": "car",
+  "class": "sedan",
+  "paint": "car_paint",
+  "roles": {
+   "glass_-_clear_-_bumps": "head",
+   "glass_-_red": "tail"
+  }
+ },
+ "sf_esedan": {
+  "src": "95f32d0d_s.glb",
+  "length": 4.9,
+  "front": "-x",
+  "kind": "car",
+  "class": "sedan",
+  "paint": "^material\\.018$",
+  "roles": {
+   "^material\\.06[2356]$": "head",
+   "^material\\.067$|^material\\.057$": "tail",
+   "^material\\.019$": "glass"
+  },
+  "wheel_re": "material\\.00[1-5]$"
  }
 }
