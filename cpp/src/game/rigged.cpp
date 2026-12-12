@@ -157,6 +157,23 @@ static Texture* strandHairTexture(const std::string& key, const uint8_t* data, s
     return TextureCache::fromPixels(key, w, h, px.data(), true);
 }
 
+/// brows recoloured: the exported brow map is black hairs, which no tint can lighten. Its hairs become white (the tint
+/// then gives the colour) and a little sheerer, so a brow reads as groomed hairs rather than a painted bar
+static Texture* softBrowTexture(const std::string& key, const uint8_t* data, size_t len) {
+    int w = 0, h = 0, c = 0;
+    uint8_t* src = stbi_load_from_memory(data, int(len), &w, &h, &c, 4);
+    if (!src) return nullptr;
+    std::vector<uint8_t> px(src, src + size_t(w) * h * 4);
+    stbi_image_free(src);
+    for (size_t i = 0; i < size_t(w) * h; i++) {
+        float L = (0.3f * px[i * 4] + 0.59f * px[i * 4 + 1] + 0.11f * px[i * 4 + 2]) / 255.0f;
+        uint8_t v = uint8_t(std::clamp(0.75f + 0.25f * L, 0.0f, 1.0f) * 255.0f);
+        px[i * 4] = px[i * 4 + 1] = px[i * 4 + 2] = v;
+        px[i * 4 + 3] = uint8_t(px[i * 4 + 3] * 0.85f);
+    }
+    return TextureCache::fromPixels(key, w, h, px.data(), true);
+}
+
 /// pulls facial hair card vertices toward the nearest skin vertex (within 3 cm) to ~15% of their height and gives
 /// them the skin's normal, so a moustache lies on the lip and shades with the face instead of standing off like felt
 static int layHair(std::vector<Vertex>& verts, const std::vector<uint32_t>& hairV, const std::vector<vec3>& skinP,
@@ -470,6 +487,17 @@ bool RigModel::load(const std::string& rel) {
                     }
                 }
                 if (nm.find("eyebrow") != std::string::npos || nm.find("eyelash") != std::string::npos) mt.castShadow = false;
+                // Sofia's brows: groomed and soft, a warm brown a shade lighter than her hair instead of a heavy black bar
+                if (nm.find("eyebrow") != std::string::npos && rel.rfind("characters/sofia", 0) == 0 && pbr.contains("baseColorTexture") && J.contains("textures")) {
+                    mt.tint = vec3(0.085f, 0.055f, 0.037f);
+                    int img = J["textures"][int(pbr["baseColorTexture"]["index"])].value("source", -1);
+                    if (img >= 0 && J["images"][img].contains("bufferView")) {
+                        const json& v = J["bufferViews"][int(J["images"][img]["bufferView"])];
+                        size_t off = v.value("byteOffset", 0), len = v.value("byteLength", 0);
+                        if (off + len <= binLen)
+                            if (Texture* nt = softBrowTexture(rel + "#softbrow", bin + off, len)) mt.albedo = nt;
+                    }
+                }
             } else if (nm.find("lens") != std::string::npos || (am == "BLEND" && !mt.albedo)) {
                 mt.opacity = std::clamp(base.w, 0.25f, 0.9f); mt.roughness = 0.05f; mt.specular = 1.0f; mt.twoSided = true;
             } else if (am == "MASK" || am == "BLEND") {
@@ -651,6 +679,70 @@ bool RigModel::load(const std::string& rel) {
                 }
                 std::fprintf(stderr, "rig %s: scalp hair pressed toward the head (%d vertices)\n", rel.c_str(), moved);
             }
+        }
+    }
+    // Sofia's face: bigger eyes, narrower but fuller lips. A smooth local warp around each eye and the mouth (the
+    // eyeballs, lids and lashes scale up about the eye centre; the lips draw in at the corners and swell up, down and
+    // forward). Blend-shape deltas under the warp are scaled the same way so blinks and visemes still close and meet
+    if (rel.rfind("characters/sofia", 0) == 0) {
+        std::vector<char> isEye(verts.size(), 0), isMouth(verts.size(), 0), isHairV(verts.size(), 0);
+        for (const SubMesh& sm : subs) {
+            const std::string& n = matNames[size_t(sm.material)];
+            for (uint32_t k = sm.first; k < sm.first + sm.count; k++) {
+                if (n == "eyes") isEye[idx[k]] = 1;
+                if (n == "mouth") isMouth[idx[k]] = 1;
+                if (n == "hair") isHairV[idx[k]] = 1;
+            }
+        }
+        vec3 eS[2] = {vec3(0), vec3(0)}; int eN[2] = {0, 0};
+        vec3 mLo(1e9f), mHi(-1e9f); int mN = 0;
+        for (size_t i = 0; i < verts.size(); i++) {
+            if (isEye[i]) { int sd = verts[i].p.x > 0 ? 1 : 0; eS[sd] = eS[sd] + verts[i].p; eN[sd]++; }
+            if (isMouth[i]) { mLo = min(mLo, verts[i].p); mHi = max(mHi, verts[i].p); mN++; }
+        }
+        if (eN[0] && eN[1] && mN) {
+            vec3 ec[2] = {eS[0] * (1.0f / eN[0]), eS[1] * (1.0f / eN[1])};
+            float er = 0;
+            for (size_t i = 0; i < verts.size(); i++) if (isEye[i]) er = std::max(er, length(verts[i].p - ec[verts[i].p.x > 0 ? 1 : 0]));
+            er = std::clamp(er, 0.009f, 0.016f);
+            float fwd = ((ec[0].z + ec[1].z) * 0.5f > 0.0f) ? 1.0f : -1.0f;   // the face looks along +z or -z
+            vec3 mc = (mLo + mHi) * 0.5f;
+            float lipZ = fwd > 0 ? mHi.z : mLo.z;   // the lips sit in front of the mouth's inside
+            const float eyeGrow = 0.2f, lipNarrow = 0.1f, lipFull = 0.2f;
+            std::vector<vec3> sc(verts.size(), vec3(1));   // per-vertex scale (for the deltas)
+            int nE = 0, nL = 0;
+            for (size_t i = 0; i < verts.size(); i++) {
+                if (isHairV[i]) continue;
+                vec3 p = verts[i].p;
+                // eyes
+                for (int sd = 0; sd < 2; sd++) {
+                    vec3 d = p - ec[sd];
+                    if (d.z * fwd < -er * 1.6f) continue;   // only the front of the face
+                    float dist = length(d);
+                    float r0 = er * 1.05f, r1 = er * 2.7f;
+                    if (dist >= r1) continue;
+                    float w = dist <= r0 ? 1.0f : 1.0f - smoothstep(r0, r1, dist);
+                    float g = 1.0f + eyeGrow * w;
+                    p = ec[sd] + d * g;
+                    sc[i] = sc[i] * g; nE++;
+                }
+                // lips: an ellipsoid around the lip line, in front of the mouth
+                vec3 lc(mc.x, mc.y, lipZ - fwd * 0.004f);
+                vec3 q = p - lc;
+                float e = (q.x * q.x) / (0.036f * 0.036f) + (q.y * q.y) / (0.022f * 0.022f) + (q.z * q.z) / (0.022f * 0.022f);
+                if (e < 1.0f && q.z * fwd > -0.012f) {
+                    float w = 1.0f - smoothstep(0.25f, 1.0f, e);
+                    float sx = 1.0f - lipNarrow * w, sy = 1.0f + lipFull * w;
+                    p.x = lc.x + q.x * sx;
+                    p.y = lc.y + q.y * sy;
+                    p.z += fwd * 0.0022f * w * (1.0f - std::min(1.0f, std::fabs(q.x) / 0.03f));   // plumper in the middle
+                    sc[i] = vec3(sc[i].x * sx, sc[i].y * sy, sc[i].z); nL++;
+                }
+                verts[i].p = p;
+            }
+            for (auto& mo : morphs)
+                for (size_t k = 0; k < mo.v.size(); k++) { vec3 f = sc[mo.v[k]]; mo.d[k] = vec3(mo.d[k].x * f.x, mo.d[k].y * f.y, mo.d[k].z * f.z); }
+            std::fprintf(stderr, "rig %s: face sculpt (eyes %d, lips %d vertices)\n", rel.c_str(), nE, nL);
         }
     }
     mesh.upload(verts, idx);
