@@ -431,6 +431,8 @@ bool RigModel::load(const std::string& rel) {
             if (nm == "beard" && rel == "characters/ethan_suit.glb") skip = true;
             if (nm == "skin" || nm.rfind("skin", 0) == 0 && nm.find("detail") == std::string::npos) {
                 mt.shading = Shading::Skin; mt.specular = 0.36f; mt.roughness = std::clamp(mt.roughness, 0.47f, 0.58f);   // dry skin: soft sheen, no wet gloss
+                // Sofia: an even, smooth complexion with a soft healthy glow (the scan's blotches and pores toned down)
+                if (rel.rfind("characters/sofia", 0) == 0) { mt.normalScale = 0.55f; mt.specular = 0.44f; mt.roughness = 0.44f; }
             } else if (nm.find("detail") != std::string::npos) {
                 skip = true;    // soft blended skin overlay (freckles / make-up decal): needs blending we don't have for opaque meshes
             } else if (nm.find("eyes") != std::string::npos) {

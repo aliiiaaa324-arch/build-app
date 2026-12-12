@@ -81,7 +81,7 @@ public:
     int homeWall = 0, homeFloor = 0, homeFurniture = 0;
     std::vector<int> wardrobe = {0};   // owned tops (indices into kTopColors)
     int wearing = 0;                   // the top worn now
-    int makeup = 0;
+    int makeup = 4;   // soft pink by default
     int hairEthan = 0, hairSofia = 0;   // haircuts from the barber (0: the hero's own, n: characters/hair/<hero>_hN.glb)
     int outfitsOwned = 0;            // casual sets bought so far (1..n owned)
     int outfit = 0;                  // Ethan's outfit: 0 the dark suit, 1.. casual sets (kOutfitCount)

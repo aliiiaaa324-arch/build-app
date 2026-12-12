@@ -186,7 +186,7 @@ Look Look::hero(int which) {
         for (int k = 0; k < 8; k++) l.face[k] = f[k];
         l.top = {0.55f, 0.08f, 0.1f}; l.bottom = {0.08f, 0.08f, 0.1f}; l.shoes = {0.9f, 0.9f, 0.88f};
         l.shortSleeves = true; l.shorts = false;
-        l.rig = "characters/sofia_m0.glb";
+        l.rig = "characters/sofia_m4.glb";
     }
     l.outfit = Outfit::Street;
     return l;
@@ -1491,7 +1491,12 @@ void Human::facial(float dt) {
     }
     // expressions ease toward their goals (facial muscles take ~0.15-0.3 s)
     float k = 1.0f - std::exp(-dt * 9.0f);
-    for (int e = 2; e < EXPR_COUNT; e++) expr[e] += (exprGoal[e] - expr[e]) * k;
+    // Sofia at rest: a faint, warm smile instead of a stern face (her neutral mood leaves every muscle at zero)
+    float smileFloor = (!dead && look.rig.rfind("characters/sofia", 0) == 0) ? 0.22f : 0.0f;
+    for (int e = 2; e < EXPR_COUNT; e++) {
+        float g = e == int(Expr::Smile) ? std::max(exprGoal[e], smileFloor) : exprGoal[e];
+        expr[e] += (g - expr[e]) * k;
+    }
     if (dead) { expr[0] += (exprGoal[0] - expr[0]) * k; expr[1] += (exprGoal[1] - expr[1]) * k; }
     // eyes: aim at the gaze / look target (vergence included), else straight ahead plus saccades
     if (bEye[0] >= 0 && !dead) {
