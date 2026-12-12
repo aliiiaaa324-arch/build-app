@@ -6,4 +6,4 @@ Skies: kloofendal_48d_partly_cloudy_puresky, qwantani_late_afternoon_puresky, qw
 
 Sofia character model: "Hight Quality Realistic Girl Character" by hammer.gamedev (Sketchfab), CC BY 4.0,
 https://sketchfab.com/3d-models/hight-quality-realistic-girl-character-e604d0b19f2f44c08f58bacad2ed03d8 (retargeted, textures resized, skin tone softened).
-Ethan character model: "Hunky guy with idle animation" by Guenter Chao (Sketchfab), CC BY 4.0 (retargeted, skin tone softened).
+Ethan character model: "Reality Scan 3D Male Character" by TopboyXO and clothes from "Hunky guy with idle animation" by Guenter Chao (Sketchfab), CC BY 4.0 (retargeted, refitted, skin tone softened).
