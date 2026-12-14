@@ -176,6 +176,7 @@ void Renderer::bindMaterial(Shader& s, const Material& m) {
     s.set("uTintB", m.tintB);
     s.set("uPaint", m.paint);
     s.set("uPatch", m.patch);
+    s.set("uRoad", m.roadDetail ? 1 : 0);
     s.set("uOpacity", m.opacity);
     s.set("uRoughness", m.roughness);
     s.set("uMetallic", m.metallic);

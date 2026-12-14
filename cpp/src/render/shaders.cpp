@@ -209,6 +209,7 @@ uniform vec3 uTint;
 uniform vec3 uTintB;
 uniform vec4 uPaint;        // car paint colour (rgb) and metallic (a); a < 0 = keep the model's own colours
 uniform float uPatch;
+uniform int uRoad;            // 1: asphalt carriageway (band uv: u 0..1 across, v = along / width): lane wear, patches, cracks
 uniform float uOpacity;      // < 1: see-through (window glass), drawn in the blended pass
 uniform float uRoughness;
 uniform float uMetallic;
@@ -580,6 +581,70 @@ void main() {
             albedo *= 1.0 - 0.07 * crease;
         }
         n = perturb(n, vWorld, uv, normalize(tn));
+    }
+    if (uRoad == 1) {
+        // A used city street, from the band's own coordinates: the width comes from how fast u changes over the
+        // ground (planar mapping), so lateral metres and metres along the road need no extra vertex data
+        vec2 dwx = dFdx(vWorld.xz), dwy = dFdy(vWorld.xz);
+        float dux = dFdx(vUV.x), duy = dFdy(vUV.x);
+        float det = dwx.x * dwy.y - dwx.y * dwy.x;
+        vec2 g = abs(det) > 1e-9 ? vec2(dux * dwy.y - dwx.y * duy, dwx.x * duy - dwy.x * dux) / det : vec2(0.0);
+        float rw = clamp(1.0 / max(length(g), 1e-3), 4.0, 40.0);
+        rw = floor(rw * 4.0 + 0.5) / 4.0;                       // one width per segment, steady across pixels
+        float lat = (vUV.x - 0.5) * rw, al = vUV.y * rw, absl = abs(lat), hw = rw * 0.5;
+        float dist = length(vWorld - uCamPos);
+        float near = 1.0 - smoothstep(45.0, 110.0, dist);
+        float lane = rw < 8.0 ? hw : 3.4;
+        float li = floor(absl / lane);
+        float lc = (li + 0.5) * lane;
+        // tyre tracks: two polished, darker strips per lane; the oily centre between them
+        float tA = absl - (lc - 0.85), tB = absl - (lc + 0.85);
+        float track = exp(-tA * tA / 0.1) + exp(-tB * tB / 0.1);
+        float alongN = vnoise(vec2(al * 0.05, li * 7.0 + sign(lat) * 3.0));
+        albedo *= 1.0 - 0.2 * track * (0.55 + 0.45 * alongN);
+        rough *= 1.0 - 0.18 * track;
+        float oc = (absl - lc);
+        float oil = exp(-oc * oc / 0.16) * smoothstep(0.5, 0.85, vnoise(vec2(al * 0.4, lat * 1.5) + 11.0)) * near;
+        albedo *= 1.0 - 0.32 * oil;
+        rough *= 1.0 - 0.25 * oil;
+        // repair patches: rectangles of newer, darker asphalt with a sealed seam, one lane wide
+        float cell = floor(al / 9.0);
+        float h = hash(vec2(cell, li * 3.0 + step(0.0, lat)));
+        if (h > 0.87) {
+            float fa = fract(al / 9.0);
+            float a0 = 0.08 + 0.3 * hash(vec2(cell, 5.0 + li)), a1 = a0 + 0.25 + 0.35 * hash(vec2(cell, 9.0 + li));
+            float l0 = li * lane + 0.2, l1 = min((li + 1.0) * lane - 0.2, hw - 0.3);
+            float dIn = min(min(fa - a0, a1 - fa) * 9.0, min(absl - l0, l1 - absl));
+            if (dIn > 0.0) {
+                float fresh = hash(vec2(cell, 13.0 + li));
+                albedo *= mix(1.0, mix(1.05, 0.8, fresh) * (0.95 + 0.1 * vnoise(vec2(al, lat) * 2.0)), near);
+                rough *= mix(1.0, 0.92, fresh);
+            }
+            float seam = 1.0 - smoothstep(0.0, 0.05 + fwidth(dIn), abs(dIn));
+            albedo *= 1.0 - 0.22 * seam * near;
+        }
+        // cracks: thin dark lines in a few old stretches
+        float crN = abs(vnoise(vec2(al * 0.7, lat * 1.1) + 31.0) - 0.5) + 0.25 * abs(vnoise(vec2(al, lat) * 3.7) - 0.5);
+        float crW = 0.012 + fwidth(crN);
+        float crack = (1.0 - smoothstep(0.0, crW, crN)) * smoothstep(0.68, 0.85, vnoise(vec2(al, lat) * 0.06 + 4.0));
+        albedo *= 1.0 - 0.35 * crack * (1.0 - smoothstep(25.0, 60.0, dist));
+        // gutter: grime and grit collected along the kerbs
+        float edge = hw - absl;
+        float gut = (1.0 - smoothstep(0.0, 0.8, edge)) * (0.7 + 0.3 * vnoise(vec2(al * 0.5, lat)));
+        albedo *= mix(vec3(1.0), vec3(0.72, 0.7, 0.66), gut);
+        rough = mix(rough, 1.0, gut * 0.5);
+        // manhole covers in the lane centres, every few dozen metres
+        float mc = floor(al / 37.0);
+        if (hash(vec2(mc, li + 20.0)) > 0.55 && near > 0.0) {
+            vec2 d = vec2(al - (mc + 0.5) * 37.0, absl - lc);
+            float r = length(d);
+            float disc = 1.0 - smoothstep(0.33, 0.33 + fwidth(r) + 0.01, r);
+            float ring = disc * smoothstep(0.27, 0.3, r);
+            float grid = step(0.5, fract((d.x + d.y) * 6.0)) * 0.25 + step(0.5, fract((d.x - d.y) * 6.0)) * 0.25;
+            albedo = mix(albedo, vec3(0.06, 0.058, 0.055) * (1.0 + grid) + ring * 0.05, disc);
+            rough = mix(rough, 0.45, disc);
+            metal0 = mix(metal0, 0.6, disc);
+        }
     }
     rough = clamp(rough * uRoughness, 0.03, 1.0);
     if (paintK > 0.0) rough = mix(rough, mix(mix(0.42, 0.3, uPaint.a), 0.62, 1.0 - clamp(uPatch, 0.0, 1.0)), paintK);   // base coat (matte when uncoated)

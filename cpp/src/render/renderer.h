@@ -37,6 +37,7 @@ struct Material {
     bool castShadow = true;
     bool hidden = false;
     float depthBias = 0.0f;       // > 0: pushed behind coplanar layers in depth (water under beaches: no z-fighting far away)
+    bool roadDetail = false;      // asphalt carriageway: lane wear, patches, cracks, gutters, manholes (band uv)
     vec2 wind{0, 0};              // strength, height where sway starts
 };
 

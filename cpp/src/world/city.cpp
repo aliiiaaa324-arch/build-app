@@ -42,7 +42,7 @@ Material* City::groundMat(const std::string& name, float scale, vec3 tint) {
     m.tint = lin(vec3(a.x * tint.x, a.y * tint.y, a.z * tint.z));
     m.tintB = lin(vec3(b.x * tint.x, b.y * tint.y, b.z * tint.z));
     m.patch = 0.6f;
-    if (name == "road") { m.roughness = 1.55f; m.normalScale = 0.55f; }   // dry asphalt is matte (~0.8): the scan alone reads glossy and sparkles at night
+    if (name == "road") { m.roughness = 1.55f; m.normalScale = 0.55f; m.roadDetail = true; }   // dry asphalt is matte (~0.8): the scan alone reads glossy and sparkles at night
     return mat(m);
 }
 
