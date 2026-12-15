@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <cstring>
 #include "city.h"
 #include "liberty.h"
@@ -591,6 +592,39 @@ void City::buildRoads(size_t from) {
                 }
                 along += l;
                 continue;
+            }
+            {
+                // junctions: zebra crossings in line with the cross street's sidewalks, a stop line before them on the
+                // approaching (right-hand) side. A junction is where the sidewalk line on either side meets another road.
+                std::vector<float> starts, ends;
+                for (float sd : {-1.0f, 1.0f})
+                    for (auto [t0, t1] : openIntervals(ri, a + n * ((w * 0.5f + 2.0f) * sd), dir, l)) {
+                        if (t0 > 0.5f) starts.push_back(t0);
+                        if (t1 < l - 0.5f) ends.push_back(t1);
+                    }
+                auto merge = [](std::vector<float>& v) {
+                    std::sort(v.begin(), v.end());
+                    std::vector<float> o;
+                    for (float t : v) if (o.empty() || t - o.back() > 3.0f) o.push_back(t);
+                    v.swap(o);
+                };
+                merge(starts); merge(ends);
+                auto zebra = [&](float ta, float tb) {
+                    ta = std::max(ta, 0.0f); tb = std::min(tb, l);
+                    if (tb - ta < 1.5f) return;
+                    vec2 p0 = a + dir * ta, p1 = a + dir * tb;
+                    for (float o = -w * 0.5f + 0.7f; o + 0.5f < w * 0.5f - 0.5f; o += 1.1f)
+                        band(paint[key], p0, p1, n, o, o + 0.5f, y + 0.006f, 0, 1);
+                };
+                auto stopLine = [&](float t, float sgn) {
+                    if (t < 0.3f || t > l - 0.3f) return;
+                    vec2 p0 = a + dir * (t - 0.2f), p1 = a + dir * (t + 0.2f);
+                    band(paint[key], p0, p1, n, sgn > 0 ? 0.25f : -w * 0.5f + 0.4f, sgn > 0 ? w * 0.5f - 0.4f : -0.25f, y + 0.006f, 0, 1);
+                };
+                if (w >= 6.0f) {
+                    for (float t : ends) { zebra(t - 3.6f, t - 0.4f); stopLine(t - 4.6f, -1.0f); }
+                    for (float t : starts) { zebra(t + 0.4f, t + 3.6f); stopLine(t + 4.6f, 1.0f); }
+                }
             }
             for (float sd : {-1.0f, 1.0f}) {
                 float e0 = w * 0.5f * sd, e1 = (w * 0.5f + 4.0f) * sd;
